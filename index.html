@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="sr-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Učionica</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#20283a;font:17px/1.5 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #e7e5df}nav,main{width:min(1040px,91%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:82px}button,input,textarea,select{font:inherit;color:inherit;border:0;border-radius:15px;background:white;padding:13px 20px;max-width:100%}
+button{cursor:pointer;font-weight:650;transition:transform .18s}button:hover{transform:translateY(-3px)}button:active{transform:scale(.98)}
+.logo{font-size:23px;letter-spacing:-1px;font-weight:850;padding:0;display:flex;align-items:center;gap:9px}
+.dark{background:#242d42;color:white;font-size:15px}
+main{padding:55px 0}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.05em;line-height:1.13}h2{font-size:25px;letter-spacing:-.035em;line-height:1.2}
+p,small{color:#596172}small{font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0 42px}
+.school{border-radius:29px;text-align:left;padding:0;overflow:hidden;box-shadow:0 5px #242d4212}
+.school svg{display:block;width:100%}.school .row{padding:12px 6% 6%}.school small{font-weight:550;color:#343952}.school h2{margin:4px 0 0;font-size:clamp(21px,2.1vw,28px)}
+.arrow{border-radius:50%;background:white;min-width:47px;text-align:center;line-height:47px;font-size:25px}
+.tile,.panel{display:block;width:100%;text-align:left;background:white;border:1px solid #e5e3dd;padding:22px;border-radius:21px;margin:13px 0}
+.tile{display:flex;align-items:center;gap:17px}.tile span:nth-child(2){flex:1}.tile small{display:block;font-weight:450}
+.icon{padding:12px;border-radius:14px;min-width:52px;text-align:center}
+.back{background:none;padding:0;color:#586078;margin-bottom:26px;font-size:15px}
+.panel{padding:clamp(18px,4vw,42px);margin:22px auto;max-width:760px;overflow-wrap:anywhere}
+label{display:block;margin:16px 0;font-weight:600}input,textarea,select{width:100%;margin-top:5px;border:1px solid #ccd0dd;font-weight:400}
+progress{width:100%;accent-color:#654eca;margin:18px 0}.card{width:100%;min-height:230px;background:#e6dfff;font-size:24px;margin:18px 0;overflow-wrap:anywhere}
+.card small{display:block;margin-top:20px}button:disabled{opacity:1;cursor:default;transform:none}.good{background:#cbf4db}.bad{background:#ffdad2}
+.wrap{display:flex;flex-wrap:wrap;gap:10px}#notice{color:#963225}span{overflow-wrap:anywhere}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:18px;margin:22px 0 34px}main{padding:32px 0}nav{height:70px}.logo{font-size:19px}.dark{font-size:14px;padding:12px}.tile{padding:15px;gap:10px}body{font-size:16px}.logo svg{width:32px}}
+</style>
+<header><nav><button class="logo" onclick="home()"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#7055df"/><path d="M9 12Q15 11 20 15Q25 11 31 12V28Q25 27 20 31Q15 27 9 28Z" fill="white"/><path d="M20 15V31" stroke="#7055df" stroke-width="2"/></svg>Učionica</button><button class="dark" onclick="add()">＋ Dodaj temu</button></nav></header>
+<main id="app"></main>
+<script>
+const app=document.querySelector('#app')
+const names=['Grafička škola','Fakultet informacionih tehnologija'], colors=['#ffdbb9','#dcd5ff']
+const demos=[
+[0,'Grafički dizajn','Boje u štampi',[
+['Koji model boja se koristi u standardnoj četvorobojnoj štampi?','CMYK','Koristi cijan, magentu, žutu i crnu boju.'],
+['Koji model boja koriste ekrani?','RGB','Ekran kombinuje crvenu, zelenu i plavu svetlost.'],
+['Koju boju označava K u CMYK modelu?','Crnu','Crna daje dubinu i oštrinu sitnom tekstu.']]],
+[0,'Tipografija','Anatomija slova',[
+['Kako se zove završni potez na kraju osnovnog poteza slova?','Serif'],['Kako se zove podešavanje razmaka između dva određena znaka?','Kerning'],['Kako se zove razmak između osnovnih linija susednih redova?','Prored']]],
+[1,'Programiranje','Osnove algoritama',[
+['Šta je konačan niz preciznih koraka za rešavanje problema?','Algoritam'],['Šta omogućava ponavljanje bloka naredbi?','Petlja'],['Šta omogućava izbor jedne od više putanja na osnovu uslova?','Grananje']]],
+[1,'Baze podataka','Ključevi i upiti',[
+['Šta jednoznačno identifikuje red u tabeli i ne dozvoljava NULL?','Primarni ključ'],['Šta povezuje red sa ključem u referenciranoj tabeli?','Strani ključ'],['Koja SQL naredba služi za čitanje podataka?','SELECT']]]]
+const state=JSON.parse(localStorage.getItem('ucionica1')||'{"topics":[],"scores":{}}')
+const lessons=[
+['Predmet i zadaci psihologije',
+'Psihologija proučava psihički život. Razlikuj ono što vidiš od onoga što osoba doživljava. Učenik se smiješi, ali samo on može reći da li osjeća radost ili nelagodu.',
+`Šta bilježiš kada brojiš osmijehe učenika?|Spoljašnje ponašanje|Osmijeh može vidjeti i druga osoba.
+Kako saznaješ da te je strah pred ispit?|Neposredno iskustvo|Sopstveni doživljaj poznaješ iznutra.
+Koji zadatak ima istraživač koji pita zašto zaboravljamo?|Teorijski zadatak|Traži objašnjenje i zakonitosti.
+Koji zadatak ostvaruje nastavnik kada koristi saznanja o pamćenju za planiranje nastave?|Praktični zadatak|Znanje primjenjuje u učionici.
+Kako zajedno nazivamo intelektualne, emocionalne i konativne procese?|Psihički procesi|Mišljenje, osjećanje i htijenje su primjeri.
+Gdje spadaju navike, sposobnosti i interesovanja?|Psihičke osobine|To su relativno trajne odlike osobe.
+Ko je 1879. osnovao prvu laboratoriju za eksperimentalnu psihologiju?|Vunt|Psihologija se ranije izučavala u okviru filozofije i drugih nauka.
+U koju grupu spadaju opšta, razvojna i socijalna psihologija?|Teorijske discipline|Na šemi su tu i fiziološka psihologija i psihometrija.
+Gdje spadaju pedagoška, klinička i psihologija rada?|Primijenjene discipline|Bave se konkretnim oblastima života.
+Koja paradigma u središte stavlja ponašanje koje se može posmatrati?|Bihejviorizam|Razlikuj ga od geštaltističkih teorija koje naglašavaju cjelinu.`],
+['Metode i tehnike psiholoških istraživanja',
+'Prvo odredi problem, napravi plan i izaberi postupke. Zatim sprovedi istraživanje, obradi i protumači rezultate. Metoda određuje kako organizuješ istraživanje, a tehnika kako prikupljaš ili obrađuješ podatke.',
+`Istraživač namjerno mijenja osvjetljenje i mjeri broj grešaka. Koja je metoda?|Eksperiment|Namjerno mijenjanje uslova pomaže ispitivanju uzroka.
+Šta je osvjetljenje koje istraživač mijenja?|Nezavisna promjenljiva|To je uslov koji istraživač kontroliše.
+Šta predstavlja izmjereni broj grešaka?|Zavisna promjenljiva|To je ishod čiju promjenu pratimo.
+Nastavnica po planu bilježi javljanje na času bez mijenjanja uslova. Koja je metoda?|Sistematsko posmatranje|Ima cilj i plan, ali nema intervencije.
+Učenici pismeno odgovaraju na niz otvorenih i zatvorenih pitanja. Šta koriste?|Upitnik|Otvoreno pitanje dopušta svoj odgovor, zatvoreno nudi izbor.
+Istraživač usmeno postavlja pripremljena pitanja. Koju tehniku koristi?|Intervju|Može biti standardizovan ili nestandardizovan.
+Ocijeni zadovoljstvo od 1 do 5. Koja je ovo tehnika?|Skala procjene|Ovdje je skala numerička. Može biti i grafička.
+Članovi odjeljenja biraju s kim bi radili u paru. Čime ispitujemo odnose u grupi?|Sociometrijski postupak|Posmatramo veze među članovima.
+Ispitanik tumači nejasnu sliku. Koje tehnike to traže?|Projektivne tehnike|Materijal dopušta različita tumačenja.
+Koji mjerni instrument čini niz pažljivo odabranih zadataka?|Test|Važni su valjanost, pouzdanost, osjetljivost i objektivnost.
+Koja osobina pokazuje da test mjeri ono što treba da mjeri?|Validnost|Drugi naziv je valjanost.
+Koja osobina testa znači dosljednost rezultata u istim uslovima?|Pouzdanost|Dosljedan test ipak može mjeriti pogrešnu osobinu.`],
+['Organske osnove psihičkog života',
+'Kad ugledaš olovku i posegneš za njom, receptori primaju draž, nervni sistem obrađuje informacije, a mišići izvode pokret. Nervni sistem tako povezuje organizam sa sredinom i usklađuje rad organa.',
+`Ko registruje promjene u tijelu ili okolini?|Receptori|Dijele se na eksteroceptore, interoceptore i proprioceptore.
+Kako zajedno nazivamo mišiće i žlijezde koji izvršavaju odgovor?|Efektori|Mišići omogućavaju pokret, a žlijezde sa unutrašnjim lučenjem luče hormone.
+Kako se zove nervna ćelija?|Neuron|Njegove osnovne osobine su osjetljivost i sprovodljivost.
+Šta čine mozak i kičmena moždina?|Centralni nervni sistem|Skraćeno CNS.
+Šta povezuje CNS sa periferijom tijela?|Periferni nervni sistem|Uključuje senzitivna i motorna vlakna.
+Koja vlakna prenose informacije od receptora ka CNS-u?|Senzitivna vlakna|Donose informacije o dražima.
+Koja vlakna prenose naredbu od CNS-a ka mišiću?|Motorna vlakna|Njima signal odlazi ka izvršiocu.
+Koji receptori daju informacije o položaju ruke i kada je ne vidiš?|Proprioceptori|Registruju položaj i kretanje dijelova tijela.
+Kako se zove razvoj vrste?|Filogenetski razvoj|Za čovjeka se u lekciji izdvajaju rad, društveni život i govor.
+Kako se zove razvoj pojedinca od djetinjstva do starosti?|Ontogenetski razvoj|Pratimo promjene tokom jednog života.
+Koje shvatanje naglašava nasljeđe?|Nativizam|Nasuprot tome, empirizam naglašava iskustvo.
+Koje shvatanje povezuje nasljeđe, sredinu i aktivnost pojedinca?|Interakcionizam|Činioci djeluju zajedno.`],
+['Učenje i transfer učenja',
+'Učenje je relativno trajna promjena ponašanja koja nastaje kroz aktivnost. Vježbanje poteza olovkom je motorno učenje, a usvajanje stručnih naziva verbalno. Transfer pokazuje kako ranije učenje utiče na novi zadatak.',
+`Rad štampača sve manje privlači pažnju dok se isti zvuk ponavlja. Šta je to?|Habituacija|Reakcija na ponavljanu draž slabi.
+Poslije jakog praska reaguješ i na tihe zvuke. Kako se zove pojačana osjetljivost?|Senzitizacija|Reakcija postaje jača.
+Zvuk koji je često prethodio hrani sada sam izaziva lučenje pljuvačke. Koji je oblik učenja?|Klasično uslovljavanje|Zvuk je povezan sa hranom.
+Isprobavaš različite postavke štampe dok jedna ne uspije. Kako učiš?|Učenje putem pokušaja i pogreške|Prema zakonu efekta uspješne reakcije se češće ponavljaju.
+Odjednom shvatiš odnos dijelova slagalice i isto rješenje koristiš na sličnoj slici. Kako učiš?|Učenje uviđanjem|Rješenje dolazi naglo i pogrešni pokušaji se ne ponavljaju.
+Gledaš nastavnika i ponavljaš isti potez četkicom. Kako se zove taj oblik učenja po modelu?|Imitacija|Socijalno učenje obuhvata i identifikaciju i učenje socijalnih uloga.
+Poznavanje jednog grafičkog programa olakšava rad u drugom. Koji je transfer?|Pozitivan transfer|Prethodno učenje pomaže.
+Stara prečica izaziva greške u novom programu. Koji je transfer?|Negativan transfer|Prethodno učenje otežava novu aktivnost.
+Učenje pjesme nije uticalo na brzinu crtanja. Koji je transfer?|Nulti transfer|Nema primjetnog uticaja.
+Koja teorija objašnjava transfer istim dijelovima dva zadatka?|Teorija identičnih elemenata|Primjer su iste komande u dva programa.
+Koja teorija objašnjava primjenu opšteg pravila u novim situacijama?|Teorija generalizacije|Prenosi se izdvojeno načelo.`],
+['Pamćenje i zaboravljanje',
+'Pamćenje je zadržavanje naučenog. Prepoznati tačan odgovor među ponuđenima i samostalno ga obnoviti nisu isti zadaci. Pokušaj prvo odgovoriti bez gledanja, pa tek onda okreni karticu.',
+`Među četiri logotipa prepoznaješ onaj koji si juče vidjela. Šta pokazuješ?|Rekognicija|Drugi naziv je prepoznavanje.
+Crtaš jučerašnji logotip iz glave. Koji je to oblik pamćenja?|Reprodukcija|Obnavljaš sadržaj bez ponuđenog uzora.
+Prvi put ti treba deset ponavljanja, a drugi put samo četiri. Šta pokazuje razlika?|Ušteda pri ponovnom učenju|Ranije učenje smanjilo je potreban trud.
+Koji sistem nakratko zadržava mnoštvo čulnih utisaka?|Senzorno pamćenje|Većina utisaka brzo nestaje.
+Koji sistem prema prezentaciji čuva oko 7 ± 2 elementa tokom 10 do 20 sekundi?|Kratkoročno pamćenje|To su okvirne vrijednosti iz gradiva. Pažnja bira informacije.
+Koji sistem omogućava da se sjetiš događaja iz djetinjstva?|Dugoročno pamćenje|Povezivanje gradiva sa značenjem olakšava zadržavanje.
+Ko je naglašavao da sjećanje rekonstruišemo prema sačuvanom smislu događaja?|Bartlet|Često pamtimo opšti utisak bolje od detalja.
+Koja kriva prikazuje opadanje zadržavanja naučenog tokom vremena?|Ebinghausova kriva|Zaboravljanje je obično najbrže na početku.
+Koja teorija objašnjava zaboravljanje nekorišćenjem sadržaja?|Teorija slabljenja traga|Trag vremenom slabi.
+Koja teorija naglašava međusobno ometanje sadržaja?|Teorija interferencije|Razlikuj smjer ometanja.
+Nova lozinka otežava prisjećanje stare. Koja je inhibicija?|Retroaktivna inhibicija|Novo ometa staro.
+Stara lozinka ti pada na pamet umjesto nove. Koja je inhibicija?|Proaktivna inhibicija|Staro ometa novo.`]
+].map(([title,intro,rows])=>({title,intro,questions:rows.split('\n').map(line=>line.split('|'))}))
+// Keep existing local topic IDs stable across upgrades.
+if(!state.psychology){
+ const move=id=>+id>=demos.length?+id+lessons.length:+id
+ state.scores=Object.fromEntries(Object.entries(state.scores).map(([id,v])=>[move(id),v]))
+ if(state.last!=null)state.last=move(state.last)
+ state.psychology=true
+}
+const firstLesson=demos.length
+for(const l of lessons)demos.push([0,'Psihologija',l.title,l.questions])
+function workshop(id){
+ const lesson=lessons[id-firstLesson], queue=shuffle(lesson.questions)
+ let done=0
+ function round(){
+ const group=queue.splice(0,queue.length===5?3:4)
+ if(!group.length){
+ show('<section class="panel"><h2>Bravo! Svih '+done+' parova je povezano.</h2><button class="dark" onclick="topic('+id+')">Nazad na temu</button></section>')
+ return
+ }
+ const choices=shuffle(group)
+ show(back('topic('+id+')',lesson.title)+'<section class="panel"><small>Poveži parove · <span id="meter"></span></small><progress></progress><h2 id="prompt"></h2><div class="wrap">'+choices.map(x=>'<button class="tile">'+esc(x[1])+'</button>').join('')+'<button id="hint">Pomoć</button></div><p role="status" id="feedback"></p><button class="dark" id="go" hidden>Dalje →</button></section>')
+ const get=k=>app.querySelector(k), feedback=get('#feedback'), go=get('#go'), hint=get('#hint')
+ const buttons=[...app.querySelectorAll('.tile')]
+ function refresh(){
+ get('progress').max=lesson.questions.length;get('progress').value=done
+ get('#meter').textContent=done+' / '+lesson.questions.length
+ }
+ function ask(){
+ refresh()
+ go.hidden=true;hint.hidden=false;feedback.textContent=''
+ get('#prompt').textContent=group[0][0]
+ hint.onclick=()=>feedback.textContent=group[0][2]
+ buttons.forEach(b=>b.classList.remove('bad'))
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ if(!go.hidden)return
+ if(choices[i]!==group[0]){
+ b.classList.add('bad');feedback.textContent='Pokušaj ponovo. '+choices[i][1]+' — '+choices[i][2];return
+ }
+ b.classList.add('good');b.disabled=true;done++;refresh()
+ feedback.textContent='Tačno! '+group.shift()[2]
+ hint.hidden=true;go.hidden=false
+ go.onclick=group.length?ask:round
+ })
+ ask()
+ }
+ round()
+}
+function exam(){
+ const pool=lessons.flatMap(l=>shuffle(l.questions).slice(0,3))
+ start('exam',2,shuffle(pool))
+}
+
+const topics=demos.concat(state.topics)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function save(){localStorage.setItem('ucionica1',JSON.stringify(state))}
+function show(html){app.innerHTML=html;scrollTo(0,0)}
+const back=(fn,label='Početna')=>`<button class="back" onclick="${fn}">← ${esc(label)}</button>`
+function art(i){return `<svg viewBox="0 0 480 210" aria-hidden="true">
+<ellipse cx="244" cy="181" rx="156" ry="15" fill="#292146" opacity=".11"/>
+<g stroke="#252944" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#fff" d="M73 80q0 17 16 17-16 0-16 17 0-17-16-17 16 0 16-17M380 28q0 20 18 20-18 0-18 20 0-20-18-20 18 0 18-20"/>
+<path d="M111 49l-12-12m27 6-2-17m273 108 17-9m-17 22 17 5" fill="none"/>
+${i?`<g transform="rotate(5 235 115)"><rect x="134" y="32" width="207" height="137" rx="15" fill="#8470ec"/><rect x="145" y="43" width="185" height="113" rx="9" fill="#28314d"/>
+<path d="M134 165h207l34 19H101Z" fill="#fff"/><path d="M101 184h274q-2 10-13 10H114q-10 0-13-10" fill="#8771ef"/>
+<path d="M207 80l-23 20 23 19m62-39 23 20-23 19m-20-52-23 65" stroke="#91efcf" stroke-width="10" fill="none"/></g>
+<rect x="95" y="109" width="75" height="55" rx="15" fill="#92ebce"/><path d="M114 126l10 9-10 9m18 0h16" fill="none"/>`:
+`<g transform="rotate(-10 230 110)"><rect x="144" y="29" width="170" height="154" rx="13" fill="#f87955"/><rect x="135" y="21" width="170" height="154" rx="13" fill="#fffaf1"/>
+<circle cx="199" cy="108" r="36" fill="#56cee6"/><circle cx="241" cy="108" r="36" fill="#ff749d"/><circle cx="220" cy="76" r="36" fill="#ffda50"/>
+<path d="M205 109q0-24 15-30 15 6 15 30-15 7-30 0" fill="#292942"/></g>
+<g transform="rotate(31 326 113)"><rect x="306" y="29" width="38" height="124" rx="5" fill="#ffca42"/><path d="M306 55h38V36q0-9-9-9h-20q-9 0-9 9Z" fill="#ff846e"/><path d="M306 153l19 37 19-37Z" fill="#fff6e6"/><path d="M318 177h14l-7 13Z"/><path d="M319 56v96m13-96v96"/></g>`}
+</g></svg>`}
+const count=(s)=>new Set(topics.filter(t=>t[0]===s).map(t=>t[1])).size
+function tile(i,title,desc,fn,icon='→'){return `<button class="tile" onclick="${fn}"><span class="icon" style="background:${colors[i]}">${icon}</span><span>${esc(title)}<small>${esc(desc)}</small></span>›</button>`}
+function list(ids){return ids.map(id=>{
+ const [s,p,t,q]=topics[id]
+ return tile(s,t,p+' · '+'Kartice · '+q.length+(state.scores[id]?' · Rezultat '+state.scores[id]:'')+(id<firstLesson?' · Primer':''),'topic('+id+')',s?'&lt;/&gt;':'Aa')
+}).join('')}
+function home(){
+ let ids=topics.map((_,i)=>i).reverse()
+ if(state.last!=null)ids=[state.last,...ids.filter(i=>i!==state.last)]
+ show(`<h1>Šta danas učimo?</h1><p>Izaberi školu, pronađi temu i proveri svoje znanje.</p><div class="grid">${names.map((n,s)=>`<button class="school" style="background:${colors[s]}" onclick="school(${s})">${art(s)}<div class="row"><div><small>Predmeti · ${count(s)}</small><h2>${n}</h2></div><span class="arrow">↗</span></div></button>`).join('')}</div><h2>${state.last!=null?'Nastavi učenje':'Teme za vežbanje'}</h2>${list(ids.slice(0,4))}`)
+}
+function school(s,subject){
+ const ids=topics.map((_,i)=>i).filter(i=>topics[i][0]===s)
+ const subjects=[...new Set(ids.map(i=>topics[i][1]))]
+ const selected=subjects[subject]
+ show((selected?back('school('+s+')',names[s]):back('home()'))+'<h1>'+esc(selected||names[s])+'</h1><p>'+(selected?'Teme':'Predmeti')+'</p>'+
+ (s===0&&selected==='Psihologija'?tile(0,'Zajednički ispit','15 pitanja · po 3 iz svake lekcije','exam()','★'):'')+
+ (selected?list(ids.filter(i=>topics[i][1]===selected)):subjects.map((p,j)=>tile(s,p,'Teme · '+ids.filter(i=>topics[i][1]===p).length,'school('+s+','+j+')',j+1)).join(''))+
+ `<button onclick="add(${s},${subject})">＋ Dodaj temu</button>`)
+}
+function subjectId(s,p){return [...new Set(topics.filter(t=>t[0]===s).map(t=>t[1]))].indexOf(p)}
+function topic(id){
+ const [s,p,t,q]=topics[id]
+ const lesson=lessons[id-firstLesson]
+ state.last=id;save()
+ show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1><p>Broj kartica · '+q.length+'</p>'+
+ (lesson?'<section class="panel">'+esc(lesson.intro)+'</section>'+tile(0,'Poveži parove','Pronađi pojam za svaki primjer. Ako zapneš, otvori pomoć.','workshop('+id+')','↔'):'')+
+ ['Kartice','Probni test','Simulacija ispita'].map((m,j)=>tile(s,m,['Okreni karticu i označi šta želiš da ponoviš.','Odmah vidi tačan odgovor i objašnjenje.','Rezultat i rešenja vidiš na kraju.'][j],'start('+id+','+j+')',j+1)).join(''))
+}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(id,mode,items){
+ const mixed=id==='exam'
+ const exit=mixed?'school(0,'+subjectId(0,'Psihologija')+')':'topic('+id+')'
+ const all=mixed?lessons.flatMap(l=>l.questions):topics[id][3],qs=items||shuffle(all),wrong=[]
+ let pos=0
+ function step(){
+ const shell=back(exit,mixed?'Psihologija':topics[id][2])+'<section class="panel">'
+ if(pos===qs.length){
+ const result=(pos-wrong.length)+' / '+pos
+ if(mode&&!items){state.scores[id]=result;save()}
+ show(shell+'<h2>'+(wrong.length?'Još malo vežbe!':'Bravo!')+' '+result+'</h2>'+wrong.map(([q,a,e])=>'<p>'+esc(q)+'<br><b>'+esc(a)+'</b> '+esc(e||'')+'</p>').join('')+
+ (wrong.length?'<button id="again" class="dark">Ponovi greške</button>':'')+`<button onclick="${exit}">${mixed?"Nazad na predmet":"Nazad na temu"}</button></section>`)
+ if(wrong.length)document.querySelector('#again').onclick=()=>start(id,mode,wrong)
+ return
+ }
+ const item=qs[pos], [q,a,e]=item
+ show(shell+(pos+1)+' / '+qs.length+'<progress max="'+qs.length+'" value="'+pos+'"></progress><div id="body"></div></section>')
+ const body=document.querySelector('#body')
+ function next(ok){if(!ok)wrong.push(item);pos++;step()}
+ if(!mode){
+ body.innerHTML='<button class="card">'+esc(q)+'<small>Dodirni za odgovor ↻</small></button>'
+ body.firstChild.onclick=()=>{
+ body.innerHTML='<div class="card panel">'+esc(a)+'<small>'+esc(e||'')+'</small></div><div class="wrap"><button class="bad">Ponovi</button><button class="good">Znam ✓</button></div>'
+ body.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>next(i))
+ }
+ return
+ }
+ const options=shuffle([a,...shuffle([...new Set((mixed?lessons.find(l=>l.questions.includes(item)).questions:all).map(x=>x[1]).filter(x=>x!==a))]).slice(0,3)])
+ body.innerHTML='<h2>'+esc(q)+'</h2>'+options.map(x=>'<button class="tile">'+esc(x)+'</button>').join('')
+ const buttons=body.querySelectorAll('button')
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ const ok=options[i]===a
+ if(mode===2)return next(ok)
+ buttons.forEach((btn,j)=>{btn.disabled=true;if(options[j]===a)btn.classList.add('good')})
+ if(!ok)b.classList.add('bad')
+ body.insertAdjacentHTML('beforeend','<p>'+(ok?'Tačno! ':'Tačan odgovor je '+esc(a)+'. ')+esc(e||'')+'</p><button class="dark">Dalje →</button>')
+ body.lastChild.onclick=()=>next(ok)
+ })
+ }
+ step()
+}
+// Read slide XML through the ZIP central directory, without external services.
+async function slides(file){
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer)
+ const u=i=>view.getUint32(i,true),w=i=>view.getUint16(i,true)
+ let end=bytes.length-22
+ while(end>=0&&u(end)!==0x06054b50)end--
+ if(end<0)throw Error()
+ const texts=[],decode=b=>new TextDecoder().decode(b)
+ let total=0
+ for(let n=w(end+10),p=u(end+16);n--;){
+ if(u(p)!==0x02014b50)throw Error()
+ const name=decode(bytes.subarray(p+46,p+46+w(p+28)))
+ const match=name.match(/^ppt\/slides\/slide(\d+)\.xml$/)
+ if(match){
+ const offset=u(p+42),start=offset+30+w(offset+26)+w(offset+28)
+ let data=bytes.subarray(start,start+u(p+20))
+ if(w(p+10)===8){
+ const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+ const chunks=[]
+ for await(const chunk of stream){total+=chunk.length;if(total>12000000)throw Error();chunks.push(chunk)}
+ data=await new Blob(chunks).arrayBuffer()
+ }
+ const xml=new DOMParser().parseFromString(decode(data),'application/xml')
+ texts.push([+match[1],Array.from(xml.getElementsByTagNameNS('*','p'),el=>el.textContent.trim()).filter(Boolean).join('\n')])
+ }
+ p+=46+w(p+28)+w(p+30)+w(p+32)
+ }
+ return texts.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('\n')
+}
+function add(s=0,j){
+ show(back('home()')+`<form class="panel"><h2>Nova tema</h2>
+ <label>Ustanova<select name="school">${names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')}</select></label>
+ <label>Predmet<input name="subject" required list="subjects" maxlength="80"></label><datalist id="subjects"></datalist>
+ <label>Naziv teme<input name="titleText" required maxlength="120"></label>
+ <label>Prezentacija ili beleške<input type="file" accept=".pptx,.txt,.md"></label>
+ <small>Do 20 MB. Materijali i napredak ostaju u ovom pregledaču. Za PDF kopiraj tekst ispod.</small>
+ <label>Tekst predavanja<textarea name="notes" rows="5" placeholder="RGB: Model boja za ekrane"></textarea></label>
+ <button type="button" class="good">Predloži kartice</button>
+ <label>Proveri i uredi kartice<textarea required name="cards" rows="7" placeholder="Pitanje | Odgovor | Objašnjenje"></textarea></label>
+ <small>Jedna kartica po redu. Razdvoji pitanje i odgovor znakom |. Objašnjenje je opciono. Potrebna su bar dva različita odgovora.</small>
+ <p role="status" id="notice"></p><button class="dark">Sačuvaj temu</button></form>`)
+ const f=app.querySelector('form'),{school,subject,titleText,notes,cards}=f.elements,msg=document.querySelector('#notice')
+ school.value=s
+ school.onchange=()=>{
+ const arr=[...new Set(topics.filter(t=>t[0]===+school.value).map(t=>t[1]))]
+ document.querySelector('#subjects').innerHTML=arr.map(p=>'<option>'+esc(p)+'</option>').join('')
+ subject.value=arr[j]||'';j=undefined
+ }
+ school.onchange()
+ f.querySelector('[type=file]').onchange=async ev=>{
+ const file=ev.target.files[0];if(!file)return
+ try{
+ if(file.size>20000000)throw Error()
+ const value=/\.pptx$/i.test(file.name)?await slides(file):await file.text()
+ if(!value.trim()||value.length>500000)throw Error()
+ notes.value=value;msg.textContent='Tekst je učitan. Proveri ga pre izrade kartica.'
+ }catch{msg.textContent='Ne mogu da pročitam datoteku. Nalepi tekst ručno.'}
+ }
+ f.querySelector('[type=button]').onclick=()=>{
+ const lines=notes.value.replaceAll('|',' ').split(/\n|(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean)
+ const results=[]
+ for(const line of lines){
+ const m=line.match(/^(.{1,80}?)(?:\s*[:–—]\s*|\s+(?:je|su|predstavlja|označava|-)\s+)(.+)$/i)
+ if(m)results.push('Šta znači „'+m[1]+'“? | '+m[2])
+ else if(line.split(/\s+/).length>=4)results.push(line.replace(/^(\S+)/,'_____')+' | '+line.split(/\s+/)[0])
+ }
+ if(results.length&&(!cards.value||confirm('Zameniti postojeće kartice?')))cards.value=[...new Set(results)].join('\n')
+ msg.textContent=results.length?'Pregledaj predloge i ispravi pitanja po potrebi.':'Koristi oblik Pojam: definicija ili cele rečenice.'
+ }
+ f.onsubmit=ev=>{
+ ev.preventDefault()
+ const rows=cards.value.split('\n').filter(x=>x.trim()).map(x=>x.split('|').map(v=>v.trim()))
+ const p=subject.value.trim(),t=titleText.value.trim()
+ if(!p||!t||rows.some(r=>!r[0]||!r[1]||r.length>3)||new Set(rows.map(r=>r[1])).size<2||new Set(rows.map(r=>r[0])).size!==rows.length){
+ msg.textContent='Proveri naziv, predmet i format. Unesi različita pitanja i bar dva različita odgovora.';return}
+ const data=[+school.value,p,t,rows]
+ state.topics.push(data)
+ try{save()}catch{state.topics.pop();msg.textContent='Nema prostora za čuvanje.';return}
+ topics.push(data);topic(topics.length-1)
+ }
+}
+home()
+</script></html>
