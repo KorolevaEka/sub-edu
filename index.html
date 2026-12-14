@@ -1462,7 +1462,7 @@ function review(id){
 function situations(id){start(id,1,guide[id-firstLesson][2])}
 function experience(id){
  const i=id-firstLesson,title=guide[i][0]
- show(back('topic('+id+')',topics[id][2])+'<section class="panel play"><small>ISTRAŽI · '+(i+1)+'</small><h2>'+title+'</h2><div id="play"></div></section>')
+ show(back('topic('+id+')',topics[id][2])+'<section class="panel play"><small>ISTRAŽI · '+(i>=mgStart?i-mgStart+1:i+1)+'</small><h2>'+title+'</h2><div id="play"></div></section>')
  const root=app.querySelector('#play')
  function screen(content,labels,act){
  root.innerHTML=content+'<div class="wrap">'+labels.map(x=>'<button class="dark">'+x+'</button>').join('')+'</div>'
