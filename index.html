@@ -40,6 +40,12 @@ progress{width:100%;accent-color:#654eca;margin:18px 0}.card{width:100%;min-heig
 .lab [role=status]{min-height:50px;color:#41317b;font-weight:550}
 .finish strong{color:#a76b07;font-size:42px}
 @media(prefers-reduced-motion:no-preference){.solved,.finish strong{animation:pop .35s ease-out}@keyframes pop{50%{transform:scale(1.035)}}}
+.trail,.summary,.play{border-radius:24px;padding:clamp(18px,4vw,36px);margin:22px 0;background:linear-gradient(135deg,#ebe6ff,#e2f5ef)}
+.summary{line-height:1.8;font-size:19px}
+.play{margin:auto;background:#f2efff}
+.play h2{margin:12px 0 20px}
+.stim{font-size:clamp(27px,6vw,48px);font-weight:800;text-align:center;padding:24px 4px;background:white;border-radius:20px;margin:17px 0}
+.play .wrap{margin-top:20px}.play button{min-width:52px;min-height:48px}
 </style>
 <header><nav><button class="logo" onclick="home()"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#7055df"/><path d="M9 12Q15 11 20 15Q25 11 31 12V28Q25 27 20 31Q15 27 9 28Z" fill="white"/><path d="M20 15V31" stroke="#7055df" stroke-width="2"/></svg>Učionica</button><button class="dark" onclick="add()">＋ Dodaj temu</button></nav></header>
 <main id="app"></main>
@@ -166,7 +172,7 @@ function lab(id){
  let stage=Number(localStorage.getItem(key))||0
  const header=()=>back('topic('+id+')',lessons[ix].title)
  function render(){
- if(stage===data.length){
+ if(stage===data.length){finish(id,'lab');
  show(header()+'<section class="panel finish"><strong>★ ★ ★</strong><h2>Bravo! Sve tri vježbe su riješene.</h2><div class="wrap"><button class="dark" onclick="start('+id+',1)">Probni test →</button><button id="restart">Ponovi vježbe</button></div></section>')
  app.querySelector('#restart').onclick=()=>{stage=0;localStorage.removeItem(key);render()}
  return
@@ -203,6 +209,8 @@ function lab(id){
  slot.onclick=()=>{
  if(chosen===null){status.textContent='Prvo izaberi karticu.';return}
  if(target[chosen]!==place){
+ const related=[[2,4,6],[3,1,10],[5,0,8],[3,6,0],[3,0,10]]
+ track(id,related[ix][stage],false)
  status.textContent='Pokušaj ponovo. '+hint
  slot.animate([{background:'#ffdad2'},{background:'#fff'}],{duration:500})
  return
@@ -221,6 +229,7 @@ function lab(id){
  status.textContent='★ Odlično! '+hint
  localStorage.setItem(key,stage+1)
  help.hidden=true;next.hidden=false
+ if(stage===2)finish(id,'lab')
  if(stage===2)next.textContent='Rezultat →'
  }
  }
@@ -235,7 +244,7 @@ function workshop(id){
  let done=0
  function round(){
  const group=queue.splice(0,queue.length===5?3:4)
- if(!group.length){
+ if(!group.length){finish(id,'pairs');
  show('<section class="panel"><h2>Bravo! Svih '+done+' parova je povezano.</h2><button class="dark" onclick="topic('+id+')">Nazad na temu</button></section>')
  return
  }
@@ -256,7 +265,7 @@ function workshop(id){
  }
  buttons.forEach((b,i)=>b.onclick=()=>{
  if(!go.hidden)return
- if(choices[i]!==group[0]){
+ if(choices[i]!==group[0]){track(id,lesson.questions.indexOf(group[0]),false);
  b.classList.add('bad');feedback.textContent='Pokušaj ponovo. '+choices[i][1]+' — '+choices[i][2];return
  }
  b.classList.add('good');b.disabled=true;done++;refresh()
@@ -296,7 +305,7 @@ const count=(s)=>new Set(topics.filter(t=>t[0]===s).map(t=>t[1])).size
 function tile(i,title,desc,fn,icon='→'){return `<button class="tile" onclick="${fn}"><span class="icon" style="background:${colors[i]}">${icon}</span><span>${esc(title)}<small>${esc(desc)}</small></span>›</button>`}
 function list(ids){return ids.map(id=>{
  const [s,p,t,q]=topics[id]
- return tile(s,t,p+' · '+'Kartice · '+q.length+(state.scores[id]?' · Rezultat '+state.scores[id]:'')+(id<firstLesson?' · Primer':''),'topic('+id+')',s?'&lt;/&gt;':'Aa')
+ return tile(s,t,p+' · '+(lessons[id-firstLesson]?(stars(id)===6?'🏆 Završeno · ':'★ '+stars(id)+'/6 · '):'')+'Kartice · '+q.length+(state.scores[id]?' · Rezultat '+state.scores[id]:'')+(id<firstLesson?' · Primer':''),'topic('+id+')',s?'&lt;/&gt;':'Aa')
 }).join('')}
 function home(){
  let ids=topics.map((_,i)=>i).reverse()
@@ -313,34 +322,197 @@ function school(s,subject){
  `<button onclick="add(${s},${subject})">＋ Dodaj temu</button>`)
 }
 function subjectId(s,p){return [...new Set(topics.filter(t=>t[0]===s).map(t=>t[1]))].indexOf(p)}
+
+// Guided path for the five psychology lessons
+const guide=[
+['Šta vidiš, a šta doživljavaš?',
+'Psihički život obuhvata procese (mišljenje, osjećanja i htijenje) i osobine (navike, sposobnosti i interesovanja). Ponašanje opažamo spolja, a doživljaj poznajemo iz ličnog iskustva. Teorija objašnjava pojave, praksa koristi ta saznanja. Vunt je 1879. osnovao prvu laboratoriju za eksperimentalnu psihologiju.',
+[['Mila pred usmeni ispit tapka prstima. Šta drug iz klupe može neposredno da opazi?','Pokrete prstiju','Strah od ocjene','Želju da ode','Pokret je vidljiv. O strahu i željama možemo samo pretpostavljati dok ih Mila ne opiše.'],
+['Psiholog uvodi kraće pauze na časovima jer su istraživanja pokazala kada pažnja opada. Koji zadatak ostvaruje?','Praktični','Teorijski','Oba su samo posmatranje','Primjena saznanja u nastavi je praktični zadatak.']]],
+['Boja ili riječ?',
+'Problem vodi do plana, izbora postupaka, sprovođenja i tumačenja rezultata. U eksperimentu mijenjamo nezavisnu promjenljivu i mjerimo zavisnu. Pri posmatranju ne uvodimo promjenu. Intervju je usmen, upitnik sadrži pitanja, a skala izražava stepen. Valjanost govori šta test mjeri, pouzdanost koliko je dosljedan.',
+[['Dvije grupe čitaju isti tekst. Jedna sluša muziku, druga radi u tišini. Broj zapamćenih riječi je…','Zavisna promjenljiva','Nezavisna promjenljiva','Kontrolna grupa','Mjerimo broj riječi, a mijenjamo zvučne uslove.'],
+['Urednik pita učenike s kim bi najradije pravili školski časopis. Istražuje veze u razredu. Šta koristi?','Sociometrijski postupak','Test sposobnosti','Projektivnu tehniku','Izbor saradnika otkriva odnose među članovima grupe.']]],
+['Označi dijelove neurona',
+'Receptori primaju draži. Senzitivna vlakna vode impulse ka centralnom nervnom sistemu (mozak i kičmena moždina), a motorna ka efektorima. Kod tipičnog neurona dendriti primaju signale, tijelo ćelije ih objedinjuje, a akson provodi impuls ka završecima. Filogeneza prati razvoj vrste, ontogeneza razvoj pojedinca.',
+[['Zatvorenih očiju znaš da ti je lakat savijen. Šta ti daje tu informaciju?','Proprioceptori','Žlijezde','Motorna vlakna','Proprioceptori daju informacije o položaju i pokretima tijela.'],
+['Dok crtaš, mišići pokreću olovku. Koju ulogu imaju mišići?','Efektori','Receptori','Centri za obradu','Mišići izvršavaju odgovor pokretom.']]],
+['Kad se pravilo promijeni',
+'Učenje je relativno trajna promjena nastala kroz aktivnost. Habituacija slabi reakciju, senzitizacija je pojačava. Uvid donosi naglo rješenje, imitacija prati model. Kad staro znanje pomaže, transfer je pozitivan. Kad smeta, negativan je. Bez uticaja je nulti.',
+[['Nakon sedam dana u štampariji više ne primjećuješ stalno zujanje ventilatora. Šta se dogodilo?','Habituacija','Senzitizacija','Imitacija','Ista draž postepeno izaziva slabiju reakciju.'],
+['U novom programu prečica za čuvanje iz starog programa zatvara prozor. Stalno je pritiskaš greškom. Koji je transfer?','Negativan','Pozitivan','Nulti','Ranije usvojena radnja otežava novu.']]],
+['Zapamti niz',
+'Senzorno pamćenje kratko čuva utiske. Pažnja izdvaja informacije za kratkoročno pamćenje, a povezivanje sa značenjem olakšava dugoročno zadržavanje. Rekognicija je prepoznavanje, reprodukcija samostalno obnavljanje. Kada staro ometa novo, inhibicija je proaktivna. Kada novo ometa staro, retroaktivna je.',
+[['Promijenila si šifru ormarića, ali uporno unosiš staru. Koja je inhibicija?','Proaktivna','Retroaktivna','Nema ometanja','Stara šifra ometa prisjećanje nove.'],
+['Za pjesmu ti je prvi put trebalo osam čitanja, a mjesec kasnije samo tri. Šta pokazuje ta razlika?','Uštedu pri ponovnom učenju','Senzorno pamćenje','Interferenciju','Pet čitanja manje pokazuje da je nešto od prethodnog učenja ostalo.']]]
+]
+state.paths??={}
+function pathFor(id){
+ const p=state.paths[id]??={done:{},miss:{}}
+ if(+localStorage.getItem('psi-lab-'+(id-firstLesson))===3)p.done.lab=true
+ if(state.scores[id])p.done.test=true
+ return p
+}
+function finish(id,k){pathFor(id).done[k]=true;save()}
+function track(id,key,ok){
+ const m=pathFor(id).miss
+ if(!ok)m[key]=Math.min(3,(m[key]||0)+1)
+ else if(m[key]&&!--m[key])delete m[key]
+ save()
+}
+const stages=['experience','lab','pairs','cases','cards','test']
+function stars(id){return stages.filter(k=>pathFor(id).done[k]).length}
+function recap(id){
+ return '<section class="summary"><h2>Ukratko</h2>'+guide[id-firstLesson][1]+'</section>'
+}
+function mapView(id){
+ const [title]=guide[id-firstLesson],p=pathFor(id),n=stars(id)
+ const steps=[[title,'Isprobaj i otkrij','experience'],['Interaktivne vježbe','Poređaj · Razvrstaj · Dopuni   ★ '+(+localStorage.getItem('psi-lab-'+(id-firstLesson))||0)+'/3','lab'],['Poveži parove','Spoji pojmove i primjere','workshop'],['Iz života','Dvije situacije iz svakodnevice','situations'],['Kartice','Prisjeti se pa okreni karticu','start'],['Probni test','Odgovori uz objašnjenja','start']]
+ const weak=Object.keys(p.miss).length
+ return '<p>'+lessons[id-firstLesson].intro+'</p><section class="trail"><div class="row"><b>'+(n===6?'🏆 Završena tema':'Put kroz temu')+'</b><b>★ '+n+' / 6</b></div><progress max="6" value="'+n+'"></progress><div class="wrap"><button onclick="notes('+id+')">Ukratko</button>'+(weak?'<button class="dark" onclick="review('+id+')">Ponovi teško gradivo · '+weak+'</button>':'')+'</div></section>'+
+ steps.map(([name,desc,fn],i)=>tile(p.done[stages[i]]?0:1,name,(p.done[stages[i]]?'Završeno · Ponovi — ':'')+desc,fn+'('+id+(i===5?',1':i===4?',0':'')+')',p.done[stages[i]]?'★':i+1)).join('')+
+ tile(1,'Simulacija ispita','Rezultati na kraju · dodatna provjera','start('+id+',2)','✓')
+}
+function notes(id){show(back('topic('+id+')',topics[id][2])+recap(id)+'<button class="dark" onclick="start('+id+',0)">Ponovi kartice</button>')}
+function review(id){
+ const p=pathFor(id),keys=shuffle(Object.keys(p.miss)).sort((a,b)=>p.miss[b]-p.miss[a])
+ const qs=keys.map(k=>k[0]==='s'?guide[id-firstLesson][2][+k.slice(1)]:topics[id][3][+k]).filter(Boolean)
+ if(qs.length)start(id,1,qs.slice(0,6))
+ else topic(id)
+}
+function situations(id){start(id,1,guide[id-firstLesson][2])}
+function experience(id){
+ const i=id-firstLesson,title=guide[i][0]
+ show(back('topic('+id+')',topics[id][2])+'<section class="panel play"><small>ISTRAŽI · '+(i+1)+'</small><h2>'+title+'</h2><div id="play"></div></section>')
+ const root=app.querySelector('#play')
+ function screen(content,labels,act){
+ root.innerHTML=content+'<div class="wrap">'+labels.map(x=>'<button class="dark">'+x+'</button>').join('')+'</div>'
+ root.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>act(j))
+ }
+ function end(message){
+ finish(id,'experience')
+ screen('<h2>★ Završeno</h2><p>'+message+'</p><small>Ovo je demonstracija za učenje. Rezultat zavisi i od uslova i vježbe.</small>',['Nazad na temu','Ponovi'],j=>j?experience(id):topic(id))
+ }
+ if(i===0){
+ screen('<p>Lagano tapkaj prstom po stolu. Obrati pažnju na osjećaj dodira. Šta bi neko ko te gleda mogao da vidi?</p>',['Pokret prsta','Moj osjećaj dodira'],j=>{
+ if(j){root.querySelector('p').textContent='Dodir osjećaš ti. Šta druga osoba može da vidi?';return}
+ screen('<p>Šta si primijetila dok si tapkala?</p>',['Pritisak','Toplotu','Nešto drugo'],()=>end('Pokret je spoljašnje ponašanje. Tvoj opis osjećaja je izvještaj o neposrednom iskustvu.'))
+ });return
+ }
+ if(i===2){
+ const parts=['Dendriti','Tijelo ćelije','Akson','Završeci aksona']
+ const hints=['Razgranati nastavci primaju signale.','Ovdje je jedro ćelije.','Dugi nastavak provodi impuls.','Na kraju aksona signal se prenosi dalje.']
+ const points=[[44,48],[106,132],[230,67],[375,42]]
+ root.innerHTML=`<svg viewBox="0 0 420 166" width="100%" role="img" aria-label="Šema neurona sa četiri označena mjesta">
+ <rect width="420" height="166" fill="#f3efff" rx="18"/>
+ <g fill="none" stroke="#674fc4" stroke-width="5" stroke-linecap="round"><path d="M101 85L57 62 22 70M57 62L48 25M53 45L21 36M102 80L87 41 98 21M87 41L71 28M95 92L51 110 29 144M51 110L21 99M51 110L60 146M118 84Q163 77 191 84T273 84L333 84M333 84L359 55 394 46M359 55L360 25M333 84L372 84 397 72M333 84L361 115 396 127M361 115L367 143"/></g>
+ <circle cx="105" cy="85" r="29" fill="#a795fa"/><circle cx="105" cy="85" r="12" fill="#5540a4"/>
+ <path d="M159 81h38M247 85h38" stroke="#46b9ad" stroke-width="15" stroke-linecap="round"/>
+ ${points.map(([x,y],j)=>'<g><circle cx="'+x+'" cy="'+y+'" r="14" fill="#242d42"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="white" font-size="17">'+(j+1)+'</text></g>').join('')}</svg>
+ <p>Izaberi naziv za svaki broj.</p><div id="labels"></div><p role="status"></p><div class="wrap" id="choices"></div>`
+ const picked=[],order=shuffle([0,1,2,3])
+ function draw(){
+ const n=order[picked.length],box=root.querySelector('#choices')
+ root.querySelector('#labels').innerHTML=picked.map(k=>'<p>✓ '+(k+1)+' · '+parts[k]+'</p>').join('')
+ if(n===undefined){finish(id,'experience');box.innerHTML='<button class="dark" onclick="topic('+id+')">★ Nazad na temu</button>';return}
+ root.querySelector('p').textContent='Koji dio označava broj '+(n+1)+'?'
+ const opts=shuffle(order.filter(k=>!picked.includes(k)))
+ box.innerHTML=opts.map(k=>'<button>'+parts[k]+'</button>').join('')
+ box.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{
+ root.querySelector('[role=status]').textContent=(opts[j]===n?'Tačno! ':'Pokušaj ponovo. ')+hints[n]
+ if(opts[j]===n){picked.push(n);draw()}
+ })
+ }
+ draw();return
+ }
+ if(i===4){
+ const digits=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,6)
+ screen('<p>Zapamti šest cifara redom. Niz će nestati poslije 5 sekundi. Zatim unesi cifre istim redom.</p>',['Prikaži niz'],()=>{
+ root.innerHTML='<div class="stim">'+digits.join(' ')+'</div><p>Zapamti redoslijed…</p>'
+ setTimeout(()=>{
+ if(!root.isConnected)return
+ const input=[]
+ function enter(){
+ if(input.length===digits.length){
+ const score=input.filter((x,k)=>x===digits[k]).length
+ end('Na pravom mjestu · '+score+'/6<br>Niz · '+digits.join(' ')+'<br>Tvoj unos · '+input.join(' ')+'<br>Ovo je reprodukcija redoslijeda. Pokušaj ponovo i grupiši cifre u parove.');return
+ }
+ screen('<p>Izaberi cifre redom</p><div class="stim">'+input.join(' ')+' _</div>',[1,2,3,4,5,6,7,8,9,'Obriši'],k=>{if(k===9)input.pop();else input.push(k+1);enter()})
+ }
+ enter()
+ },5000)
+ });return
+ }
+ const color=i===1,labels=color?['Plava','Crvena']:['← Lijevo','Desno →']
+ const scores=[],rounds=['Prvi krug','Drugi krug']
+ const task=()=>color?'Izaberi boju slova. Zanemari značenje riječi.':scores.length?'Sada pritisni suprotnu strelicu.':'Pritisni strelicu koja odgovara prikazanoj.'
+ function round(){
+ const trials=shuffle([0,1,0,1,0,1])
+ let count=0,time=0
+ screen('<p>'+rounds[scores.length]+' · 6 pokušaja</p><p>'+task()+'</p>',['Počni'],trial)
+ function trial(){
+ const second=scores.length===1
+ if(!trials.length){
+ scores.push(count+'/6 · '+(time/1000).toFixed(1)+' s')
+ if(!second)return round()
+ end('Prvi krug · '+scores[0]+'<br>Drugi krug · '+scores[1]+'<br>'+(color?'Prvo su se boja i riječ slagale, zatim nisu. Čitanje može ometati imenovanje boje. Mijenjali smo slaganje, a mjerili vrijeme i tačnost.':'Ako je prvi način odgovaranja ometao drugi, osjetila si negativan transfer. Promjena pravila ne mora svima biti jednako teška.'));return
+ }
+ const value=trials.pop(),other=second?1-value:value
+ const stimulus=color?'<span style="color:'+(value?'#bf263a':'#164bd1')+'">'+labels[other]+'</span>':['←','→'][value]
+ screen('<small>'+rounds[scores.length]+' · '+(6-trials.length)+'/6</small><div class="stim">'+stimulus+'</div><p>'+task()+'</p>',labels,k=>{
+ time+=performance.now()-begin
+ const ok=k===(color?value:other)
+ if(ok)count++
+ screen('<p>'+(ok?'Tačno!':'Tačan odgovor · '+labels[color?value:other])+'</p>',['Dalje →'],trial)
+ })
+ const begin=performance.now()
+ }
+ }
+ round()
+}
+
 function topic(id){
  const [s,p,t,q]=topics[id]
  const lesson=lessons[id-firstLesson]
  state.last=id;save()
+ if(lesson)return show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1>'+mapView(id))
  show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1><p>Broj kartica · '+q.length+'</p>'+
- (lesson?'<section class="panel">'+esc(lesson.intro)+'</section>'+tile(1,'Interaktivne vježbe','Poređaj · Razvrstaj · Dopuni   ★ '+(Number(localStorage.getItem('psi-lab-'+(id-firstLesson)))||0)+'/3','lab('+id+')','★')+tile(0,'Poveži parove','Pronađi pojam za svaki primjer. Ako zapneš, otvori pomoć.','workshop('+id+')','↔'):'')+
+
  ['Kartice','Probni test','Simulacija ispita'].map((m,j)=>tile(s,m,['Okreni karticu i označi šta želiš da ponoviš.','Odmah vidi tačan odgovor i objašnjenje.','Rezultat i rešenja vidiš na kraju.'][j],'start('+id+','+j+')',j+1)).join(''))
 }
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function start(id,mode,items){
  const mixed=id==='exam'
+ const lesson=lessons[id-firstLesson],cases=guide[id-firstLesson]?.[2]
+ const scenarios=items===cases&&!!cases
  const exit=mixed?'school(0,'+subjectId(0,'Psihologija')+')':'topic('+id+')'
  const all=mixed?lessons.flatMap(l=>l.questions):topics[id][3],qs=items||shuffle(all),wrong=[]
+ if(lesson&&!items&&mode!==2){
+ const miss=pathFor(id).miss
+ qs.sort((a,b)=>(miss[all.indexOf(b)]||0)-(miss[all.indexOf(a)]||0))
+ }
  let pos=0
  function step(){
  const shell=back(exit,mixed?'Psihologija':topics[id][2])+'<section class="panel">'
  if(pos===qs.length){
+ if(lesson&&scenarios)finish(id,'cases')
+ if(lesson&&!items)finish(id,mode?'test':'cards')
  const result=(pos-wrong.length)+' / '+pos
  if(mode&&!items){state.scores[id]=result;save()}
- show(shell+'<h2>'+(wrong.length?'Još malo vežbe!':'Bravo!')+' '+result+'</h2>'+wrong.map(([q,a,e])=>'<p>'+esc(q)+'<br><b>'+esc(a)+'</b> '+esc(e||'')+'</p>').join('')+
+ show(shell+'<h2>'+(wrong.length?'Još malo vežbe!':'Bravo!')+' '+result+'</h2>'+(lesson&&!mode?recap(id):'')+wrong.map(([q,a,...details])=>'<p>'+esc(q)+'<br><b>'+esc(a)+'</b> '+esc(details.at(-1)||'')+'</p>').join('')+
  (wrong.length?'<button id="again" class="dark">Ponovi greške</button>':'')+`<button onclick="${exit}">${mixed?"Nazad na predmet":"Nazad na temu"}</button></section>`)
+ if(lesson&&mode)app.querySelector('.panel').insertAdjacentHTML('beforeend','<button onclick="notes('+id+')">Ukratko</button>')
+ if(lesson&&!mode)app.querySelector('.panel').insertAdjacentHTML('beforeend','<button class="good" onclick="notes('+id+')">Otvori sažetak</button>')
  if(wrong.length)document.querySelector('#again').onclick=()=>start(id,mode,wrong)
  return
  }
- const item=qs[pos], [q,a,e]=item
+ const item=qs[pos], [q,a]=item,e=item.at(-1)===a?'':item.at(-1),scenario=cases?.indexOf(item)??-1
  show(shell+(pos+1)+' / '+qs.length+'<progress max="'+qs.length+'" value="'+pos+'"></progress><div id="body"></div></section>')
  const body=document.querySelector('#body')
- function next(ok){if(!ok)wrong.push(item);pos++;step()}
+ function next(ok){
+ const owner=mixed?firstLesson+lessons.findIndex(l=>l.questions.includes(item)):id
+ if(lessons[owner-firstLesson])track(owner,scenario>=0?'s'+scenario:topics[owner][3].indexOf(item),ok)
+ if(!ok)wrong.push(item);pos++;step()}
  if(!mode){
  body.innerHTML='<button class="card">'+esc(q)+'<small>Dodirni za odgovor ↻</small></button>'
  body.firstChild.onclick=()=>{
@@ -349,7 +521,7 @@ function start(id,mode,items){
  }
  return
  }
- const options=shuffle([a,...shuffle([...new Set((mixed?lessons.find(l=>l.questions.includes(item)).questions:all).map(x=>x[1]).filter(x=>x!==a))]).slice(0,3)])
+ const options=scenario>=0?shuffle(item.slice(1,4)):shuffle([a,...shuffle([...new Set((mixed?lessons.find(l=>l.questions.includes(item)).questions:all).map(x=>x[1]).filter(x=>x!==a))]).slice(0,3)])
  body.innerHTML='<h2>'+esc(q)+'</h2>'+options.map(x=>'<button class="tile">'+esc(x)+'</button>').join('')
  const buttons=body.querySelectorAll('button')
  buttons.forEach((b,i)=>b.onclick=()=>{
