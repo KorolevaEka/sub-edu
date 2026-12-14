@@ -414,7 +414,7 @@ function experience(id){
  function draw(){
  const n=order[picked.length],box=root.querySelector('#choices')
  root.querySelector('#labels').innerHTML=picked.map(k=>'<p>✓ '+(k+1)+' · '+parts[k]+'</p>').join('')
- if(n===undefined){finish(id,'experience');box.innerHTML='<button class="dark" onclick="topic('+id+')">★ Nazad na temu</button>';return}
+ if(n===undefined){root.querySelector('p').textContent='Bravo! Sva četiri dijela su označena.';finish(id,'experience');box.innerHTML='<button class="dark" onclick="topic('+id+')">★ Nazad na temu</button>';return}
  root.querySelector('p').textContent='Koji dio označava broj '+(n+1)+'?'
  const opts=shuffle(order.filter(k=>!picked.includes(k)))
  box.innerHTML=opts.map(k=>'<button>'+parts[k]+'</button>').join('')
