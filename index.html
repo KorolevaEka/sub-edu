@@ -201,6 +201,953 @@ const firstLesson=demos.length
 for(const l of lessons)demos.push([0,'Psihologija',l.title,l.questions])
 
 // Each lesson has a sequence, a classification challenge and a cloze activity.
+const mgName='Poslovna komunikacija · MG120'
+const mgStart=lessons.length
+const mg=[
+ {
+  "title": "L01 · Uvod u poslovnu komunikaciju",
+  "intro": "Komunikacija je proces razumevanja i deljenja značenja. Zamisli da timu šalješ novi rok. Kako znaš da je poruka shvaćena?",
+  "questions": [
+   [
+    "Ko oblikuje i šalje poruku?",
+    "Izvor",
+    "To je, na primer, vođa tima koji objavljuje rok."
+   ],
+   [
+    "Šta nosi sadržaj i značenje?",
+    "Poruka",
+    "To je ono što saopštavamo, recimo novi datum isporuke."
+   ],
+   [
+    "Šta je e-pošta u procesu prenosa obaveštenja?",
+    "Kanal",
+    "To je put kojim poruka stiže."
+   ],
+   [
+    "Ko tumači primljenu poruku?",
+    "Primalac",
+    "On povezuje sadržaj sa svojim iskustvom."
+   ],
+   [
+    "Kolega odgovara da je razumeo zadatak. Koji je to element?",
+    "Povratna informacija",
+    "Reakcija pokazuje kako je poruka primljena."
+   ],
+   [
+    "Kako nazivamo fizički prostor i uslove razgovora?",
+    "Okruženje",
+    "Primer je osvetljenje sale."
+   ],
+   [
+    "Šta određuje da li se obraćamo formalno ili prijateljski?",
+    "Kontekst",
+    "Važni su povod i odnos učesnika."
+   ],
+   [
+    "Kako zovemo šum koji prekida video-poziv?",
+    "Smetnje",
+    "Ometa prenos poruke."
+   ],
+   [
+    "Koji model naglašava da dok govorimo istovremeno primamo reakcije?",
+    "Transakcioni model",
+    "Učesnici šalju i primaju signale u isto vreme."
+   ],
+   [
+    "Koji model objašnjava zajedničko građenje značenja?",
+    "Konstruktivistički model",
+    "Sagovornici zajedno utvrđuju šta ideja znači."
+   ],
+   [
+    "Koje pravilo traži da publiku tretiraš kako želiš da ona tretira tebe?",
+    "Zlatno pravilo",
+    "Uvažavaj vreme, potrebe i dostojanstvo drugih."
+   ],
+   [
+    "U sebi uvežbavaš razgovor sa šefom. Koji je nivo?",
+    "Intrapersonalna komunikacija",
+    "Učesnik vodi unutrašnji dijalog."
+   ],
+   [
+    "Dvoje kolega razgovara nasamo. Koji je nivo?",
+    "Interpersonalna komunikacija",
+    "Razmena se odvija između dve osobe."
+   ],
+   [
+    "Pet članova tima zajedno planira sprint. Koji je nivo?",
+    "Grupna komunikacija",
+    "Mala grupa razmenjuje ideje i koordinira rad."
+   ],
+   [
+    "Govornica predstavlja projekat pred punom salom. Koji je nivo?",
+    "Javna komunikacija",
+    "Obraća se okupljenoj publici."
+   ],
+   [
+    "Kompanija objavljuje oglas na nacionalnoj televiziji. Koji je nivo?",
+    "Masovna komunikacija",
+    "Medij prenosi poruku širokoj publici."
+   ]
+  ],
+  "summary": "Izvor šalje poruku kanalom primaocu. Primalac daje povratnu informaciju. Okruženje čine fizički uslovi, kontekst određuje okolnosti i odnos, a smetnje remete prenos. Transakcioni model ističe istovremenu razmenu, konstruktivistički zajedničko stvaranje značenja. Efektivna poruka postiže cilj. Pripremi se, organizuj činjenice, budi jasan, sažet i tačan. Omogući jednak pristup, pokaži poštovanje i priznaj kada nešto ne znaš.",
+  "labs": [
+   [
+    "Put obaveštenja",
+    "Od autora do reakcije na poruku.",
+    "Izvor sastavlja poruku|Slanje putem kanala|Primalac tumači sadržaj|Povratna informacija"
+   ],
+   [
+    "Ko učestvuje?",
+    "Razlikuj unutrašnji dijalog od razmene udvoje.",
+    "Intrapersonalna:Razmišljanje u sebi|Mentalna proba govora;Interpersonalna:Razgovor dva kolege|Intervju u dvoje"
+   ],
+   [
+    "Dva modela",
+    "Šta se razmenjuje, a šta se zajednički gradi?",
+    "Istovremenu razmenu ističe _ model, a stvaranje zajedničkog značenja _ model.",
+    "transakcioni|konstruktivistički",
+    "masovni|javni"
+   ]
+  ],
+  "practice": [
+   [
+    "Klijent traži izveštaj do petka. Koji odgovor proverava da li ste se razumeli?",
+    "Da proverim, šaljem završni PDF do petka u 12?",
+    "Važi, biće uskoro.",
+    "Ponavljanjem formata i roka otkrivaš nesporazum pre početka rada."
+   ],
+   [
+    "Na pozivu se prekida zvuk. Šta prvo radiš?",
+    "Pošaljem ključne tačke u četu i tražim potvrdu.",
+    "Govorim još brže.",
+    "Promena kanala smanjuje uticaj smetnji."
+   ]
+  ],
+  "name": "Potvrdi dogovor",
+  "cases": [
+   [
+    "Uprava šalje promenu roka preko Teams-a. Šta je ovde Teams?",
+    "Kanal",
+    "Primalac",
+    "Povratna informacija",
+    "To je put kojim poruka stiže."
+   ],
+   [
+    "Pred intervju u sebi smišljaš odgovore. Koji nivo komunikacije koristiš?",
+    "Intrapersonalna komunikacija",
+    "Interpersonalna komunikacija",
+    "Grupna komunikacija",
+    "Učesnik vodi unutrašnji dijalog."
+   ]
+  ]
+ },
+ {
+  "title": "L02 · Isporuka poruke i razumevanje publike",
+  "intro": "Ista reč može imati drugačiji smisao za programera i klijenta. Proveri kako publika tumači izraze koje koristiš.",
+  "questions": [
+   [
+    "Koja poruka prenosi ono što namerno kažeš?",
+    "Primarna poruka",
+    "To je planirani sadržaj."
+   ],
+   [
+    "Kako nazivamo nenamerni utisak koji ostavljamo?",
+    "Sekundarna poruka",
+    "Publika može zapaziti nervozu koju nismo želeli da pokažemo."
+   ],
+   [
+    "Koja poruka tonom ili gestom prati izgovorene reči?",
+    "Pomoćna poruka",
+    "Pomaže primaocu da protumači sadržaj."
+   ],
+   [
+    "Kako nazivamo sliku koju osoba ima o sebi?",
+    "Self-koncept",
+    "Svest o sopstvenim stavovima olakšava samorazumevanje."
+   ],
+   [
+    "Kako nazivamo izbor, organizovanje i tumačenje čulnih informacija?",
+    "Percepcija",
+    "Različita iskustva mogu dovesti do različitih zaključaka."
+   ],
+   [
+    "Ponoviš smisao sagovornikovih reči i proveriš da li si razumeo. Koja je veština?",
+    "Aktivno slušanje",
+    "Slušaj bez prekidanja, pitaj i parafraziraj."
+   ],
+   [
+    "Šta je API za klijenta koji ne poznaje stručni rečnik?",
+    "Žargon",
+    "Stručni izraz može pomoći stručnjacima, ali zbuniti početnike."
+   ],
+   [
+    "Šta je izraz „kul“ u zvaničnom dopisu?",
+    "Sleng",
+    "Neformalni grupni govor nije prikladan za svaku publiku."
+   ],
+   [
+    "Kako zovemo izlizanu frazu poput „uvek korak ispred“?",
+    "Kliše",
+    "Često ponavljanje joj je oduzelo snagu."
+   ],
+   [
+    "Kako se zove ublažen izraz za neprijatnu pojavu?",
+    "Eufemizam",
+    "Primer je „višak zaposlenih“ umesto direktnog opisa otpuštanja."
+   ],
+   [
+    "Kako zovemo namerno prikrivanje značenja radi manipulacije?",
+    "Dvostruki govor",
+    "Cilj je da primalac stekne pogrešan utisak."
+   ],
+   [
+    "Šta predstavlja osnovno, doslovno značenje reči?",
+    "Denotacija",
+    "Konotacija obuhvata dodatne asocijacije."
+   ],
+   [
+    "Šta je fraza „pređimo na sledeći primer“?",
+    "Putokaz",
+    "Usmerava pažnju na tok poruke."
+   ]
+  ],
+  "summary": "Jezik ima pravila, oblikuje i organizuje stvarnost, simboličan je i apstraktan. Razlikuj sintaksu, semantiku i kontekst. Šest prepreka su kliše, žargon, sleng, seksistički i rasistički jezik, eufemizmi i dvostruki govor. Za naglašavanje koristi slike, putokaze, interne rezimee, najave i ponavljanje. Na percepciju utiču fizičke karakteristike, psihološko stanje, kultura i simboli identiteta. Analiziraj znanje i potrebe publike, slušaj i proveri razumevanje.",
+  "labs": [
+   [
+    "Pet delova poruke",
+    "Od privlačenja pažnje do onoga što ostaje u pamćenju.",
+    "Izjava pažnje|Uvod|Telo|Zaključak|Preostala poruka"
+   ],
+   [
+    "Jezik dve grupe",
+    "Odvoji stručne izraze od neformalnih.",
+    "Žargon:Endpoint|Refaktorisanje;Sleng:Kul|Vrh fora"
+   ],
+   [
+    "Kako opažamo?",
+    "Prvo biramo, zatim povezujemo i tumačimo.",
+    "Posle selekcije sledi _, a zatim _.",
+    "organizacija|interpretacija",
+    "sintaksa|najava"
+   ]
+  ],
+  "practice": [
+   [
+    "Klijent ne zna šta je timeout. Koju formulaciju biraš?",
+    "Sistem nije odgovorio na vreme. Pokušajte ponovo.",
+    "Backend je vratio timeout.",
+    "Zameni žargon posledicom koju klijent vidi."
+   ],
+   [
+    "Klijent kaže da mu izveštaj nije pregledan. Kako proveravaš šta mu smeta?",
+    "Da li želite da ukupan trošak bude na vrhu?",
+    "Ali sve je tu.",
+    "Konkretno pitanje proverava tvoje tumačenje."
+   ]
+  ],
+  "name": "Prevedi za klijenta",
+  "cases": [
+   [
+    "Klijent ne razume izraze „deploy“ i „rollback“. Na koju prepreku nailazi?",
+    "Žargon",
+    "Sleng",
+    "Kliše",
+    "Stručni izraz može pomoći stručnjacima, ali zbuniti početnike."
+   ],
+   [
+    "Koleginica prepričava tvoj zahtev da proveri da li ga je dobro razumela. Šta primenjuje?",
+    "Aktivno slušanje",
+    "Žargon",
+    "Sleng",
+    "Slušaj bez prekidanja, pitaj i parafraziraj."
+   ]
+  ]
+ },
+ {
+  "title": "L03 · Efektivno poslovno pisanje",
+  "intro": "Usmeno možeš odmah razjasniti nedoumicu. Pisani dokument ostaje čitaocu i mora biti razumljiv i bez tvog prisustva.",
+  "questions": [
+   [
+    "Koji oblik u razgovoru omogućava neposredno pojašnjenje tonom i gestom?",
+    "Usmena komunikacija",
+    "Sagovornik može odmah da postavi pitanje."
+   ],
+   [
+    "Koji oblik ostavlja dokument koji se može ponovo pročitati?",
+    "Pisana komunikacija",
+    "Struktura i preciznost pomažu bez prisustva autora."
+   ],
+   [
+    "Argument se oslanja na podatke i logiku. Koji je element?",
+    "Logos",
+    "Brojevi i obrazloženja podržavaju tvrdnju."
+   ],
+   [
+    "Autor ističe iskustvo i pouzdane izvore. Na šta se oslanja?",
+    "Etos",
+    "Gradi kredibilitet i poverenje."
+   ],
+   [
+    "Priča o korisniku izaziva empatiju. Koji je element?",
+    "Patos",
+    "Poruka se povezuje sa osećanjima publike."
+   ],
+   [
+    "Koji stil koristi razgovorne izraze poput „Ajd baci pogled“?",
+    "Kolokvijalni stil",
+    "Prikladan je samo u odgovarajućem bliskom okruženju."
+   ],
+   [
+    "„Zdravo, možeš li danas da pogledaš nacrt?“ Koji je stil?",
+    "Ležerni stil",
+    "Prijateljski je i neformalan, bez izrazitog slenga."
+   ],
+   [
+    "„Poštovani, molimo Vas da potvrdite prijem.“ Koji je stil?",
+    "Formalni stil",
+    "Koristi se u zvaničnim dopisima."
+   ],
+   [
+    "Kako nazivamo uklanjanje suvišnih reči bez gubitka smisla?",
+    "Konciznost",
+    "Čitalac brže dolazi do bitnog."
+   ],
+   [
+    "Poruka je postigla planirani cilj. Koja je to osobina?",
+    "Efektivnost",
+    "Efikasnost se odnosi na uštedu vremena i resursa."
+   ]
+  ],
+  "summary": "Deset strategija za prevazilaženje prepreka u pisanju su jasnoća i sažetost, prikladan ton, struktura, jasna svrha, razumljiv rečnik, pravopis i gramatika, revizija uz povratne informacije, stil prilagođen čitaocu, uklanjanje dvosmislenosti i pravovremenost. Svesno biraj konkretne reči, proveri tvrdnje i poštuj kontekst. Logos se oslanja na razloge, etos na poverenje, patos na osećanja.",
+  "labs": [
+   [
+    "Sastavi dopis",
+    "Najavi temu, potkrepi je i zaokruži.",
+    "Uvod|Razrada|Zaključak"
+   ],
+   [
+    "Čime ubeđuješ?",
+    "Razlikuj dokaz i emociju.",
+    "Logos:Statistika|Logički zaključak;Patos:Saosećanje|Uzbudljiva priča"
+   ],
+   [
+    "Stil i poverenje",
+    "Razmisli o očekivanjima zvanične publike.",
+    "Za službeni dopis biram _ stil, a kredibilitet autora označava _.",
+    "formalni|etos",
+    "ležerni|patos"
+   ]
+  ],
+  "practice": [
+   [
+    "Izaberi precizan zahtev koji možeš odmah izvršiti.",
+    "Pošalji tabelu prodaje do 15 h danas.",
+    "Pošalji ono uskoro.",
+    "Navedi predmet i rok."
+   ],
+   [
+    "Pišeš komisiji prvi put. Kako počinješ?",
+    "Poštovani članovi komisije,",
+    "Ćao ekipo!",
+    "Formalni odnos traži odgovarajući pozdrav."
+   ]
+  ],
+  "name": "Uredi poruku",
+  "cases": [
+   [
+    "Umesto obećanja nudiš tabelu sa izmerenim uštedama. Koji element koristiš?",
+    "Logos",
+    "Etos",
+    "Patos",
+    "Brojevi i obrazloženja podržavaju tvrdnju."
+   ],
+   [
+    "U apelu za donacije pripovedaš priču jedne porodice. Koji element dominira?",
+    "Patos",
+    "Kolokvijalni stil",
+    "Ležerni stil",
+    "Poruka se povezuje sa osećanjima publike."
+   ]
+  ]
+ },
+ {
+  "title": "L04 · Proces poslovnog pisanja",
+  "intro": "Odredi kome pišeš i kakvu reakciju očekuješ. Tek onda potraži dokaze, sastavi nacrt i proveri tekst.",
+  "questions": [
+   [
+    "Kako Tulmin naziva stav koji branimo?",
+    "Zahtev",
+    "To je tvrdnja koju treba potkrepiti."
+   ],
+   [
+    "Koji deo Tulminove strategije sadrži dokaze?",
+    "Podaci",
+    "Činjenice pružaju osnov za stav."
+   ],
+   [
+    "Šta u Tulminovom modelu povezuje podatke sa zahtevom?",
+    "Nalog",
+    "Objašnjava zašto dokaz podržava tvrdnju."
+   ],
+   [
+    "Koji pristup ispituje pouzdanost dokaza i pretpostavke?",
+    "Kritičko razmišljanje",
+    "Proverava se i ono sa čim se slažemo."
+   ],
+   [
+    "Kako se naziva prihvatanje stava samo zato što ga zastupa naša grupa?",
+    "Sociocentrično razmišljanje",
+    "Pripadnost grupi zamenjuje proveru dokaza."
+   ],
+   [
+    "Kako zovemo predstavljanje tuđih ideja kao sopstvenih?",
+    "Plagijat",
+    "Izvor je obavezan čak i kada promenimo reči."
+   ],
+   [
+    "Kako prenosimo tuđu misao svojim rečima uz isti smisao?",
+    "Parafraziranje",
+    "Navedi izvor i bez doslovnog citata."
+   ],
+   [
+    "Kako nazivamo kraći prikaz glavnih ideja izvornog teksta?",
+    "Sažetak",
+    "Izostavlja pojedinosti, ali čuva suštinu i upućuje na izvor."
+   ],
+   [
+    "Kako se naziva doslovno preuzeti odlomak sa oznakom izvora?",
+    "Citat",
+    "Doslovno prenete reči jasno odvoji od svog teksta."
+   ],
+   [
+    "U kojoj fazi menjamo raspored argumenata i sadržaj?",
+    "Revizija",
+    "Proveravamo strukturu, smisao i tok misli."
+   ],
+   [
+    "U kojoj fazi popravljamo interpunkciju i slovne greške?",
+    "Korekcija",
+    "Proveravamo jezičku tačnost."
+   ],
+   [
+    "Kako nazivamo procenu da li dokument postiže cilj?",
+    "Evaluacija",
+    "Sledi finalna provera verzije, izgleda i priloga."
+   ]
+  ],
+  "summary": "Kontrolna lista Džona Tila i Kortlanda Bovija obuhvata svrhu, ostvarivost i trenutak, etiku i izvore, publiku, reakciju i kanal. Proveri ko, šta, kada, gde, kako i zašto. Za onlajn izvor proveri autora, datum, dokaze i nameru. Kritički čitaj i traži suprotne argumente. I citat i parafraza zahtevaju izvor. Posle revizije sadržaja i korekcije jezika proceni učinak, proveri sve detalje i predstavi dokument.",
+  "labs": [
+   [
+    "Klasična retorička strategija",
+    "Od pripreme publike do završne reči.",
+    "Ekordium|Naracija|Predlog|Potvrda|Pobijanje|Peroracija"
+   ],
+   [
+    "Uredi nacrt",
+    "Razlikuj sadržaj i jezičku tačnost.",
+    "Revizija:Premesti pasus|Dodaj dokaz;Korekcija:Ispravi zarez|Ispravi slovnu grešku"
+   ],
+   [
+    "Tulminov argument",
+    "Odvoji dokaz od veze između dokaza i stava.",
+    "Dokaze čine _, a njihovu vezu sa zahtevom objašnjava _.",
+    "podaci|nalog",
+    "patos|naracija"
+   ]
+  ],
+  "practice": [
+   [
+    "Blog bez datuma navodi da 90% korisnika odustaje. Kako postupaš?",
+    "Tražim izvorno istraživanje, uzorak i datum.",
+    "Preuzimam procenat jer deluje ubedljivo.",
+    "Proveri poreklo i kontekst broja."
+   ],
+   [
+    "Prepričavaš nalaz svojim rečima. Kako ga objavljuješ?",
+    "Navodim autora i izvor.",
+    "Ne navodim nikoga jer je rečenica moja.",
+    "Ideja i dalje pripada autoru."
+   ]
+  ],
+  "name": "Proveri izvor",
+  "cases": [
+   [
+    "Student je kopirao tuđi rad i potpisao ga svojim imenom. Kako se to zove?",
+    "Plagijat",
+    "Parafraziranje",
+    "Sažetak",
+    "Izvor je obavezan čak i kada promenimo reči."
+   ],
+   [
+    "Tim odbija novi dokaz samo zato što protivreči stavu grupe. Šta prepoznaješ?",
+    "Sociocentrično razmišljanje",
+    "Plagijat",
+    "Parafraziranje",
+    "Pripadnost grupi zamenjuje proveru dokaza."
+   ]
+  ]
+ },
+ {
+  "title": "L05 · Povratne informacije u procesu pisanja",
+  "intro": "Komentar može da oceni tekst, proveri razumevanje ili ohrabri autora. Čitaj ga prema nameri i traži konkretan sledeći korak.",
+  "questions": [
+   [
+    "„Uvod je jasan, ali zaključku nedostaje dokaz.“ Koja je vrsta?",
+    "Evaluativna poruka",
+    "Ocenjuje kvalitet konkretnog dela teksta."
+   ],
+   [
+    "„Shvatam da predlažeš kraći rok.“ Šta radi sagovornik?",
+    "Interpretativna poruka",
+    "Svojim rečima pokazuje kako je protumačio poruku."
+   ],
+   [
+    "„Nastavi, odlično napreduješ!“ Koja je vrsta?",
+    "Podržavajuća poruka",
+    "Cilj je ohrabriti autora."
+   ],
+   [
+    "„Koliki je bio uzorak?“ Koja je vrsta?",
+    "Upitna poruka",
+    "Traži određenu dodatnu informaciju."
+   ],
+   [
+    "„Razumem koliko ti je bilo teško da ovo napišeš.“ Šta izražava?",
+    "Poruka razumevanja",
+    "U središtu je empatija prema osobi."
+   ],
+   [
+    "Otvorenim intervjuima istražuješ zašto korisnici odustaju. Koji je pristup?",
+    "Kvalitativno istraživanje",
+    "Analiziraš iskustva i značenja."
+   ],
+   [
+    "Računaš procenat zadovoljnih korisnika. Koji je pristup?",
+    "Kvantitativno istraživanje",
+    "Koristiš brojeve i statističku analizu."
+   ],
+   [
+    "Kako se zove skala od „uopšte se ne slažem“ do „potpuno se slažem“?",
+    "Likertova skala",
+    "Meri stepen slaganja sa tvrdnjom."
+   ],
+   [
+    "Šta proveravamo kada pitamo meri li upitnik zaista zadovoljstvo?",
+    "Validnost",
+    "Pitanja treba da odgovaraju predmetu merenja."
+   ],
+   [
+    "Slični rezultati pri ponovljenom merenju u istim uslovima ukazuju na šta?",
+    "Pouzdanost",
+    "Reč je o doslednosti merenja."
+   ],
+   [
+    "Koji pojam se odnosi na rezultat statističkog testa u odnosu na zadati prag?",
+    "Statistička značajnost",
+    "Ne pokazuje sama po sebi da je efekat velik ili praktično važan."
+   ]
+  ],
+  "summary": "Prema K. Rodžersu razlikujemo evaluativne, interpretativne, podržavajuće, upitne i poruke razumevanja. Kritika je korisna kada se odnosi na tekst i predlaže poboljšanje. Intervju pomaže da otkrijemo razloge, anketa meri raspodelu odgovora. Validnost, pouzdanost i statistička značajnost odgovaraju na različita pitanja.",
+  "labs": [
+   [
+    "Od komentara do izmene",
+    "Prvo razjasni problem, zatim proveri rešenje.",
+    "Pročitaj komentar|Razjasni nejasnoće|Izmeni nacrt|Zatraži novu procenu"
+   ],
+   [
+    "Kakav podatak dobijaš?",
+    "Razdvoji brojeve od opisa.",
+    "Kvalitativni:Opis iskustva|Razlozi odlaska;Kvantitativni:Broj odgovora|Procenat zadovoljnih"
+   ],
+   [
+    "Dva kriterijuma",
+    "Razlikuj doslednost i predmet merenja.",
+    "Doslednost je _, a merenje pravog svojstva je _.",
+    "pouzdanost|validnost",
+    "empatija|interpretacija"
+   ]
+  ],
+  "practice": [
+   [
+    "Kolega traži mišljenje o grafikonu. Šta mu pomaže?",
+    "Dodaj jedinicu uz osu da čitalac zna šta meriš.",
+    "Ovo je loše.",
+    "Imenuj konkretan problem i predloži izmenu."
+   ],
+   [
+    "Treba da saznaš zašto novim korisnicima smeta meni. Čime počinješ?",
+    "Opišite gde ste zastali.",
+    "Koliko imate godina?",
+    "Otvoreno pitanje otkriva iskustvo."
+   ]
+  ],
+  "name": "Daj koristan komentar",
+  "cases": [
+   [
+    "Recenzent kaže da je argument jak, ali da je primer zastareo. Koja je vrsta komentara?",
+    "Evaluativna poruka",
+    "Interpretativna poruka",
+    "Podržavajuća poruka",
+    "Ocenjuje kvalitet konkretnog dela teksta."
+   ],
+   [
+    "Mentor ti posle neuspele probe kaže „Samo nastavi, uspećeš!“ Koja je vrsta poruke?",
+    "Podržavajuća poruka",
+    "Upitna poruka",
+    "Poruka razumevanja",
+    "Cilj je ohrabriti autora."
+   ]
+  ]
+ },
+ {
+  "title": "L06 · Poslovni dokumenti i priprema prezentacije",
+  "intro": "Prvo utvrdi kome se obraćaš i šta želiš da se desi. Ista vest može zahtevati kratak mejl timu i formalno pismo partneru.",
+  "questions": [
+   [
+    "Kako zovemo pravila pristojnog ponašanja na mreži?",
+    "Netiketa",
+    "Poštuj tuđe vreme i privatnost. Ne piši celu poruku velikim slovima."
+   ],
+   [
+    "Koje polje najavljuje temu pre otvaranja poruke?",
+    "Predmet mejla",
+    "Primer je „Potvrda termina obuke do 12. maja“."
+   ],
+   [
+    "Na kom obrascu firme se nalaze logo, naziv, sedište, PIB i račun firme?",
+    "Memorandum",
+    "Identifikuje organizaciju i koristi se za poslovne dopise."
+   ],
+   [
+    "Koji formalni dopis partneru ima adresu primaoca, datum, pozdrav i potpis?",
+    "Poslovno pismo",
+    "Prilagodi ton primaocu i jasno navedi svrhu."
+   ],
+   [
+    "Koji dokument nudi rešenje da bi se dobio projekat?",
+    "Poslovni predlog",
+    "Navodi problem, ponudu, kvalifikacije, rok i uslove."
+   ],
+   [
+    "Koji dokument sistematično predstavlja rezultate već sprovedene analize?",
+    "Izveštaj",
+    "Odvoji nalaze od preporuka."
+   ],
+   [
+    "Kako se zove pregled obrazovanja, iskustva i veština kandidata?",
+    "Radna biografija (CV)",
+    "Istakni iskustvo relevantno za oglas."
+   ],
+   [
+    "„Posle obuke kolege će samostalno poslati zahtev.“ Šta je definisano?",
+    "Specifična svrha",
+    "To je konkretan očekivani ishod za publiku."
+   ],
+   [
+    "Kako se zove uverenje da je sopstvena kultura superiorna?",
+    "Etnocentrizam",
+    "Smanji prepreku proverom pretpostavki o publici."
+   ],
+   [
+    "Koje pravilo primenjuješ kada neodređeno „uskoro“ zameniš preciznim rokom?",
+    "Pravilo jasnoće",
+    "Koristi razumljive reči, radnju i datum."
+   ]
+  ],
+  "summary": "U mejlu napiši jasan predmet, pozdrav, suštinu, zahtev, rok i potpis. Proveri primaoce i priloge. Memorandum ima podatke firme, poslovno pismo i adresata, datum, tekst i potpis. Predlog može biti tražen ili samoinicijativan. Obuhvata naslov, sadržaj, izvršni sažetak, problem, rešenje, tim, rokove, rizike i uslove. Za nastup uskladi temu sa publikom i vremenom, proveri izvore i vežbaj. Prepreke su jezik, percepcija i etnocentrizam.",
+  "labs": [
+   [
+    "Poslovni mejl",
+    "Prati redosled delova poruke od vrha ka dnu.",
+    "Predmet mejla|Pozdrav|Zahtev i rok|Potpis"
+   ],
+   [
+    "Šta šalješ?",
+    "Razlikuj prijavu za posao od ponude projekta.",
+    "CV:Radno iskustvo|Obrazovanje;Predlog projekta:Rizici projekta|Rok realizacije"
+   ],
+   [
+    "Pre nastupa",
+    "Planiraj prema ljudima i cilju.",
+    "Odgovor na „kome govorim“ jeste _, a na „zašto govorim“ _.",
+    "publika|svrha",
+    "adresa|netiketa"
+   ]
+  ],
+  "practice": [
+   [
+    "Pozivaš kolege da potvrde učešće. Izaberi predmet.",
+    "Potvrda dolaska na obuku do petka",
+    "VAŽNO!!!",
+    "Primalac odmah vidi radnju i rok."
+   ],
+   [
+    "Klijent traži plan nove aplikacije i cenu. Šta šalješ?",
+    "Predlog sa obimom, rokovima i uslovima",
+    "Samo CV programera",
+    "Ponuda treba da objasni šta i pod kojim uslovima isporučuješ."
+   ]
+  ],
+  "name": "Pošalji mejl",
+  "cases": [
+   [
+    "„Uskoro“ menjaš sa „u petak do 10 h“. Šta primenjuješ?",
+    "Pravilo jasnoće",
+    "Netiketa",
+    "Predmet mejla",
+    "Koristi razumljive reči, radnju i datum."
+   ],
+   [
+    "Rukovodilac traži rezultate testiranja za prošli mesec. Šta šalješ?",
+    "Izveštaj",
+    "Radna biografija (CV)",
+    "Specifična svrha",
+    "Odvoji nalaze od preporuka."
+   ]
+  ]
+ },
+ {
+  "title": "L07 · Neverbalna komunikacija",
+  "intro": "Probaj da izgovoriš „U redu“ jednom mirno, drugi put nestrpljivo. Iste reči mogu ostaviti drugačiji utisak.",
+  "questions": [
+   [
+    "Koja oblast proučava fizičku distancu i raspored ljudi u prostoru?",
+    "Proksemika",
+    "Raspored stolica može olakšati diskusiju."
+   ],
+   [
+    "Kako zovemo neverbalno korišćenje vremena?",
+    "Hronemika",
+    "Kašnjenje može preneti poruku o prioritetima."
+   ],
+   [
+    "Šta proučava pokrete, držanje i orijentaciju tela?",
+    "Kinezika",
+    "Obuhvata i gestove."
+   ],
+   [
+    "Koja oblast proučava dodir poput rukovanja?",
+    "Haptika",
+    "Značenje zavisi od kulture i odnosa."
+   ],
+   [
+    "Gde spadaju intonacija, pauze, tempo i naglašavanje?",
+    "Paralingvistika",
+    "Važno je kako je nešto izgovoreno."
+   ],
+   [
+    "Kako nazivamo predmete poput odeće, sata, torbe ili nakita koji šalju poruku?",
+    "Artefakti",
+    "Izbor predmeta može uticati na utisak."
+   ],
+   [
+    "Kako nazivamo prostor, svetlo i ambijent u kome se razgovara?",
+    "Okruženje",
+    "Ambijent ima fizičku i psihološku stranu."
+   ],
+   [
+    "Šta obuhvata promene izraza očiju, usana i čela?",
+    "Mimika",
+    "Izraz lica se tumači u kontekstu."
+   ],
+   [
+    "Kako se naziva nesvesno dobovanje prstima nevezano za sadržaj govora?",
+    "Adapter",
+    "Pokret ne ilustruje ideju."
+   ],
+   [
+    "Koji gest ima dogovoreno značenje i može zameniti reč?",
+    "Amblem",
+    "Primer je palac gore u sredini gde znači odobravanje."
+   ],
+   [
+    "Šakama pokazuješ širinu ekrana dok o njoj govoriš. Koji je gest?",
+    "Ilustrator",
+    "Pokret dopunjuje izgovoreno."
+   ],
+   [
+    "Šta je grafikon kojim objašnjavaš trend tokom nastupa?",
+    "Vizuelno pomagalo",
+    "Treba da istakne poruku i bude čitljiv publici."
+   ],
+   [
+    "Gde spadaju visina i telesna građa u podeli neverbalnih znakova?",
+    "Fizičke karakteristike",
+    "Razlikuj telesne osobine od izabranih predmeta."
+   ]
+  ],
+  "summary": "Osam oblasti su prostor, vreme, fizičke karakteristike, pokreti tela, dodir, glas, artefakti i okruženje. Proksemički znaci obuhvataju blizinu, raspored i teritorijalno ponašanje. Mehrabijanov odnos 7% reči, 38% glas i 55% izraz lica odnosi se na procenu osećanja i stavova uz neusaglašene signale. Ne primenjuj ga na svaku poruku. Planiraj kretanje i koristi čitljiva vizuelna pomagala.",
+  "labs": [
+   [
+    "Lični prostor",
+    "Poređaj distance od najbliže do najudaljenije.",
+    "Intimna|Lična|Socijalna|Javna"
+   ],
+   [
+    "Glas ili telo?",
+    "Slušaj glas i posmatraj pokret.",
+    "Paralingvistika:Intonacija|Ritam govora;Kinezika:Položaj ruku|Držanje tela"
+   ],
+   [
+    "Vrste gestova",
+    "Jedan zamenjuje reč, drugi prikazuje izgovoreno.",
+    "Dogovoreni znak je _, a gest koji opisuje oblik je _.",
+    "amblem|ilustrator",
+    "adapter|artefakt"
+   ]
+  ],
+  "practice": [
+   [
+    "Sagovornik kaže „Slažem se“ uz nesiguran ton. Kako proveravaš smisao?",
+    "Pitam šta bi još želeo da razjasnimo.",
+    "Zaključujem da sigurno laže.",
+    "Jedan signal nije dovoljan za zaključak o nameri."
+   ],
+   [
+    "Na sceni govoriš o rastu. Koji pokret je ilustrator?",
+    "Podižem ruku prateći liniju grafikona.",
+    "Nesvesno vrtim olovku.",
+    "Prvi pokret vizuelno prati ideju rasta."
+   ]
+  ],
+  "name": "Pročitaj signale",
+  "cases": [
+   [
+    "Kolega umesto „da“ pokazuje palac gore. Koji gest koristi?",
+    "Amblem",
+    "Ilustrator",
+    "Vizuelno pomagalo",
+    "Primer je palac gore u sredini gde znači odobravanje."
+   ],
+   [
+    "Govornik se osmehne i podigne obrve. Kako se zovu ti izrazi lica?",
+    "Mimika",
+    "Adapter",
+    "Amblem",
+    "Izraz lica se tumači u kontekstu."
+   ]
+  ]
+ },
+ {
+  "title": "L08 · Organizacija i sadržaj prezentacije",
+  "intro": "Dobar govor vodi publiku od prve rečenice do jedne poruke koju treba upamtiti. Odredi kontekst, publiku i svrhu pre izrade slajdova.",
+  "questions": [
+   [
+    "Kako se naziva veština javnog govora i ubeđivanja?",
+    "Retorika",
+    "Objedinjuje izbor sadržaja i način predstavljanja."
+   ],
+   [
+    "Šta zajedno čine kontekst, publika i svrha govora?",
+    "Retorička situacija",
+    "Okolnosti, slušaoci i cilj usmeravaju odluke govornika."
+   ],
+   [
+    "Kako se naziva glavna tvrdnja koju razvijaš u govoru?",
+    "Teza",
+    "Tema imenuje oblast, a teza iznosi stav o njoj."
+   ],
+   [
+    "Šta je okvir koji raspoređuje glavne ideje i potporne primere?",
+    "Nacrt govora",
+    "Pomaže planiranju pre pisanja punog teksta."
+   ],
+   [
+    "„Videli smo uzrok. Pređimo na posledice.“ Šta je ovo?",
+    "Prelaz",
+    "Rečenica povezuje dve celine."
+   ],
+   [
+    "Šta želimo da publika pamti nakon izlaganja?",
+    "Preostala poruka",
+    "To je centralna ideja koja ostaje posle zaključka."
+   ],
+   [
+    "Koja strategija logosa uređuje redosled i hijerarhiju informacija?",
+    "Aranžman",
+    "Redosled utiče na razumljivost."
+   ],
+   [
+    "Koja strategija patosa uključuje publiku pitanjima i gradi odnos?",
+    "Angažovanje",
+    "Slušaoci postaju aktivni učesnici."
+   ],
+   [
+    "Koja strategija etosa upućuje na izvore i referentne okvire?",
+    "Reference",
+    "Publika može da proveri navode."
+   ],
+   [
+    "Koji raspored prati događaje od najranijeg do najkasnijeg?",
+    "Hronološki raspored",
+    "Pogodan je za razvoj projekta kroz vreme."
+   ]
+  ],
+  "summary": "Devet strategija iz tabele na predavanju povezuje se sa tri elementa. Patos obuhvata ton, naglasak i angažovanje. Logos obuhvata jasnoću, konciznost i aranžman. Etos obuhvata kredibilitet, očekivanje i reference. Nacrt povezuje temu, opštu namenu, tezu i glavne tačke. Organizuj govor hronološki, tematski ili kao problem i rešenje. Poveži celine prelazima i uvežbaj izlaganje.",
+  "labs": [
+   [
+    "Model pet prstiju",
+    "Poređaj delove govora.",
+    "Izjava pažnje|Uvod|Telo|Zaključak|Preostala poruka"
+   ],
+   [
+    "Devet strategija",
+    "Razdvoji izraz, logiku i poverenje.",
+    "Patos:Ton|Naglasak|Angažovanje;Logos:Jasnoća|Konciznost|Aranžman;Etos:Kredibilitet|Očekivanje|Reference"
+   ],
+   [
+    "Retorička situacija",
+    "Kome govorim i zašto?",
+    "Pored konteksta, stubovi su _ i _.",
+    "publika|svrha",
+    "slika|pauza"
+   ]
+  ],
+  "practice": [
+   [
+    "Koji početak privlači pažnju publike na problem čekanja?",
+    "Koliko ste minuta danas proveli čekajući?",
+    "Sada ću pročitati sadržaj slajdova.",
+    "Pitanje povezuje temu sa iskustvom publike."
+   ],
+   [
+    "Završavaš deo o uzrocima kašnjenja. Izaberi prelaz.",
+    "Sada kada znamo uzroke, pogledajmo dva rešenja.",
+    "Toliko.",
+    "Prelaz podseća na prethodno i najavljuje sledeće."
+   ]
+  ],
+  "name": "Sastavi govor",
+  "cases": [
+   [
+    "U govoru o radu na daljinu tvrdiš da fleksibilnost povećava produktivnost. Šta je ta tvrdnja?",
+    "Teza",
+    "Nacrt govora",
+    "Prelaz",
+    "Tema imenuje oblast, a teza iznosi stav o njoj."
+   ],
+   [
+    "Prvo prikazuješ glavnu ideju, a ispod nje detalje po važnosti. Koja strategija uređuje taj redosled?",
+    "Aranžman",
+    "Angažovanje",
+    "Reference",
+    "Redosled utiče na razumljivost."
+   ]
+  ]
+ }
+]
+// Move only locally created rows once. Course and psychology IDs stay fixed.
+if(!state.mg120){
+ const shift=k=>Number(k)>=demos.length?Number(k)+mg.length:k
+ for(const field of ['scores','paths'])if(state[field])state[field]=Object.fromEntries(Object.entries(state[field]).map(([k,v])=>[shift(k),v]))
+ if(state.last!=null)state.last=shift(state.last)
+ state.mg120=true
+}
+mg.forEach(l=>{
+ lessons.push(l)
+ demos.push([1,mgName,l.title,l.questions])
+})
+
 const activities=[
 [
 ['Od pitanja do primjene','Prati primjer od prvog pitanja do upotrebe rezultata.','Postavi pitanje zašto zaboravljamo|Ispitaj kako vrijeme utiče na pamćenje|Primijeni rezultate u planu ponavljanja'],
@@ -223,6 +1170,7 @@ const activities=[
 ['Kako se prisjećaš?','Da li prepoznaješ ponuđeni primjer ili ga obnavljaš bez pomoći?','Rekognicija:Biraš poznat logo među četiri|Prepoznaješ melodiju;Reprodukcija:Crtaš logo iz glave|Recituješ bez teksta'],
 ['Koja lozinka smeta?','Retroaktivno djeluje unazad, proaktivno unaprijed.','Nova lozinka ometa staru — to je _ inhibicija. Stara ometa novu — to je _ inhibicija.','retroaktivna|proaktivna','senzorna|motorna']]
 ]
+activities.push(...mg.map(l=>l.labs))
 function lab(id){
  const ix=id-firstLesson, key='psi-lab-'+ix
  const data=activities[ix]
@@ -243,7 +1191,7 @@ function lab(id){
  const target=correct.map((word,i)=>stage===1?pairs.findIndex(p=>p[1].split('|').includes(word)):i)
  let chosen=null,locked=new Set()
  const mode=['Poređaj korake','Razvrstaj kartice','Dopuni rečenice'][stage]
- const motif=[['lens','brain','lab'],['form','lamp','target'],['neuron','eye','tree'],['screen','brush','sound'],['layers','picture','lock']][ix][stage]
+ const motif=ix>=mgStart?motifs[ix][stage]:[['lens','brain','lab'],['form','lamp','target'],['neuron','eye','tree'],['screen','brush','sound'],['layers','picture','lock']][ix][stage]
  const instruction=['Poređaj sve korake','Razvrstaj sve kartice','Popuni oba prazna mjesta. Dvije kartice su višak'][stage]
  const box=(label,i)=>'<button class="drop" data-place="'+i+'">'+label+(stage===1?' ('+target.filter(v=>v===i).length+')':'')+'</button>'
  const board=stage===1?pairs.map(([label],i)=>box(label,i)).join(''):stage===0?correct.map((_,i)=>box((i+1)+'.  ＋',i)).join(''):source.split('_').map((part,i)=>part+(i<correct.length?box('____',i):'')).join('')
@@ -271,7 +1219,8 @@ function lab(id){
  if(chosen===null){status.textContent='Prvo izaberi karticu.';return}
  if(target[chosen]!==place){
  const related=[[2,4,6],[3,1,10],[5,0,8],[3,6,0],[3,0,10]]
- track(id,related[ix][stage],false)
+ const links=[[0,11,8],[0,6,4],[1,2,7],[0,9,2],[0,5,8],[1,6,7],[0,4,9],[5,6,1]]
+ track(id,(related[ix]||links[ix-mgStart])[stage],false)
  status.textContent='Pokušaj ponovo. '+hint
  slot.classList.add('mistake')
  return
@@ -348,9 +1297,9 @@ function workshop(id){
  }
  ask()
 }
-function exam(){
- const pool=lessons.flatMap(l=>shuffle(l.questions).slice(0,3))
- start('exam',2,shuffle(pool))
+function exam(business=false){
+ const pool=(business?mg:lessons.slice(0,mgStart)).flatMap(l=>shuffle(l.questions).slice(0,3))
+ start(business?'mgExam':'exam',2,shuffle(pool))
 }
 
 const topics=demos.concat(state.topics)
@@ -377,6 +1326,7 @@ function tile(i,title,desc,fn,icon='→'){return `<button class="tile" onclick="
 
 // Local Twemoji symbols are composed into subject covers and lesson thumbnails.
 const covers=new Map([
+ [mgName,['pc','memo',2]],
  ['Grafički dizajn',['paint','brush',1]],
  ['Tipografija',['pen','books',0]],
  ['Psihologija',['brain','light',4]],
@@ -387,6 +1337,7 @@ const thumbnails=[
  ['paint','drop',1],['memo','pen',0],['gear','pc',3],['key','db',2],
  ['brain','lens',0],['scope','memo',1],['neuron','eye',2],['light','puzzle',3],['clock','brain',4]
 ]
+thumbnails.push(['pc','light',0],['brain','lens',1],['pen','memo',2],['books','pen',3],['memo','lens',4],['pc','pen',1],['eye','light',2],['trophy','books',0])
 const shades=[['#eee8ff','#b8a1fa'],['#ffebd4','#ffba70'],['#d9f6ec','#66cdb0'],['#ffe4ee','#f69eba'],['#def0ff','#89bcee']]
 function coverFor(name){
  const n=Array.from(name).reduce((sum,c)=>sum+c.codePointAt(0),0)
@@ -426,8 +1377,27 @@ function school(s,subject){
  const selected=subjects[subject]
  show((selected?back('school('+s+')',names[s]):back('home()'))+heading(s,selected)+
  (s===0&&selected==='Psihologija'?illustrated('Zajednički ispit','15 pitanja · po 3 iz svake lekcije','exam()',['trophy','memo',1]):'')+
+ (s===1&&selected===mgName?illustrated('Osnovni pojmovi','Pretraga i sažeci svih osam lekcija','glossary()',['books','lens',0])+illustrated('Zajednički ispit · MG120','24 pitanja · po 3 iz svake lekcije','exam(true)',['trophy','memo',1]):'')+
  (selected?list(ids.filter(i=>topics[i][1]===selected)):subjects.map((p,j)=>illustrated(p,'Teme · '+ids.filter(i=>topics[i][1]===p).length,'school('+s+','+j+')',coverFor(p))).join(''))+
  `<button onclick="add(${s},${subject})">＋ Dodaj temu</button>`)
+}
+function glossary(){
+ show(back('school(1,'+subjectId(1,mgName)+')',mgName)+'<h1>Osnovni pojmovi</h1><label>Pretraži pojmove<input type="search" placeholder="Npr. logos, etos, retorika"></label><p role="status"></p><div id="terms"></div>')
+ const normalize=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','dj')
+ const search=app.querySelector('input')
+ function update(){
+ const term=normalize(search.value.trim())
+ let total=0
+ app.querySelector('#terms').innerHTML=mg.map((l,i)=>{
+ const rows=l.questions.filter(row=>normalize(row.join(' ')).includes(term))
+ const summary=normalize(l.summary).includes(term)
+ if(!rows.length&&!summary)return ''
+ total++
+ return '<details class="panel" '+(term?'open':'')+'><summary style="cursor:pointer"><b>'+esc(l.title)+'</b></summary><p>'+esc(l.summary)+'</p>'+rows.map(([q,a,e])=>'<p><b>'+esc(a)+'</b><br>'+esc(q)+' '+esc(e)+'</p>').join('')+'<button class="dark" onclick="topic('+(firstLesson+mgStart+i)+')">Otvori lekciju →</button></details>'
+ }).join('')
+ app.querySelector('[role=status]').textContent=total?'Broj lekcija · '+total:'Nema rezultata. Pokušaj sa kraćim izrazom.'
+ }
+ search.oninput=update;update()
 }
 function subjectId(s,p){return [...new Set(topics.filter(t=>t[0]===s).map(t=>t[1]))].indexOf(p)}
 
@@ -454,6 +1424,7 @@ const guide=[
 [['Promijenila si šifru ormarića, ali uporno unosiš staru. Koja je inhibicija?','Proaktivna','Retroaktivna','Nema ometanja','Stara šifra ometa prisjećanje nove.'],
 ['Za pjesmu ti je prvi put trebalo osam čitanja, a mjesec kasnije samo tri. Šta pokazuje ta razlika?','Uštedu pri ponovnom učenju','Senzorno pamćenje','Interferenciju','Pet čitanja manje pokazuje da je nešto od prethodnog učenja ostalo.']]]
 ]
+guide.push(...mg.map(l=>[l.name,l.summary,l.cases]))
 state.paths??={}
 function pathFor(id){
  const p=state.paths[id]??={done:{},miss:{}}
@@ -500,6 +1471,18 @@ function experience(id){
  function end(message){
  finish(id,'experience')
  screen('<h2>★ Završeno</h2><p>'+message+'</p><small>Ovo je demonstracija za učenje. Rezultat zavisi i od uslova i vježbe.</small>',['Nazad na temu','Ponovi'],j=>j?experience(id):topic(id))
+ }
+ if(i>=mgStart){
+ const l=mg[i-mgStart]
+ function practice(j){
+ const [question,best,other,why]=l.practice[j]
+ const opts=shuffle([best,other])
+ screen(cue(l.questions[j])+'<p>Korak '+(j+1)+' / 2 · Izaberi jedno rešenje.</p><h2>'+esc(question)+'</h2>',opts,k=>{
+ const ok=opts[k]===best
+ screen('<h2 class="'+(ok?'good':'bad')+'">'+(ok?'✓ Tačno!':'✕ Pokušaj ponovo')+'</h2><p>'+esc(why)+'</p>',[ok?(j?'Rezultat':'Dalje →'):'Ponovi'],()=>ok?(j?end(l.practice.map(p=>esc(p[3])).join('<br>')):practice(1)):practice(j))
+ })
+ }
+ practice(0);return
  }
  if(i===0){
  screen('<p>Lagano tapkaj prstom po stolu. Obrati pažnju na osjećaj dodira. Šta bi neko ko te gleda mogao da vidi?</p>',['Pokret prsta','Moj osjećaj dodira'],j=>{
@@ -598,6 +1581,16 @@ const motifs=[
  'sound sound bell gear bulb brush screen screen note puzzle puzzle',
  'picture brush book eye clock album album graph book layers lock lock'
 ].map(s=>s.split(' '))
+motifs.push(...[
+ 'group chat screen eye chat picture group sound chat puzzle heart brain group group sound screen',
+ 'chat eye hand brain eye sound pc chat book chat layers book chart',
+ 'sound memo chart group heart chat smile book brush target',
+ 'chat chart puzzle lens group book brush book chat layers pen target',
+ 'form chat heart lens heart chat chart form target clock graph',
+ 'screen memo form book chart graph form target group eye',
+ 'group clock hand hand sound picture lamp smile hand hand hand graph group',
+ 'sound group target form layers brain chart chat book clock'
+].map(x=>x.split(' ')))
 const icons={
  smile:'<circle r="30" fill="#ffcf60"/><path d="M-14 7Q0 24 14 7M-10-10v4M10-10v4"/>',
  heart:'<path fill="#ff8791" d="M0 29L-28 1C-46-24-14-38 0-17C14-38 46-24 28 1Z"/><path d="M-19 0h10l5-9 7 19 5-10h11"/>',
@@ -626,17 +1619,17 @@ const icons={
  layers:'<path d="M-32 11L0 29 32 11M-32 0L0 18 32 0"/><path fill="#99dfc9" d="M-32-12L0-30 32-12 0 6Z"/>',
  lock:'<path d="M-18 0V-12a18 18 0 0 1 36 0V0" stroke-width="7"/><rect x="-27" y="-4" width="54" height="36" rx="7" fill="#ffca55"/><path d="M0 9v10" stroke-width="6"/>'
 }
-Object.assign(icons,{child:icons.group,bell:icons.sound,gear:icons.chart,note:icons.book,puzzle:icons.layers,album:icons.picture})
+Object.assign(icons,{pen:icons.brush,pc:icons.screen,memo:icons.form,child:icons.group,bell:icons.sound,gear:icons.chart,note:icons.book,puzzle:icons.layers,album:icons.picture})
 function cue(item,custom){
  let k=lessons.findIndex(l=>l.questions.includes(item)),motif
  if(k>=0)motif=motifs[k][lessons[k].questions.indexOf(item)]
  else{
  k=guide.findIndex(g=>g[2].includes(item))
- if(k>=0)motif=[['eye','book'],['sound','group'],['hand','brush'],['sound','screen'],['lock','book']][k][guide[k][2].indexOf(item)]
+ if(k>=0)motif=k>=mgStart?motifs[k][guide[k][2].indexOf(item)]:[['eye','book'],['sound','group'],['hand','brush'],['sound','screen'],['lock','book']][k][guide[k][2].indexOf(item)]
  else{k=0;motif='book'}
  }
  if(custom)motif=custom
- const [tone,ink]=[['#eee8ff','#ad94fb'],['#ffecd9','#ffb47a'],['#dbf7ef','#6fcbb9'],['#ffe5ee','#f7a3bc'],['#e1efff','#88baff']][k]
+ const [tone,ink]=[['#eee8ff','#ad94fb'],['#ffecd9','#ffb47a'],['#dbf7ef','#6fcbb9'],['#ffe5ee','#f7a3bc'],['#e1efff','#88baff']][k%5]
  return `<div class="cue" aria-hidden="true" style="--wash:${tone};--accent:${ink}"><svg viewBox="0 0 240 104" width="240" height="104">
  <ellipse cx="120" cy="92" rx="55" ry="6" fill="var(--accent)" opacity=".42"/>
  <circle cx="120" cy="49" r="44" fill="#fff" opacity=".8"/>
@@ -645,10 +1638,11 @@ function cue(item,custom){
 }
 
 function start(id,mode,items,instant=true){
- const mixed=id==='exam'
+ const business=id==='mgExam',mixed=id==='exam'||business
+ const subjectName=business?mgName:'Psihologija'
  const lesson=lessons[id-firstLesson],cases=guide[id-firstLesson]?.[2]
  const scenarios=items===cases&&!!cases
- const exit=mixed?'school(0,'+subjectId(0,'Psihologija')+')':'topic('+id+')'
+ const exit=mixed?'school('+Number(business)+','+subjectId(Number(business),subjectName)+')':'topic('+id+')'
  const all=mixed?lessons.flatMap(l=>l.questions):topics[id][3],qs=items||shuffle(all),wrong=[]
  if(lesson&&!items&&mode!==2){
  const miss=pathFor(id).miss
@@ -656,7 +1650,7 @@ function start(id,mode,items,instant=true){
  }
  let pos=0
  function step(){
- const shell=back(exit,mixed?'Psihologija':topics[id][2])+'<section class="panel quiz">'
+ const shell=back(exit,mixed?subjectName:topics[id][2])+'<section class="panel quiz">'
  if(pos===qs.length){
  if(lesson&&scenarios)finish(id,'cases')
  if(lesson&&!items)finish(id,mode?'test':'cards')
