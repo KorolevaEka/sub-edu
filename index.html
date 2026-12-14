@@ -46,6 +46,27 @@ progress{width:100%;accent-color:#654eca;margin:18px 0}.card{width:100%;min-heig
 .play h2{margin:12px 0 20px}
 .stim{font-size:clamp(27px,6vw,48px);font-weight:800;text-align:center;padding:24px 4px;background:white;border-radius:20px;margin:17px 0}
 .play .wrap{margin-top:20px}.play button{min-width:52px;min-height:48px}
+.quiz{padding:clamp(15px,3vw,30px);margin-top:0}
+.quiz progress{display:block;height:10px;margin:12px 0 18px}
+.cue{background:radial-gradient(circle at 0% 100%,var(--accent) 0 12%,transparent 12.5%),radial-gradient(circle at 100% 0%,var(--accent) 0 14%,transparent 14.5%),var(--wash);border-radius:18px;display:grid;place-items:center;overflow:hidden}
+.cue svg{max-width:100%;display:block}
+.question{display:grid;grid-template-columns:166px 1fr;gap:20px;align-items:center;margin-bottom:18px}
+.question h2{margin:0;font-size:clamp(18px,2.1vw,23px);line-height:1.3}
+.question svg{width:100%}
+.quiz .card{padding:14px 14px 24px;font-size:21px;text-align:center;background:#f8f7ff}
+.card .cue{margin-bottom:20px}
+.quiz .choice{margin:9px 0;gap:12px;border:2px solid #e6e5ec;border-radius:16px;padding:12px 15px}
+.choice strong{font-weight:600;flex:1;overflow-wrap:anywhere;min-width:0}
+.choice span{border-radius:10px;background:#f0eff9;color:#524888;text-align:center;min-width:32px;line-height:32px}
+.choice.good{background:#e2f9ed;border-color:#22865a;color:#145539}
+.choice.bad{background:#ffebe7;border-color:#cf433f;color:#90231f}
+.choice.good span,.choice.bad span{background:currentColor;color:white;font-size:21px}
+.choice.good span{background:#16724a}.choice.bad span{background:#bd3431}
+.choice small{color:inherit;font-weight:bold}
+.verdict:not(:empty){border-radius:16px;padding:13px 16px;margin:14px 0}
+.advance{width:100%}.timing{background:#efebff;color:#4b378d;font-size:14px;padding:8px 12px}
+@media(max-width:560px){.question{grid-template-columns:1fr;gap:12px}.question svg{height:82px}.quiz .choice{padding:10px;gap:8px}.choice small{font-size:12px}.quiz .card{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.choice.bad{animation:mistake .32s ease-out}.choice.good{animation:pop .35s ease-out}@keyframes mistake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}}
 </style>
 <header><nav><button class="logo" onclick="home()"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#7055df"/><path d="M9 12Q15 11 20 15Q25 11 31 12V28Q25 27 20 31Q15 27 9 28Z" fill="white"/><path d="M20 15V31" stroke="#7055df" stroke-width="2"/></svg>Učionica</button><button class="dark" onclick="add()">＋ Dodaj temu</button></nav></header>
 <main id="app"></main>
@@ -371,7 +392,7 @@ function mapView(id){
  const weak=Object.keys(p.miss).length
  return '<p>'+lessons[id-firstLesson].intro+'</p><section class="trail"><div class="row"><b>'+(n===6?'🏆 Završena tema':'Put kroz temu')+'</b><b>★ '+n+' / 6</b></div><progress max="6" value="'+n+'"></progress><div class="wrap"><button onclick="notes('+id+')">Ukratko</button>'+(weak?'<button class="dark" onclick="review('+id+')">Ponovi teško gradivo · '+weak+'</button>':'')+'</div></section>'+
  steps.map(([name,desc,fn],i)=>tile(p.done[stages[i]]?0:1,name,(p.done[stages[i]]?'Završeno · Ponovi — ':'')+desc,fn+'('+id+(i===5?',1':i===4?',0':'')+')',p.done[stages[i]]?'★':i+1)).join('')+
- tile(1,'Simulacija ispita','Rezultati na kraju · dodatna provjera','start('+id+',2)','✓')
+ tile(1,'Simulacija ispita','Izaberi kada želiš provjeru','start('+id+',2)','✓')
 }
 function notes(id){show(back('topic('+id+')',topics[id][2])+recap(id)+'<button class="dark" onclick="start('+id+',0)">Ponovi kartice</button>')}
 function review(id){
@@ -478,10 +499,64 @@ function topic(id){
  if(lesson)return show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1>'+mapView(id))
  show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1><p>Broj kartica · '+q.length+'</p>'+
 
- ['Kartice','Probni test','Simulacija ispita'].map((m,j)=>tile(s,m,['Okreni karticu i označi šta želiš da ponoviš.','Odmah vidi tačan odgovor i objašnjenje.','Rezultat i rešenja vidiš na kraju.'][j],'start('+id+','+j+')',j+1)).join(''))
+ ['Kartice','Probni test','Simulacija ispita'].map((m,j)=>tile(s,m,['Okreni karticu i označi šta želiš da ponoviš.','Odmah vidi tačan odgovor i objašnjenje.','Izaberi kada želiš provjeru.'][j],'start('+id+','+j+')',j+1)).join(''))
 }
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(id,mode,items){
+
+// Illustrations follow the question, independently of shuffling or study mode.
+const motifs=[
+ 'smile heart lens book brain star lab tree tree eye',
+ 'lamp lamp chart eye form chat chart group picture form target target',
+ 'eye hand neuron brain neuron eye hand hand tree child tree group',
+ 'sound sound bell gear bulb brush screen screen note puzzle puzzle',
+ 'picture brush book eye clock album album graph book layers lock lock'
+].map(s=>s.split(' '))
+const icons={
+ smile:'<circle r="30" fill="#ffcf60"/><path d="M-14 7Q0 24 14 7M-10-10v4M10-10v4"/>',
+ heart:'<path fill="#ff8791" d="M0 29L-28 1C-46-24-14-38 0-17C14-38 46-24 28 1Z"/><path d="M-19 0h10l5-9 7 19 5-10h11"/>',
+ lens:'<path d="M10 10l23 23" stroke-width="10"/><circle cx="-6" cy="-6" r="23" fill="#9fe7f2"/><path d="M-20-9q1-9 10-10" stroke="white"/>',
+ book:'<path fill="white" d="M0-18Q-12-28-34-22V22Q-16 17 0 27Q16 17 34 22V-22Q12-28 0-18V27"/><path d="M-25-10l15 3M-25 0l15 3M10-7l15-3M10 3l15-3"/>',
+ brain:'<path fill="#ffacb7" d="M0-26Q-16-38-22-20Q-39-15-30 2Q-37 18-21 22Q-12 36 0 26Q15 36 21 21Q39 16 30 1Q39-13 22-20Q16-38 0-26V26"/><path d="M-22-20q-1 10 10 11M-30 2q10-6 15 7M22-20q0 11-11 13M21 21q-12-5-7-15"/>',
+ star:'<path fill="#ffcc5e" d="M0-34L11-11 35-9 17 8 21 32 0 20-21 32-17 8-35-9-11-11Z"/>',
+ lab:'<path fill="white" d="M-10-29V-6L-29 24Q-30 30-22 30H22Q30 30 29 24L10-6V-29Z"/><path fill="#69d6cb" d="M-16 4Q0 12 16 4L29 24Q30 30 22 30H-22Q-30 30-29 24Z"/><path d="M-15-30h30"/>',
+ tree:'<path d="M0-12V1H-28V16M0 1H28V16M0 1V16"/><rect x="-14" y="-32" width="28" height="20" rx="6" fill="#ffab70"/><g fill="#86dccc"><circle cx="-28" cy="23" r="9"/><circle cy="23" r="9"/><circle cx="28" cy="23" r="9"/></g>',
+ eye:'<path fill="white" d="M-38 0Q0-45 38 0Q0 45-38 0Z"/><circle r="15" fill="#76d4cb"/><circle r="6" fill="#28314d"/><circle cx="5" cy="-6" r="4" fill="white" stroke="none"/>',
+ lamp:'<path d="M-26 28L-11 1-25-17 6-26M-35 29h32"/><path d="M1-15Q18-44 32-10L4-2Z" fill="#ffbf52"/><path d="M14 4l-3 10m12-11 4 10m4-15 8 5" stroke="#df8524"/>',
+ chart:'<path d="M-32-30V29H35"/><path fill="#78d8c8" d="M-21 29V6h12v23M-1 29V-8h12v37M19 29V-26h12v55"/>',
+ form:'<rect x="-25" y="-30" width="50" height="62" rx="6" fill="white"/><rect x="-11" y="-34" width="22" height="10" rx="4" fill="#ffbe63"/><path d="M-16-9l4 4 6-8M0-8h15M-16 5l4 4 6-8M0 6h15M-15 21h30"/>',
+ chat:'<path fill="#94e0ce" d="M-34-24H32V14H4L-15 29V14H-34Z"/><path d="M-19-10h36M-19 1H5"/>',
+ group:'<g fill="#ffbb76"><circle cx="-22" cy="-7" r="10"/><circle cx="22" cy="-7" r="10"/><path d="M-37 20Q-22-17-7 20ZM7 20Q22-17 37 20Z"/></g><path fill="#9388ef" d="M-19 27Q0-23 19 27Z"/><circle cy="-16" r="13" fill="#ffe1b2"/>',
+ picture:'<rect x="-34" y="-26" width="68" height="52" rx="7" fill="#bce5ff"/><circle cx="14" cy="-11" r="7" fill="#ffda59"/><path fill="#66c9ac" d="M-34 19L-12-7 4 10 15 2 34 20V26H-34Z"/>',
+ target:'<circle r="31" fill="#ff967e"/><circle r="20" fill="white"/><circle r="9" fill="#ff967e"/><path d="M0 0L32-32M20-32v12h12"/>',
+ neuron:'<path d="M-21 0L-34-19V-30M-34-19l-10 2M-21 0L-34 18l-9 6M-34 18v12M-21 0H27L40-20M27 0L40 19M27 0h16"/><circle cx="-21" r="13" fill="#af98ff"/><circle cx="-21" r="5" fill="#fff"/><path d="M-1 0h6M13 0h6" stroke="#38b59f" stroke-width="9"/>',
+ hand:'<path fill="#ffce97" d="M-19 30L-36 0Q-35-10-26-5L-16 5V-21Q-12-30-6-21V-4-30Q0-38 5-30V-4-24Q11-32 16-24V0-14Q22-22 27-14V6L19 30Z"/>',
+ sound:'<path fill="#ffb965" d="M-34-10H-21L-5-26V26L-21 10H-34Z"/><path d="M7-11Q18 0 7 11M15-20Q35 0 15 20M24-28Q51 0 24 28"/>',
+ bulb:'<path fill="#ffe176" d="M-10 18C-10 7-25 5-23-12C-20-40 20-40 23-12C25 5 10 7 10 18Z"/><path d="M-9 25H9M-4 32H4M0 17V0l-7-7M0 0l7-7"/>',
+ brush:'<path fill="#ffbd66" d="M-17 6L23-31Q36-35 31-23L-6 17Z"/><path fill="#6acbc5" d="M-17 6Q-30 7-29 22L-37 30Q-4 36-6 17Z"/><path d="M-8-2L2 8"/>',
+ screen:'<rect x="-36" y="-27" width="72" height="46" rx="6" fill="#a5a1ff"/><path d="M0 19v11M-16 30h32"/><path fill="white" d="M-12-15L12-3 1 1-5 12Z"/>',
+ clock:'<circle r="30" fill="white"/><path d="M0-20V0L15 10M-8-35H8"/>',
+ graph:'<path d="M-33-30V27H35"/><path stroke="#db6147" stroke-width="5" d="M-26-25Q-18 17 29 18"/>',
+ layers:'<path d="M-32 11L0 29 32 11M-32 0L0 18 32 0"/><path fill="#99dfc9" d="M-32-12L0-30 32-12 0 6Z"/>',
+ lock:'<path d="M-18 0V-12a18 18 0 0 1 36 0V0" stroke-width="7"/><rect x="-27" y="-4" width="54" height="36" rx="7" fill="#ffca55"/><path d="M0 9v10" stroke-width="6"/>'
+}
+Object.assign(icons,{child:icons.group,bell:icons.sound,gear:icons.chart,note:icons.book,puzzle:icons.layers,album:icons.picture})
+function cue(item){
+ let k=lessons.findIndex(l=>l.questions.includes(item)),motif
+ if(k>=0)motif=motifs[k][lessons[k].questions.indexOf(item)]
+ else{
+ k=guide.findIndex(g=>g[2].includes(item))
+ if(k>=0)motif=[['eye','book'],['sound','group'],['hand','brush'],['sound','screen'],['lock','book']][k][guide[k][2].indexOf(item)]
+ else{k=0;motif='book'}
+ }
+ const [tone,ink]=[['#eee8ff','#ad94fb'],['#ffecd9','#ffb47a'],['#dbf7ef','#6fcbb9'],['#ffe5ee','#f7a3bc'],['#e1efff','#88baff']][k]
+ return `<div class="cue" aria-hidden="true" style="--wash:${tone};--accent:${ink}"><svg viewBox="0 0 240 104" width="240" height="104">
+ <ellipse cx="120" cy="92" rx="55" ry="6" fill="var(--accent)" opacity=".42"/>
+ <circle cx="120" cy="49" r="44" fill="#fff" opacity=".8"/>
+ <g fill="var(--accent)"><path d="M52 12q0 15 14 15-14 0-14 15 0-15-14-15 14 0 14-15M195 53q0 12 12 12-12 0-12 12 0-12-12-12 12 0 12-12"/><circle cx="66" cy="76" r="5"/><circle cx="184" cy="22" r="4"/></g>
+ <g transform="translate(120 49)" stroke="#27334f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none">${icons[motif]}</g></svg></div>`
+}
+
+function start(id,mode,items,instant=true){
  const mixed=id==='exam'
  const lesson=lessons[id-firstLesson],cases=guide[id-firstLesson]?.[2]
  const scenarios=items===cases&&!!cases
@@ -493,7 +568,7 @@ function start(id,mode,items){
  }
  let pos=0
  function step(){
- const shell=back(exit,mixed?'Psihologija':topics[id][2])+'<section class="panel">'
+ const shell=back(exit,mixed?'Psihologija':topics[id][2])+'<section class="panel quiz">'
  if(pos===qs.length){
  if(lesson&&scenarios)finish(id,'cases')
  if(lesson&&!items)finish(id,mode?'test':'cards')
@@ -507,30 +582,52 @@ function start(id,mode,items){
  return
  }
  const item=qs[pos], [q,a]=item,e=item.at(-1)===a?'':item.at(-1),scenario=cases?.indexOf(item)??-1
- show(shell+(pos+1)+' / '+qs.length+'<progress max="'+qs.length+'" value="'+pos+'"></progress><div id="body"></div></section>')
+ show(shell+'<div class="row"><b>'+(pos+1)+' / '+qs.length+'</b>'+(mode===2?'<button class="timing" aria-pressed="'+instant+'">'+(instant?'✓ Provjera odmah':'Provjera na kraju')+'</button>':'')+'</div>'+'<progress max="'+qs.length+'" value="'+pos+'"></progress><div id="body"></div></section>')
  const body=document.querySelector('#body')
- function next(ok){
+ const pic=cue(item)
+ if(mode===2)app.querySelector('.timing').onclick=function(){
+ instant=!instant
+ this.textContent=instant?'✓ Provjera odmah':'Provjera na kraju'
+ this.setAttribute('aria-pressed',String(instant))
+ }
+ function record(ok){
  const owner=mixed?firstLesson+lessons.findIndex(l=>l.questions.includes(item)):id
  if(lessons[owner-firstLesson])track(owner,scenario>=0?'s'+scenario:topics[owner][3].indexOf(item),ok)
- if(!ok)wrong.push(item);pos++;step()}
+ if(!ok)wrong.push(item)
+ }
+ function next(ok){record(ok);pos++;step()}
  if(!mode){
- body.innerHTML='<button class="card">'+esc(q)+'<small>Dodirni za odgovor ↻</small></button>'
+ body.innerHTML='<button class="card">'+pic+esc(q)+'<small>Dodirni za odgovor ↻</small></button>'
  body.firstChild.onclick=()=>{
- body.innerHTML='<div class="card panel">'+esc(a)+'<small>'+esc(e||'')+'</small></div><div class="wrap"><button class="bad">Ponovi</button><button class="good">Znam ✓</button></div>'
+ body.innerHTML='<div class="card panel">'+pic+esc(a)+'<small>'+esc(e||'')+'</small></div><div class="wrap"><button class="bad">Ponovi</button><button class="good">Znam ✓</button></div>'
  body.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>next(i))
  }
  return
  }
  const options=scenario>=0?shuffle(item.slice(1,4)):shuffle([a,...shuffle([...new Set((mixed?lessons.find(l=>l.questions.includes(item)).questions:all).map(x=>x[1]).filter(x=>x!==a))]).slice(0,3)])
- body.innerHTML='<h2>'+esc(q)+'</h2>'+options.map(x=>'<button class="tile">'+esc(x)+'</button>').join('')
+ body.innerHTML='<div class="question">'+pic+'<h2>'+esc(q)+'</h2></div>'+options.map((x,j)=>'<button class="tile choice"><span aria-hidden="true">'+String.fromCharCode(65+j)+'</span><strong>'+esc(x)+'</strong></button>').join('')+'<div role="status" class="verdict"></div>'
  const buttons=body.querySelectorAll('button')
  buttons.forEach((b,i)=>b.onclick=()=>{
  const ok=options[i]===a
- if(mode===2)return next(ok)
- buttons.forEach((btn,j)=>{btn.disabled=true;if(options[j]===a)btn.classList.add('good')})
- if(!ok)b.classList.add('bad')
- body.insertAdjacentHTML('beforeend','<p>'+(ok?'Tačno! ':'Tačan odgovor je '+esc(a)+'. ')+esc(e||'')+'</p><button class="dark">Dalje →</button>')
- body.lastChild.onclick=()=>next(ok)
+ if(mode===2&&!instant)return next(ok)
+ if(mode===2)app.querySelector('.timing').disabled=true
+ buttons.forEach((btn,j)=>{
+ btn.disabled=true
+ if(options[j]===a||i===j){
+ const correct=options[j]===a
+ btn.classList.add(correct?'good':'bad')
+ btn.firstElementChild.textContent=correct?'✓':'×'
+ btn.insertAdjacentHTML('beforeend','<small>'+(correct?'Tačno':'Netačno')+'</small>')
+ }
+ })
+ const verdict=body.querySelector('.verdict')
+ verdict.classList.add(ok?'good':'bad')
+ verdict.innerHTML='<b>'+(ok?'✓ Tačno!':'✕ Netačno. Tačan odgovor je '+esc(a)+'.')+'</b>'+(e?'<div>'+esc(e)+'</div>':'')
+ body.insertAdjacentHTML('beforeend','<button class="dark advance">'+(pos+1===qs.length?'Rezultat':'Dalje →')+'</button>')
+ record(ok)
+ body.lastChild.onclick=()=>{pos++;step()}
+ body.lastChild.focus({preventScroll:true})
+ body.lastChild.scrollIntoView({block:'nearest'})
  })
  }
  step()
