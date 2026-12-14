@@ -67,6 +67,13 @@ progress{width:100%;accent-color:#654eca;margin:18px 0}.card{width:100%;min-heig
 .advance{width:100%}.timing{background:#efebff;color:#4b378d;font-size:14px;padding:8px 12px}
 @media(max-width:560px){.question{grid-template-columns:1fr;gap:12px}.question svg{height:82px}.quiz .choice{padding:10px;gap:8px}.choice small{font-size:12px}.quiz .card{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.choice.bad{animation:mistake .32s ease-out}.choice.good{animation:pop .35s ease-out}@keyframes mistake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}}
+.instruction{font-size:15px;font-weight:650;color:#51409c;margin:12px 0}
+#go:disabled,#advance:disabled{background:#e8e8ef;color:#56576c;cursor:not-allowed}
+.pairs .verdict:not(.good):not(.bad){background:#f3f1fc;font-size:15px}
+.lab .cue svg{height:80px}
+.lab .drop.mistake{border-color:#bb3027;background:#ffe5e1}
+.lab .chip[aria-pressed=true]{outline:2px solid #422e90;outline-offset:2px}
+.lab .drop span{color:#145539}
 </style>
 <header><nav><button class="logo" onclick="home()"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#7055df"/><path d="M9 12Q15 11 20 15Q25 11 31 12V28Q25 27 20 31Q15 27 9 28Z" fill="white"/><path d="M20 15V31" stroke="#7055df" stroke-width="2"/></svg>Učionica</button><button class="dark" onclick="add()">＋ Dodaj temu</button></nav></header>
 <main id="app"></main>
@@ -207,15 +214,18 @@ function lab(id){
  const target=correct.map((word,i)=>stage===1?pairs.findIndex(p=>p[1].split('|').includes(word)):i)
  let chosen=null,locked=new Set()
  const mode=['Poređaj korake','Razvrstaj kartice','Dopuni rečenice'][stage]
- const box=(label,i)=>'<button class="drop" data-place="'+i+'">'+label+'</button>'
+ const motif=[['lens','brain','lab'],['form','lamp','target'],['neuron','eye','tree'],['screen','brush','sound'],['layers','picture','lock']][ix][stage]
+ const instruction=['Poređaj sve korake','Razvrstaj sve kartice','Popuni oba prazna mjesta. Dvije kartice su višak'][stage]
+ const box=(label,i)=>'<button class="drop" data-place="'+i+'">'+label+(stage===1?' ('+target.filter(v=>v===i).length+')':'')+'</button>'
  const board=stage===1?pairs.map(([label],i)=>box(label,i)).join(''):stage===0?correct.map((_,i)=>box((i+1)+'.  ＋',i)).join(''):source.split('_').map((part,i)=>part+(i<correct.length?box('____',i):'')).join('')
- show(header()+'<section class="panel lab"><small>'+mode+' · '+(stage+1)+' / 3</small><progress max="3" value="'+stage+'"></progress><h2>'+title+'</h2><p>Prevuci karticu ili dodirni karticu pa njeno mjesto.</p><div class="bank">'+order.map(i=>'<button class="chip" draggable="true" aria-pressed="false" data-item="'+i+'">'+options[i]+'</button>').join('')+'</div><div class="board type'+stage+'">'+board+'</div><p role="status" aria-live="polite"></p><div class="row"><button id="help">Pomoć</button><button class="dark" hidden id="advance">Dalje →</button></div></section>')
+ show(header()+'<section class="panel lab"><small>'+mode+' · '+(stage+1)+' / 3</small><progress max="3" value="'+stage+'"></progress><div class="question">'+cue(lessons[ix].questions[0],motif)+'<h2>'+title+'</h2></div><p class="instruction">'+instruction+' · <span id="placed">0 / '+correct.length+'</span></p><p>Prevuci karticu ili dodirni karticu pa njeno mjesto. Za nastavak popuni sva mjesta.</p><div class="bank">'+order.map(i=>'<button class="chip" draggable="true" aria-pressed="false" data-item="'+i+'">'+options[i]+'</button>').join('')+'</div><div class="board type'+stage+'">'+board+'</div><p role="status" aria-live="polite"></p><div class="row"><button id="help">Pomoć</button><button class="dark" disabled id="advance">Dalje →</button></div></section>')
  const status=app.querySelector('[role=status]'),next=app.querySelector('#advance'),help=app.querySelector('#help')
  const chips=[...app.querySelectorAll('.chip')]
  function select(b){
  chosen=+b.dataset.item
  chips.forEach(c=>c.setAttribute('aria-pressed',String(c===b)))
- status.textContent='Izabrano · '+options[chosen]
+ app.querySelectorAll('.mistake').forEach(el=>el.classList.remove('mistake'))
+ status.textContent='Izabrano · '+options[chosen]+'. Sada izaberi mjesto.'
  }
  chips.forEach(b=>{
  b.onclick=()=>select(b)
@@ -228,12 +238,13 @@ function lab(id){
  slot.ondragleave=()=>slot.classList.remove('over')
  slot.ondrop=e=>{e.preventDefault();slot.classList.remove('over');if(chosen!==null)slot.click()}
  slot.onclick=()=>{
+ app.querySelectorAll('.mistake').forEach(el=>el.classList.remove('mistake'))
  if(chosen===null){status.textContent='Prvo izaberi karticu.';return}
  if(target[chosen]!==place){
  const related=[[2,4,6],[3,1,10],[5,0,8],[3,6,0],[3,0,10]]
  track(id,related[ix][stage],false)
  status.textContent='Pokušaj ponovo. '+hint
- slot.animate([{background:'#ffdad2'},{background:'#fff'}],{duration:500})
+ slot.classList.add('mistake')
  return
  }
  locked.add(chosen)
@@ -244,12 +255,13 @@ function lab(id){
  chosen=null
  if(target.every((v,i)=>v!==place||locked.has(i))){slot.disabled=true;slot.classList.add('solved')}
  app.querySelector('progress').value=stage+locked.size/correct.length
- status.textContent='Tačno! '+locked.size+' / '+correct.length
+ app.querySelector('#placed').textContent=locked.size+' / '+correct.length
+ status.textContent='✓ Tačno! Preostalo za nastavak · '+(correct.length-locked.size)
  if(locked.size===correct.length){
  chips.forEach(c=>{c.disabled=true;c.draggable=false})
  status.textContent='★ Odlično! '+hint
  localStorage.setItem(key,stage+1)
- help.hidden=true;next.hidden=false
+ help.hidden=true;next.disabled=false
  if(stage===2)finish(id,'lab')
  if(stage===2)next.textContent='Rezultat →'
  }
@@ -262,41 +274,50 @@ function lab(id){
 
 function workshop(id){
  const lesson=lessons[id-firstLesson], queue=shuffle(lesson.questions)
- let done=0
- function round(){
- const group=queue.splice(0,queue.length===5?3:4)
- if(!group.length){finish(id,'pairs');
+ let done=0,group=[]
+ function ask(){
+ if(!group.length)group=queue.splice(0,queue.length===5?3:4)
+ if(!group.length){
+ finish(id,'pairs')
  show('<section class="panel"><h2>Bravo! Svih '+done+' parova je povezano.</h2><button class="dark" onclick="topic('+id+')">Nazad na temu</button></section>')
  return
  }
- const choices=shuffle(group)
- show(back('topic('+id+')',lesson.title)+'<section class="panel"><small>Poveži parove · <span id="meter"></span></small><progress></progress><h2 id="prompt"></h2><div class="wrap">'+choices.map(x=>'<button class="tile">'+esc(x[1])+'</button>').join('')+'<button id="hint">Pomoć</button></div><p role="status" id="feedback"></p><button class="dark" id="go" hidden>Dalje →</button></section>')
- const get=k=>app.querySelector(k), feedback=get('#feedback'), go=get('#go'), hint=get('#hint')
- const buttons=[...app.querySelectorAll('.tile')]
- function refresh(){
- get('progress').max=lesson.questions.length;get('progress').value=done
- get('#meter').textContent=done+' / '+lesson.questions.length
- }
- function ask(){
- refresh()
- go.hidden=true;hint.hidden=false;feedback.textContent=''
- get('#prompt').textContent=group[0][0]
- hint.onclick=()=>feedback.textContent=group[0][2]
- buttons.forEach(b=>b.classList.remove('bad'))
- }
+ const item=group[0],choices=shuffle(group),total=lesson.questions.length
+ show(back('topic('+id+')',lesson.title)+`<section class="panel quiz pairs">
+ <div class="row"><small>Poveži parove · ${done+1} / ${total}</small><button class="timing" id="hint">Pomoć</button></div>
+ <progress max="${total}" value="${done}"></progress>
+ <div class="question">${cue(item)}<h2>${esc(item[0])}</h2></div>
+ <p class="instruction">Izaberi jedan tačan odgovor.</p>
+ ${choices.map((x,i)=>'<button class="tile choice"><span aria-hidden="true">'+String.fromCharCode(65+i)+'</span><strong>'+esc(x[1])+'</strong></button>').join('')}
+ <div role="status" class="verdict" id="feedback">Pronađi tačan par za nastavak.</div>
+ <button class="dark advance" id="go" disabled>${done+1===total?'Rezultat':'Dalje →'}</button></section>`)
+ const feedback=app.querySelector('#feedback'),go=app.querySelector('#go'),hint=app.querySelector('#hint')
+ const buttons=app.querySelectorAll('.choice')
+ hint.onclick=()=>{feedback.className='verdict';feedback.textContent='Pomoć · '+item[2]}
+ let missed=false
  buttons.forEach((b,i)=>b.onclick=()=>{
- if(!go.hidden)return
- if(choices[i]!==group[0]){track(id,lesson.questions.indexOf(group[0]),false);
- b.classList.add('bad');feedback.textContent='Pokušaj ponovo. '+choices[i][1]+' — '+choices[i][2];return
+ const ok=choices[i]===item
+ b.disabled=true
+ b.classList.add(ok?'good':'bad')
+ b.firstElementChild.textContent=ok?'✓':'×'
+ b.insertAdjacentHTML('beforeend','<small>'+(ok?'Tačno':'Netačno')+'</small>')
+ feedback.className='verdict '+(ok?'good':'bad')
+ if(!ok){
+ if(!missed)track(id,lesson.questions.indexOf(item),false)
+ missed=true
+ feedback.textContent='Pokušaj ponovo. Izaberi drugi odgovor. '+choices[i][1]+' — '+choices[i][2]
+ return
  }
- b.classList.add('good');b.disabled=true;done++;refresh()
- feedback.textContent='Tačno! '+group.shift()[2]
- hint.hidden=true;go.hidden=false
- go.onclick=group.length?ask:round
+ if(!missed)track(id,lesson.questions.indexOf(item),true)
+ buttons.forEach(btn=>btn.disabled=true)
+ done++;group.shift()
+ app.querySelector('progress').value=done
+ feedback.textContent='✓ Tačno! '+item[2]
+ hint.hidden=true;go.disabled=false;go.onclick=ask
+ go.focus({preventScroll:true});go.scrollIntoView({block:'nearest'})
  })
- ask()
  }
- round()
+ ask()
 }
 function exam(){
  const pool=lessons.flatMap(l=>shuffle(l.questions).slice(0,3))
@@ -540,7 +561,7 @@ const icons={
  lock:'<path d="M-18 0V-12a18 18 0 0 1 36 0V0" stroke-width="7"/><rect x="-27" y="-4" width="54" height="36" rx="7" fill="#ffca55"/><path d="M0 9v10" stroke-width="6"/>'
 }
 Object.assign(icons,{child:icons.group,bell:icons.sound,gear:icons.chart,note:icons.book,puzzle:icons.layers,album:icons.picture})
-function cue(item){
+function cue(item,custom){
  let k=lessons.findIndex(l=>l.questions.includes(item)),motif
  if(k>=0)motif=motifs[k][lessons[k].questions.indexOf(item)]
  else{
@@ -548,6 +569,7 @@ function cue(item){
  if(k>=0)motif=[['eye','book'],['sound','group'],['hand','brush'],['sound','screen'],['lock','book']][k][guide[k][2].indexOf(item)]
  else{k=0;motif='book'}
  }
+ if(custom)motif=custom
  const [tone,ink]=[['#eee8ff','#ad94fb'],['#ffecd9','#ffb47a'],['#dbf7ef','#6fcbb9'],['#ffe5ee','#f7a3bc'],['#e1efff','#88baff']][k]
  return `<div class="cue" aria-hidden="true" style="--wash:${tone};--accent:${ink}"><svg viewBox="0 0 240 104" width="240" height="104">
  <ellipse cx="120" cy="92" rx="55" ry="6" fill="var(--accent)" opacity=".42"/>
@@ -599,13 +621,13 @@ function start(id,mode,items,instant=true){
  if(!mode){
  body.innerHTML='<button class="card">'+pic+esc(q)+'<small>Dodirni za odgovor ↻</small></button>'
  body.firstChild.onclick=()=>{
- body.innerHTML='<div class="card panel">'+pic+esc(a)+'<small>'+esc(e||'')+'</small></div><div class="wrap"><button class="bad">Ponovi</button><button class="good">Znam ✓</button></div>'
+ body.innerHTML='<div class="card panel">'+pic+esc(a)+'<small>'+esc(e||'')+'</small></div><div class="instruction">Izaberi „Ponovi“ za dodatnu vježbu ili „Znam“ za nastavak. Oba izbora vode na sljedeću karticu.</div><div class="wrap"><button class="bad">Ponovi</button><button class="good">Znam ✓</button></div>'
  body.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>next(i))
  }
  return
  }
  const options=scenario>=0?shuffle(item.slice(1,4)):shuffle([a,...shuffle([...new Set((mixed?lessons.find(l=>l.questions.includes(item)).questions:all).map(x=>x[1]).filter(x=>x!==a))]).slice(0,3)])
- body.innerHTML='<div class="question">'+pic+'<h2>'+esc(q)+'</h2></div>'+options.map((x,j)=>'<button class="tile choice"><span aria-hidden="true">'+String.fromCharCode(65+j)+'</span><strong>'+esc(x)+'</strong></button>').join('')+'<div role="status" class="verdict"></div>'
+ body.innerHTML='<div class="question">'+pic+'<h2>'+esc(q)+'</h2></div><p class="instruction">Izaberi jedan tačan odgovor.</p>'+options.map((x,j)=>'<button class="tile choice"><span aria-hidden="true">'+String.fromCharCode(65+j)+'</span><strong>'+esc(x)+'</strong></button>').join('')+'<div role="status" class="verdict"></div>'
  const buttons=body.querySelectorAll('button')
  buttons.forEach((b,i)=>b.onclick=()=>{
  const ok=options[i]===a
