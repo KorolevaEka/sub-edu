@@ -1,10 +1,5 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import zipfile
-import io
-buffer=io.BytesIO()
-with zipfile.ZipFile(buffer,"w",zipfile.ZIP_DEFLATED) as z:
- z.writestr('ppt/slides/slide1.xml','<a:root xmlns:a="test"><a:p>CPU: Procesor</a:p><a:p>RAM: Memorija</a:p></a:root>')
 with sync_playwright() as pw:
  import os
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
@@ -24,9 +19,27 @@ with sync_playwright() as pw:
    p.locator('.choice').first.click()
    assert p.locator('.choice.good').count()==1
    p.locator('.advance').click()
-  click('Dodaj temu');p.select_option('select','1');p.fill('[name=subject]','Računari');p.fill('[name=titleText]','Hardver')
-  p.set_input_files('[type=file]',dict(name="test.pptx",mimeType="application/octet-stream",buffer=buffer.getvalue()));p.wait_for_function("document.querySelector('textarea').value.includes('CPU')")
-  click('Predloži');click('Sačuvaj');p.reload();click('Hardver');click('Simulacija')
+  # Topics saved before removal of the editor must still open after reload.
+  p.evaluate("""()=>{
+   state.topics.push([1,'Računari','Hardver',[['CPU','Procesor'],['RAM','Memorija']],[]])
+   save()
+  }""")
+  p.reload()
+  assert p.evaluate("""()=>{
+   if(typeof add!=='undefined'||typeof slides!=='undefined')return false
+   const clean=()=>!document.body.innerText.includes('Dodaj temu')&&!document.querySelector('input[type=file]')
+   if(!clean())return false
+   for(const s of [0,1]){
+    school(s)
+    if(!clean())return false
+    for(const name of new Set(topics.filter(t=>t[0]===s).map(t=>t[1]))){
+     school(s,subjectId(s,name))
+     if(!clean())return false
+    }
+   }
+   return true
+  }""")
+  click('Hardver');click('Simulacija')
   for i in range(2):
    assert p.locator('.cue svg').count()==1
    expected='Procesor' if 'CPU' in p.locator('.question').inner_text() else 'Memorija'
