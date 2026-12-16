@@ -116,7 +116,7 @@ with sync_playwright() as pw:
   assert p.locator('#gapStatus.good').count()==1
   p.evaluate('numberGame(units.find(u=>u.generate).id)')
   for turn in range(5):
-   a,h=map(int,p.locator('.unit p').first.inner_text().replace('a=','').split(', h='))
+   a,h=map(int,p.locator('.unit p').first.inner_text().replace(' ','').replace('a=','').split(',h='))
    if not turn:
     p.fill('#num','-1')
     p.click('#verify')
@@ -127,3 +127,19 @@ with sync_playwright() as pw:
    p.click('.advance')
   assert p.evaluate("pathFor(units.find(u=>u.generate).id).done.experience")
   print(width,'Course OK')
+  # Grade III: use the actual pyramid exercise from the combined exam.
+  p.evaluate("""()=>{
+    const u=units.find(x=>x.generate&&x.title==='Pravilna piramida · omotač')
+    const row=topics[u.id][3].find(r=>r[0].endsWith('Oₒ=32, s=11'))
+    start(studioKey([u.id]),2,[row],true,[u.id])
+  }""")
+  assert p.locator('.question sub.baseIndex').inner_text()=='osn'
+  assert p.locator('.studyHint .fraction').count()==1
+  p.locator('.choice').filter(has_text='176').click()
+  for lang in ['sr','ru','en','sr']:
+   p.select_option('.translateCard',lang)
+   assert p.locator('.verdict .fraction').count()==2
+   assert p.locator('.verdict .fraction').last.locator('bdi').all_text_contents()==['32 · 11','2']
+   assert p.locator('.choice.good').count()==1
+   assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  print(width,'Textbook OK')

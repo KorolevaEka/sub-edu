@@ -159,6 +159,11 @@ progress{width:100%;accent-color:#654eca;margin:18px 0}.card{width:100%;min-heig
 .unit input[type=checkbox],.examMark input{width:18px;height:18px;vertical-align:middle;accent-color:#5146a4}
 .examMark{display:block;margin:10px 0 16px}.worked{border-left:4px solid #9782f5;padding:8px 15px;margin:12px 0;background:#f7f6fe}.worked p{margin:6px 0}
 .unit .pick{display:block}.unit .pick.bad{background:#ffdfdf}.unit .pick.good{background:#ccf7e1}
+.textbook.typeset{font:500 1.24rem/1.75 Georgia,"Times New Roman",serif;letter-spacing:normal;word-spacing:.04em;overflow-wrap:normal;white-space:normal;color:inherit}
+.textbook .baseIndex{font:normal 62% Georgia,serif}.givenLine{display:block;margin-top:6px;color:#50419a}
+.textbook .fraction{line-height:1.32}.textbook .fraction>bdi{padding:.1em .23em}.textbook .rootSign>bdi{padding-top:.12em}
+.verdict .textbook{display:block;margin-top:8px}.question h2,.question>*{min-width:0}
+@media(max-width:520px){.textbook.typeset{font-size:1.1rem}.textbook .fraction{font-size:min(1em,4.6vw)}}
 </style>
 <header><nav><button class="logo" onclick="home()"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#7055df"/><path d="M9 12Q15 11 20 15Q25 11 31 12V28Q25 27 20 31Q15 27 9 28Z" fill="white"/><path d="M20 15V31" stroke="#7055df" stroke-width="2"/></svg>Učionica</button><button class="dark" onclick="add()">＋ Dodaj temu</button></nav></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pic-brain" viewBox="0 0 36 36"><path fill="#EA596E" d="M29.896 26.667c.003.283-.07.653-.146.958-.531 2.145-2.889 4.552-6.208 4.333-3.008-.198-5.458-1.642-5.458-3.667s2.444-3.667 5.458-3.667 6.335.018 6.354 2.043z"/><path fill="#DD2E44" d="M23.542 24.964c-1.619 0-5.314.448-6.162.448-1.498 0-2.713.94-2.713 2.1 0 .558.286 1.062.744 1.438 0 0 1.006 1.009 2.818.525.793-.212 2.083-1.786 4.354-2.036 1.131-.125 3.25.75 6.974.771.16-.344.193-.583.193-.583 0-2.027-3.194-2.663-6.208-2.663z"/><path fill="#F4ABBA" d="M29.75 27.625s2.184-.443 3.542-2.229c1.583-2.083 1.375-4.312 1.375-4.312 1.604-3-.5-5.813-.5-5.813C33.958 12.104 32 10.792 32 10.792c-1.271-3.021-4.083-3.833-4.083-3.833-2.208-2.583-6.125-2.5-6.125-2.5s-3.67-1.345-8.708.167c-.833.25-3.625.833-5.667 2.083C.981 10.649.494 16.793.584 17.792 1.083 23.375 5 24.375 7.5 24.958c.583 1.583 2.729 4.5 6.583 3.417 4.75-.833 6.75-2.25 7.917-2.25s4.417 1.25 7.75 1.5z"/><g fill="#EA596E"><path d="M17.737 18.648c2.328-1.255 3.59-1.138 4.704-1.037.354.032.689.057 1.028.055 1.984-.045 3.591-.881 4.302-1.69.182-.208.161-.523-.046-.706-.206-.182-.521-.163-.706.045-.548.624-1.899 1.313-3.573 1.351-.3.009-.601-.021-.913-.05-1.195-.111-2.679-.247-5.271 1.152-.665.359-1.577.492-2.565.592-2.197-3.171-.875-5.933-.497-6.591.037.002.073.014.111.014.4 0 .802-.098 1.166-.304.24-.136.325-.441.189-.681s-.441-.325-.681-.189c-.64.362-1.482.153-1.88-.467-.149-.233-.458-.301-.69-.151-.232.149-.3.458-.151.69.237.371.571.65.948.837-.521 1.058-1.51 3.84.372 6.951-1.324.13-2.65.317-3.688.986-.67.432-1.355 1.064-1.878 1.791-.629-.108-2.932-.675-3.334-3.231.25-.194.452-.45.577-.766.102-.257-.024-.547-.281-.649s-.547.024-.649.281c-.089.225-.25.389-.454.461-.202.072-.431.048-.643-.07-.243-.135-.546-.046-.68.194-.134.241-.047.546.194.68.284.158.588.238.89.238.037 0 .072-.017.109-.019.476 2.413 2.383 3.473 3.732 3.794-.176.388-.295.788-.331 1.192-.024.274.179.518.454.542l.045.002c.256 0 .475-.195.498-.456.108-1.213 1.265-2.48 2.293-3.145.964-.621 2.375-.752 3.741-.879 1.325-.121 2.577-.237 3.558-.767zm12.866-1.504c-.131.242-.041.546.2.677.076.042.159.062.24.062.176 0 .347-.093.438-.259.019-.034 1.842-3.449-1.571-5.744-.228-.152-.539-.093-.694.136-.154.229-.093.54.136.694 2.644 1.778 1.309 4.326 1.251 4.434zM9.876 9.07c.156 0 .309-.072.406-.208 1.45-2.017 3.458-1.327 3.543-1.295.259.094.544-.038.64-.296.096-.259-.036-.546-.295-.642-.96-.356-3.177-.468-4.7 1.65-.161.223-.11.536.114.697.089.064.191.094.292.094zm13.072-1.888c2.225-.181 3.237 1.432 3.283 1.508.094.158.26.246.431.246.086 0 .174-.022.253-.069.238-.14.318-.446.179-.684-.054-.091-1.34-2.218-4.224-1.998-.275.021-.48.262-.459.538.022.275.271.484.537.459zm9.15 14.611c-.246-.014-.517.181-.539.457-.002.018-.161 1.719-1.91 2.294-.262.086-.405.368-.318.631.068.21.265.344.475.344.052 0 .104-.008.156-.025 2.372-.778 2.586-3.064 2.594-3.161.021-.276-.183-.518-.458-.54z"/><path d="M7.347 16.934c-.072.267.086.541.353.613.043.012.087.017.13.017.221 0 .422-.147.482-.37.19-.711.927-1.167 1.652-1.014.271.055.535-.116.592-.387.057-.27-.116-.535-.387-.592-.426-.09-.854-.048-1.248.086-1.166-1.994-.939-3.96-.936-3.981.036-.273-.156-.524-.429-.562-.272-.033-.524.154-.562.427-.013.097-.28 2.316 1.063 4.614-.334.301-.588.694-.71 1.149zm11.179-2.47c.407-.377 1.06-.37 1.455.015.098.094.223.141.349.141.131 0 .261-.051.358-.152.192-.198.188-.515-.01-.707-.23-.223-.505-.372-.797-.465.296-1.016.179-1.467-.096-2.312-.048-.147-.101-.311-.157-.498l-.03-.1c-.364-1.208-.605-2.005.087-3.13.145-.235.071-.543-.164-.688-.231-.144-.542-.073-.688.164-.928 1.508-.587 2.637-.192 3.944l.03.1c.059.194.113.364.163.517.247.761.322 1.016.02 1.936-.369.069-.722.236-1.01.504-.202.188-.213.505-.025.707.189.202.506.212.707.024zm6.365-2.985c.291 0 .585-.061.859-.191.25-.118.357-.416.239-.666-.117-.25-.419-.354-.665-.239-.502.236-1.121.031-1.384-.457-.131-.244-.436-.333-.677-.205-.243.13-.335.434-.204.677.18.336.448.601.76.785-.537 1.305-.232 2.691.017 3.426.07.209.265.34.474.34.053 0 .106-.008.16-.026.262-.088.402-.372.313-.633-.168-.498-.494-1.756-.002-2.826.038.002.073.015.11.015zm4.797 9.429c-.019-.275-.257-.492-.531-.467-1.014.072-1.878-.697-1.947-1.703-.02-.275-.265-.48-.533-.465-.275.019-.483.258-.465.533.041.59.266 1.122.608 1.555-.804.946-1.857 1.215-2.444 1.284-.519.062-.973.009-1.498-.053-.481-.055-1.025-.118-1.698-.098l-.005.001c-.02-.286-.088-.703-.305-1.05-.146-.233-.455-.304-.689-.158-.233.146-.305.455-.158.689.134.215.159.558.159.725-.504.181-.94.447-1.334.704-.704.458-1.259.82-2.094.632-.756-.173-1.513-.208-2.155-.118-.1-.251-.258-.551-.502-.782-.201-.19-.517-.182-.707.02-.189.2-.181.517.02.707.086.081.154.199.209.317-1.103.454-1.656 1.213-1.682 1.25-.16.224-.107.533.115.694.088.063.19.094.292.094.155 0 .308-.071.406-.205.005-.008.554-.743 1.637-1.04.56-.154 1.363-.141 2.146.037.219.05.422.067.619.07.093.218.129.477.134.573.016.266.236.472.499.472l.027-.001c.275-.015.486-.248.473-.523-.003-.05-.023-.346-.13-.686.461-.167.862-.428 1.239-.673.572-.373 1.113-.726 1.82-.749.592-.021 1.08.036 1.551.091.474.055.94.091 1.454.061.091.253.084.591.07.704-.033.273.16.523.434.559.021.003.042.004.063.004.247 0 .462-.183.495-.435.008-.062.059-.512-.059-.981.718-.193 1.608-.612 2.345-1.471.431.264.934.419 1.469.419.062 0 .125-.002.187-.006.275-.018.483-.255.465-.531z"/></g></symbol>
@@ -2805,7 +2810,7 @@ function exam(business=false){
 const topics=demos.concat(state.topics)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function save(){localStorage.setItem('ucionica1',JSON.stringify(state))}
-function show(html,extra){clearTranslation?.();app.innerHTML=html;attachTranslation(extra);scrollTo(0,0)}
+function show(html,extra){clearTranslation?.();clearTranslation=null;app.innerHTML=html;attachTranslation(extra);if(!clearTranslation)formatSchool(app);scrollTo(0,0)}
 const back=(fn,label='Početna')=>`<button class="back" onclick="${fn}">← ${esc(label)}</button>`
 function art(i){return `<svg viewBox="0 0 480 210" aria-hidden="true">
 <ellipse cx="244" cy="181" rx="156" ry="15" fill="#292146" opacity=".11"/>
@@ -3520,11 +3525,12 @@ function attachTranslation(extra){
    })
    if(value!==n.data)n.data=value
   }
+  if(!isMath||panel.matches('.lab'))formatSchool(panel,formatted)
   if(isMath){
    const candidates=[]
    const texts=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT)
    for(let n=texts.nextNode();n;n=texts.nextNode()){
-    if(n.parentElement.closest('svg,.typeset,small:not(.card small),#placed,progress,output')||/^\s*\d+\s*\/\s*\d+\s*$/.test(n.data))continue
+    if(n.parentElement.closest('svg,.typeset,.schoolExpression,small:not(.card small),#placed,progress,output')||/^\s*\d+\s*\/\s*\d+\s*$/.test(n.data))continue
     if(/[\[₀-₉ᵢⱼₖₙₓᵧ⁻¹²³ᵀ√¼½⅕⃗/]/.test(n.data))candidates.push(n)
    }
    for(const n of candidates){
@@ -3537,7 +3543,7 @@ function attachTranslation(extra){
     n.replaceWith(wrapper)
    }
   }
-  if(index>=0||isMath)watch.observe(panel,{subtree:true,childList:true})
+  watch.observe(panel,{subtree:true,childList:true})
  }
  select.onchange=renderLanguage
  clearTranslation=()=>{watch.disconnect();resetTranslation=null}
@@ -4076,6 +4082,91 @@ Norme i ponašanje~Нормы и поведение~Norms and behaviour|Očekiva
 Zavisnost i funkcionisanje~Зависимость и повседневность~Dependence and functioning|Teškoće kontrole uprkos šteti~Трудности контроля вопреки вреду~Impaired control despite harm|Posledice po odnose i obaveze~Влияние на отношения и обязанности~Effects on relationships and responsibilities|Obaveze trpe zbog upotrebe alkohola~Из-за алкоголя страдают обязанности~Alcohol use disrupts responsibilities
 `
 // Inputs, substitution and result are calculated from the same parameters.
+// Only registered school expressions are typeset. Their original strings remain
+// the keys for translation, answer checks and stored exam versions.
+const schoolExpressions=new Map()
+function textbook(source){
+ const subscript='₀₁₂₃₄₅₆₇₈₉'
+ function line(s){
+  s=s.trim()
+  // Keep nested groups together when locating a fraction bar or radical.
+  let depth=0,slash=-1
+  for(let i=0;i<s.length;i++){
+   const ch=s[i]
+   if(ch==='(')depth++
+   if(ch===')')depth--
+   if(depth)continue
+   if(ch==='/')slash=i
+   if('=,→↔'.includes(ch)){
+    const gap=ch===','?', ':(' '+ch+' ')
+    return line(s.slice(0,i))+gap+line(s.slice(i+1))
+   }
+  }
+  const conic=s.match(/^(x²\/\d+) ([+−]) (y²\/\d+)$/)
+  if(conic)return line(conic[1])+' '+conic[2]+' '+line(conic[3])
+  if(slash>0){
+   const unwrap=x=>x.trim().replace(/^\(([^()]*)\)$/,'$1')
+   return '<bdi class="fraction"><bdi>'+line(unwrap(s.slice(0,slash)))+'</bdi><bdi>'+line(unwrap(s.slice(slash+1)))+'</bdi></bdi>'
+  }
+  let out=''
+  for(let i=0;i<s.length;i++){
+   const c=s[i]
+   if(c==='('){
+    let end=i+1,d=1
+    while(end<s.length&&d){if(s[end]==='(')d++;if(s[end]===')')d--;end++}
+    const inner=line(s.slice(i+1,end-1))
+    out+=s[i-1]==='√'?'<bdi class="rootSign">√<bdi>'+inner+'</bdi></bdi>':
+     s[i-1]==='^'?'<sup>'+inner+'</sup>':'('+inner+')'
+    i=end-1
+   }else if((c==='√'||c==='^')&&s[i+1]==='(')continue
+   else if(c==='ₒ')out+='<sub class="baseIndex">osn</sub>'
+   else if(c==='ₙ')out+='<sub><i>n</i></sub>'
+   else if(c==='ᶻ')out+='<sub><i>z</i></sub>'
+   else if(subscript.includes(c))out+='<sub>'+subscript.indexOf(c)+'</sub>'
+   else if('²³ⁿ'.includes(c))out+='<sup>'+({'²':2,'³':3,'ⁿ':'<i>n</i>'})[c]+'</sup>'
+   else if(/[a-zA-Z]/.test(c))out+='<i>'+c+'</i>'
+   else if((c==='+'||c==='−')&&i>0&&![' ','('].includes(s[i-1]))out+=' '+c+' '
+   else out+=esc(c)
+  }
+  return out
+ }
+ return '<bdi class="typeset textbook">'+line(source.replaceAll('Oₒs','Oₒ · s').replaceAll('qⁿ−1','qⁿ − 1'))+'</bdi>'
+}
+function rememberSchoolMath(u,given,sub,answer){
+ for(const x of [given,u.rule,sub,sub+' = ?',u.rule+' → '+sub+' = '+answer]){
+  schoolExpressions.set(x,()=>textbook(x))
+ }
+ for(const title of [u.title,...(schoolWords.get(u.title)||[])]){
+  schoolExpressions.set(title+' · '+given,()=>esc(title)+'<span class="givenLine">'+textbook(given)+'</span>')
+ }
+ for(const x of [given,sub]){
+  const safe=x.replaceAll('|','∣').replaceAll(':','∶')
+  schoolExpressions.set(safe,()=>textbook(x))
+  schoolExpressions.set(x+' →',()=>textbook(x)+' →')
+  schoolExpressions.set('• '+x+' →',()=>'• '+textbook(x)+' →')
+ }
+ if(u.suffix)schoolExpressions.set(answer,()=>textbook(answer))
+}
+function formatSchool(root,formatted){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),pending=[]
+ for(let n=walker.nextNode();n;n=walker.nextNode()){
+  if(n.parentElement.closest('svg,.typeset,.schoolExpression,textarea,option'))continue
+  const key=n.data.trim()
+  if(schoolExpressions.has(key))pending.push([n,schoolExpressions.get(key)])
+  else if(root.matches('.lab,.pairs')){
+   const chunks=key.split(/( → | · (?=[^·]+ → )| • |^Pomoć · |^✓ Tačno! |^\d+\. | →$)/)
+   if(chunks.some(x=>schoolExpressions.has(x)))pending.push([n,()=>chunks.map(x=>schoolExpressions.get(x)?.()||esc(x)).join('')])
+  }
+ }
+ for(const [node,render] of pending){
+  const wrapper=document.createElement('span')
+  wrapper.className='schoolExpression'
+  wrapper.innerHTML=render()
+  formatted?.set(wrapper,node)
+  node.replaceWith(wrapper)
+ }
+}
+
 const measures=[
 ['Površina trougla~Площадь треугольника~Triangle area','P = ah/2',(a,b)=>['a='+2*a+', h='+b,2*a+' · '+b+' / 2',a*b]],
 ['Površina trapeza~Площадь трапеции~Trapezoid area','P = (a+b)h/2',(a,b)=>['a='+a+', b='+(a+2)+', h='+b,'('+a+' + '+(a+2)+') · '+b+' / 2',(a+1)*b]],
@@ -4185,6 +4276,7 @@ function unitQuestion(u,i,j,extra=false){
 function calculation(u,a,b){
  const [given,sub,result]=u.generate(a,b)
  const answer=String(result)+u.suffix
+ rememberSchoolMath(u,given,sub,answer)
  const q=say([u.title,' · ',given])
  const explanation=u.rule+' → '+sub+' = '+answer
  const row=[q,answer,explanation]
@@ -4212,6 +4304,12 @@ function installCourse(){
   guide.push([math?'Računska radionica':'Otkrij razliku',summary+'<p>'+esc(u.bridge)+'</p>',cases])
   const safe=x=>x.replaceAll('|','∣').replaceAll(':','∶').replaceAll(';','·').replaceAll('_','–')
   const join=xs=>xs.map(safe).join('|')
+  if(math){
+   for(const name of [orderLabel,...cardTranslations[orderLabel]]){
+    const first=b.slice(0,3)
+    schoolExpressions.set(name+' · '+first.join(' → '),()=>esc(name)+'<span class="givenLine">'+first.map(textbook).join(' → ')+'</span>')
+   }
+  }
   activities.push([
    [say([orderLabel,' · ',b[0],' → ',b[1],' → ',b[2]]),orderHint,join(a.slice(0,3))],
    [pairLabel,studioHint,a.map((x,i)=>safe(x)+':'+safe(c[i])).join(';')],
@@ -4246,12 +4344,13 @@ function explainUnit(id,oral=false){
 }
 function calculationSample(u,a,b){
  const [given,sub,n]=u.generate(a,b)
- return [[labels[6],given,u.rule],[labels[7],sub],[labels[8],n+u.suffix]].map(([k,...v])=>'<div class="worked typeset"><small>'+k+'</small>'+v.map(s=>'<p>'+mathText(String(s))+'</p>').join('')+'</div>').join('')
+ return [[labels[6],given,u.rule],[labels[7],sub],[labels[8],n+u.suffix]].map(([k,...v])=>'<div class="worked typeset"><small>'+k+'</small>'+v.map(s=>'<p>'+textbook(String(s))+'</p>').join('')+'</div>').join('')
 }
 function numberGame(id,round=0,previous=0){
  const u=courses.get(id),a=2+(previous-2+1+Math.floor(Math.random()*8)+9)%9,b=2+Math.floor(Math.random()*5)
  const [given,sub,n]=u.generate(a,b)
- show(back('topic('+id+')',u.title)+'<section class="panel play unit"><small>'+(round+1)+' / 5</small>'+printStudio(round,5)+'<h2>'+esc(u.title)+'</h2><p>'+esc(given)+'</p><p>'+labels[17]+'</p><label>'+labels[25]+'<input autocomplete="off" type="text" id="num" maxlength="24"></label>'+hintBox(u.rule)+'<details><summary>'+labels[7]+'</summary><p class="typeset">'+mathText(sub)+'</p></details><button class="dark" id="verify" disabled>'+labels[9]+'</button><div role="status"></div></section>')
+ rememberSchoolMath(u,given,sub,n+u.suffix)
+ show(back('topic('+id+')',u.title)+'<section class="panel play unit"><small>'+(round+1)+' / 5</small>'+printStudio(round,5)+'<h2>'+esc(u.title)+'</h2><p>'+esc(given)+'</p><p>'+labels[17]+'</p><label>'+labels[25]+'<input autocomplete="off" type="text" id="num" maxlength="24"></label>'+hintBox(u.rule)+'<details><summary>'+labels[7]+'</summary><p class="typeset">'+textbook(sub)+'</p></details><button class="dark" id="verify" disabled>'+labels[9]+'</button><div role="status"></div></section>')
  const inp=app.querySelector('#num'),btn=app.querySelector('#verify'),out=app.querySelector('[role=status]')
  inp.oninput=()=>btn.disabled=!/^[-−+]?\d+([.,]\d+)?$/.test(inp.value.trim())
  inp.onkeydown=e=>{if(e.key==='Enter')btn.click()}
@@ -4459,6 +4558,9 @@ const orderHint=phrase('Prvo pročitaj opise redom, pa poređaj odgovore./Сна
  }
  for(const {subject,title,design:[main,accent,m],rows} of studioData){
   const id=demos.length, [a,b,c]=[0,1,2].map(j=>rows.map(r=>r[j]))
+  if(subject===mathName)for(const [,,e] of rows){
+   if(/^[0-9xy√−]/.test(e))schoolExpressions.set(e,()=>textbook(e.replace('√25','√(25)')))
+  }
   const questions=rows.map(([term,desc,example])=>[desc,term,example])
   const cases=rows.map(([term,desc,example],i)=>[example,term,a[(i+1)%4],a[(i+2)%4],desc])
   for(const [i,item] of [...questions,...cases].entries()){
@@ -4572,7 +4674,7 @@ function rally(id,explore=false){
    }
    const v=app.querySelector('.verdict')
    v.classList.add(ok?'good':'bad')
-   v.innerHTML='<b>'+feedbackText[+ok]+'</b><p>'+[a,q,e].filter(Boolean).map(esc).join(' · ')+'</p>'
+   v.innerHTML='<b>'+feedbackText[+ok]+'</b><p>'+[a,q,e].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join(' · ')+'</p>'
    app.querySelector('.play svg').outerHTML=printStudio(points,total);app.querySelector('progress').value=points;next.hidden=false;next.onclick=step;v.scrollIntoView({block:'nearest'})
   }
   if(r===2&&!rows){
