@@ -40,9 +40,9 @@ with sync_playwright() as pw:
   # Grade III shares subject names with the university but owns its own progress.
   assert p.evaluate("""() => {
     const ids=[...studioRows.keys()]
-    return ids.length>=25 && ids.every(i=>{
+    return ids.length>=291 && ids.every(i=>{
       topic(i)
-      return app.querySelector('.trail') && topics[i][3].length===4 &&
+      return app.querySelector('.trail') && topics[i][3].length===(courses.has(i)?10:12) &&
              app.scrollWidth<=innerWidth
     }) && [9,10,11].every(n=>schoolBlocks(ids.slice(0,n)).length===Math.ceil(n/10))
   }""")
@@ -79,3 +79,51 @@ with sync_playwright() as pw:
   p.reload()
   assert p.evaluate('pathFor(studioBase).nextReview>Date.now()')
   print(width,'Grade III OK')
+  # Curriculum coverage and state after editing a teacher's selection.
+  assert p.evaluate("""()=>{
+    const seen=new Set()
+    for(const u of units){
+      const key=u.subject+'|'+u.title
+      if(seen.has(key)||!u.bridge)return false
+      seen.add(key)
+      const rows=topics[u.id][3]
+      if(new Set(rows.map(r=>r[0])).size!==10)return false
+      if(!rows.every(row=>{
+        const opts=mathChoices.get(row)
+        return opts.includes(row[1])&&new Set(opts).size===4&&mathHelp.get(row)!==row[1]
+      }))return false
+      if(u.generate)for(let a=2;a<=10;a++)for(let b=2;b<=6;b++){
+        if(!Number.isInteger(u.generate(a,b)[2]))return false
+      }
+    }
+    return seen.size===266
+  }"""
+  )
+  p.evaluate('topic(units[0].id)')
+  p.check('.examMark input')
+  p.reload()
+  p.evaluate('school(0,subjectId(0,units[0].subject))')
+  p.check('#onlyAssigned')
+  assert p.locator('[data-unit]:visible').count()==1
+  p.fill('#findUnit','ZZZZ')
+  assert p.locator('[data-unit]:visible').count()==0
+  p.evaluate('explainUnit(units.find(u=>u.grammar).id)')
+  p.fill('#word','likes')
+  p.click('#gap')
+  assert p.locator('#gapStatus.bad').count()==1
+  p.fill('#word','liked')
+  p.click('#gap')
+  assert p.locator('#gapStatus.good').count()==1
+  p.evaluate('numberGame(units.find(u=>u.generate).id)')
+  for turn in range(5):
+   a,h=map(int,p.locator('.unit p').first.inner_text().replace('a=','').split(', h='))
+   if not turn:
+    p.fill('#num','-1')
+    p.click('#verify')
+    assert p.locator('.verdict.bad').count()==1
+   p.fill('#num',str(a*h//2))
+   p.click('#verify')
+   assert p.locator('.verdict.good').count()==1
+   p.click('.advance')
+  assert p.evaluate("pathFor(units.find(u=>u.generate).id).done.experience")
+  print(width,'Course OK')

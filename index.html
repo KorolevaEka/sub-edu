@@ -153,7 +153,13 @@ progress{width:100%;accent-color:#654eca;margin:18px 0}.card{width:100%;min-heig
 .typeset .ruleNote{display:block;font:normal .9rem/1.45 system-ui;color:#525a72;margin-top:.48rem}
 .formula.typeset .exampleLabel{margin-right:.6em}
 @media(max-width:560px){.formula.typeset .exampleLabel{display:block}.typeset .expansion{display:block;margin-top:.32em}}
- .lab .drop,.lab .chip,.play button,.play h2,.tile span{overflow-wrap:anywhere;min-width:0}.play [hidden]{display:none}.play textarea{box-sizing:border-box}.lab .drop{height:auto}.play .choice{display:block;text-align:left}.play .choice.good{background:#d6f8de}.play .choice.bad{background:#ffd9df}</style>
+ .lab .drop,.lab .chip,.play button,.play h2,.tile span{overflow-wrap:anywhere;min-width:0}.play [hidden]{display:none}.play textarea{box-sizing:border-box}.lab .drop{height:auto}.play .choice{display:block;text-align:left}.play .choice.good{background:#d6f8de}.play .choice.bad{background:#ffd9df}.unit,.unit p,.unit h2,.tile.pick,.worked,.lab h2,.panel,.card,.question h2{overflow-wrap:anywhere;min-width:0}
+.unit summary{cursor:pointer;padding:12px 0;font-weight:750}.unit details{margin:10px 0;padding:0 12px;border-radius:16px;background:#f1edff}
+.unit input:not([type=checkbox]){width:100%;max-width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:14px;border:2px solid #c8c0eb;margin:8px 0}
+.unit input[type=checkbox],.examMark input{width:18px;height:18px;vertical-align:middle;accent-color:#5146a4}
+.examMark{display:block;margin:10px 0 16px}.worked{border-left:4px solid #9782f5;padding:8px 15px;margin:12px 0;background:#f7f6fe}.worked p{margin:6px 0}
+.unit .pick{display:block}.unit .pick.bad{background:#ffdfdf}.unit .pick.good{background:#ccf7e1}
+</style>
 <header><nav><button class="logo" onclick="home()"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#7055df"/><path d="M9 12Q15 11 20 15Q25 11 31 12V28Q25 27 20 31Q15 27 9 28Z" fill="white"/><path d="M20 15V31" stroke="#7055df" stroke-width="2"/></svg>Učionica</button><button class="dark" onclick="add()">＋ Dodaj temu</button></nav></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pic-brain" viewBox="0 0 36 36"><path fill="#EA596E" d="M29.896 26.667c.003.283-.07.653-.146.958-.531 2.145-2.889 4.552-6.208 4.333-3.008-.198-5.458-1.642-5.458-3.667s2.444-3.667 5.458-3.667 6.335.018 6.354 2.043z"/><path fill="#DD2E44" d="M23.542 24.964c-1.619 0-5.314.448-6.162.448-1.498 0-2.713.94-2.713 2.1 0 .558.286 1.062.744 1.438 0 0 1.006 1.009 2.818.525.793-.212 2.083-1.786 4.354-2.036 1.131-.125 3.25.75 6.974.771.16-.344.193-.583.193-.583 0-2.027-3.194-2.663-6.208-2.663z"/><path fill="#F4ABBA" d="M29.75 27.625s2.184-.443 3.542-2.229c1.583-2.083 1.375-4.312 1.375-4.312 1.604-3-.5-5.813-.5-5.813C33.958 12.104 32 10.792 32 10.792c-1.271-3.021-4.083-3.833-4.083-3.833-2.208-2.583-6.125-2.5-6.125-2.5s-3.67-1.345-8.708.167c-.833.25-3.625.833-5.667 2.083C.981 10.649.494 16.793.584 17.792 1.083 23.375 5 24.375 7.5 24.958c.583 1.583 2.729 4.5 6.583 3.417 4.75-.833 6.75-2.25 7.917-2.25s4.417 1.25 7.75 1.5z"/><g fill="#EA596E"><path d="M17.737 18.648c2.328-1.255 3.59-1.138 4.704-1.037.354.032.689.057 1.028.055 1.984-.045 3.591-.881 4.302-1.69.182-.208.161-.523-.046-.706-.206-.182-.521-.163-.706.045-.548.624-1.899 1.313-3.573 1.351-.3.009-.601-.021-.913-.05-1.195-.111-2.679-.247-5.271 1.152-.665.359-1.577.492-2.565.592-2.197-3.171-.875-5.933-.497-6.591.037.002.073.014.111.014.4 0 .802-.098 1.166-.304.24-.136.325-.441.189-.681s-.441-.325-.681-.189c-.64.362-1.482.153-1.88-.467-.149-.233-.458-.301-.69-.151-.232.149-.3.458-.151.69.237.371.571.65.948.837-.521 1.058-1.51 3.84.372 6.951-1.324.13-2.65.317-3.688.986-.67.432-1.355 1.064-1.878 1.791-.629-.108-2.932-.675-3.334-3.231.25-.194.452-.45.577-.766.102-.257-.024-.547-.281-.649s-.547.024-.649.281c-.089.225-.25.389-.454.461-.202.072-.431.048-.643-.07-.243-.135-.546-.046-.68.194-.134.241-.047.546.194.68.284.158.588.238.89.238.037 0 .072-.017.109-.019.476 2.413 2.383 3.473 3.732 3.794-.176.388-.295.788-.331 1.192-.024.274.179.518.454.542l.045.002c.256 0 .475-.195.498-.456.108-1.213 1.265-2.48 2.293-3.145.964-.621 2.375-.752 3.741-.879 1.325-.121 2.577-.237 3.558-.767zm12.866-1.504c-.131.242-.041.546.2.677.076.042.159.062.24.062.176 0 .347-.093.438-.259.019-.034 1.842-3.449-1.571-5.744-.228-.152-.539-.093-.694.136-.154.229-.093.54.136.694 2.644 1.778 1.309 4.326 1.251 4.434zM9.876 9.07c.156 0 .309-.072.406-.208 1.45-2.017 3.458-1.327 3.543-1.295.259.094.544-.038.64-.296.096-.259-.036-.546-.295-.642-.96-.356-3.177-.468-4.7 1.65-.161.223-.11.536.114.697.089.064.191.094.292.094zm13.072-1.888c2.225-.181 3.237 1.432 3.283 1.508.094.158.26.246.431.246.086 0 .174-.022.253-.069.238-.14.318-.446.179-.684-.054-.091-1.34-2.218-4.224-1.998-.275.021-.48.262-.459.538.022.275.271.484.537.459zm9.15 14.611c-.246-.014-.517.181-.539.457-.002.018-.161 1.719-1.91 2.294-.262.086-.405.368-.318.631.068.21.265.344.475.344.052 0 .104-.008.156-.025 2.372-.778 2.586-3.064 2.594-3.161.021-.276-.183-.518-.458-.54z"/><path d="M7.347 16.934c-.072.267.086.541.353.613.043.012.087.017.13.017.221 0 .422-.147.482-.37.19-.711.927-1.167 1.652-1.014.271.055.535-.116.592-.387.057-.27-.116-.535-.387-.592-.426-.09-.854-.048-1.248.086-1.166-1.994-.939-3.96-.936-3.981.036-.273-.156-.524-.429-.562-.272-.033-.524.154-.562.427-.013.097-.28 2.316 1.063 4.614-.334.301-.588.694-.71 1.149zm11.179-2.47c.407-.377 1.06-.37 1.455.015.098.094.223.141.349.141.131 0 .261-.051.358-.152.192-.198.188-.515-.01-.707-.23-.223-.505-.372-.797-.465.296-1.016.179-1.467-.096-2.312-.048-.147-.101-.311-.157-.498l-.03-.1c-.364-1.208-.605-2.005.087-3.13.145-.235.071-.543-.164-.688-.231-.144-.542-.073-.688.164-.928 1.508-.587 2.637-.192 3.944l.03.1c.059.194.113.364.163.517.247.761.322 1.016.02 1.936-.369.069-.722.236-1.01.504-.202.188-.213.505-.025.707.189.202.506.212.707.024zm6.365-2.985c.291 0 .585-.061.859-.191.25-.118.357-.416.239-.666-.117-.25-.419-.354-.665-.239-.502.236-1.121.031-1.384-.457-.131-.244-.436-.333-.677-.205-.243.13-.335.434-.204.677.18.336.448.601.76.785-.537 1.305-.232 2.691.017 3.426.07.209.265.34.474.34.053 0 .106-.008.16-.026.262-.088.402-.372.313-.633-.168-.498-.494-1.756-.002-2.826.038.002.073.015.11.015zm4.797 9.429c-.019-.275-.257-.492-.531-.467-1.014.072-1.878-.697-1.947-1.703-.02-.275-.265-.48-.533-.465-.275.019-.483.258-.465.533.041.59.266 1.122.608 1.555-.804.946-1.857 1.215-2.444 1.284-.519.062-.973.009-1.498-.053-.481-.055-1.025-.118-1.698-.098l-.005.001c-.02-.286-.088-.703-.305-1.05-.146-.233-.455-.304-.689-.158-.233.146-.305.455-.158.689.134.215.159.558.159.725-.504.181-.94.447-1.334.704-.704.458-1.259.82-2.094.632-.756-.173-1.513-.208-2.155-.118-.1-.251-.258-.551-.502-.782-.201-.19-.517-.182-.707.02-.189.2-.181.517.02.707.086.081.154.199.209.317-1.103.454-1.656 1.213-1.682 1.25-.16.224-.107.533.115.694.088.063.19.094.292.094.155 0 .308-.071.406-.205.005-.008.554-.743 1.637-1.04.56-.154 1.363-.141 2.146.037.219.05.422.067.619.07.093.218.129.477.134.573.016.266.236.472.499.472l.027-.001c.275-.015.486-.248.473-.523-.003-.05-.023-.346-.13-.686.461-.167.862-.428 1.239-.673.572-.373 1.113-.726 1.82-.749.592-.021 1.08.036 1.551.091.474.055.94.091 1.454.061.091.253.084.591.07.704-.033.273.16.523.434.559.021.003.042.004.063.004.247 0 .462-.183.495-.435.008-.062.059-.512-.059-.981.718-.193 1.608-.612 2.345-1.471.431.264.934.419 1.469.419.062 0 .125-.002.187-.006.275-.018.483-.255.465-.531z"/></g></symbol>
 <symbol id="pic-paint" viewBox="0 0 36 36"><path fill="#D99E82" d="M18 3.143c-9.941 0-18 6.908-18 15.428 0 1.066.126 2.107.367 3.112C2.146 24.744 3.377 22.812 9 20c5.727-2.864 0 4-2 8-.615 1.23-.282 2.271.56 3.124C10.506 32.928 14.104 34 18 34c9.941 0 18-6.907 18-15.429 0-8.52-8.059-15.428-18-15.428zm2.849 24.447c-.395 1.346-2.46 1.924-4.613 1.291-2.153-.632-3.578-2.234-3.183-3.581.395-1.346 2.46-1.924 4.613-1.29 2.153.631 3.578 2.233 3.183 3.58z"/><circle fill="#5C913B" cx="10" cy="11" r="3"/><circle fill="#269" cx="20" cy="9" r="3"/><circle fill="#DD2E44" cx="29" cy="15" r="3"/><circle fill="#FFCC4D" cx="28" cy="24" r="3"/></symbol>
@@ -2745,7 +2751,7 @@ function lab(id){
 }
 
 function workshop(id){
- const lesson=lessons[id-firstLesson], queue=shuffle(lesson.questions)
+ const lesson=lessons[id-firstLesson], queue=shuffle(studioRows.has(id)?lesson.questions.slice(0,4):lesson.questions)
  let done=0,group=[]
  function ask(){
  if(!group.length)group=queue.splice(0,queue.length===5?3:4)
@@ -2754,8 +2760,8 @@ function workshop(id){
  show('<section class="panel"><h2>Bravo! Svih '+done+' parova je povezano.</h2><button class="dark" onclick="topic('+id+')">Nazad na temu</button></section>')
  return
  }
- const item=group[0],choices=shuffle(group),total=lesson.questions.length
- show(back('topic('+id+')',lesson.title)+`<section class="panel quiz pairs">
+ const item=group[0],choices=shuffle(group),total=studioRows.has(id)?4:lesson.questions.length
+ show(back('topic('+id+')',courses.has(id)?topics[id][1]:lesson.title)+`<section class="panel quiz pairs">
  <div class="row"><small>Poveži parove · ${done+1} / ${total}</small><button class="timing" id="hint">Pomoć</button></div>
  <progress max="${total}" value="${done}"></progress>
  <div class="question">${cue(item)}<h2>${esc(item[0])}</h2></div>
@@ -2863,7 +2869,7 @@ function list(ids){return ids.map(id=>{
  return illustrated(t,p+' · '+(lessons[id-firstLesson]?(stars(id)===6?'🏆 Završeno · ':'★ '+stars(id)+'/6 · '):'')+'Kartice · '+q.length+(state.scores[id]?' · Rezultat '+state.scores[id]:'')+(id<firstLesson?' · Primer':''),'topic('+id+')',thumbnails[id]||coverFor(p))
 }).join('')}
 function home(){
- let ids=topics.map((_,i)=>i).reverse()
+ let ids=topics.map((_,i)=>i).filter(i=>!courses.has(i)||state.paths[i]?.assigned).reverse()
  if(state.last!=null)ids=[state.last,...ids.filter(i=>i!==state.last)]
  show(`<h1>Šta danas učimo?</h1><p>Izaberi školu, pronađi temu i proveri svoje znanje.</p><div class="grid">${names.map((n,s)=>`<button class="school" style="background:${colors[s]}" onclick="school(${s})">${art(s)}<div class="row"><div><small>Predmeti · ${count(s)}</small><h2>${n}</h2></div><span class="arrow">↗</span></div></button>`).join('')}</div><h2>${state.last!=null?'Nastavi učenje':'Teme za vežbanje'}</h2>${list(ids.slice(0,4))}`)
 }
@@ -2875,7 +2881,7 @@ function school(s,subject){
  (s===0?studioMenu(selected,ids):'')+
  (s===1&&selected===mathName?illustrated('Formule i primeri','Pregled formula i izvori za učenje','formulaBook()',['books','lens',2])+illustrated('Zajednički ispit · Matematika','15 pitanja · po 3 iz svake teme','mathExam()',['trophy','pen',0]):'')+
  (s===1&&selected===mgName?illustrated('Teorija · MG120','32 zadatka · po 4 iz svake lekcije','theory()',['books','puzzle',0])+illustrated('Osnovni pojmovi','Pretraga i sažeci svih osam lekcija','glossary()',['books','lens',0])+illustrated('Zajednički ispit · MG120','24 pitanja · po 3 iz svake lekcije','exam(true)',['trophy','memo',1]):'')+
- (selected?list(ids.filter(i=>topics[i][1]===selected)):subjects.map((p,j)=>illustrated(p,'Teme · '+ids.filter(i=>topics[i][1]===p).length,'school('+s+','+j+')',coverFor(p))).join(''))+
+ (selected?(s===0?courseList:list)(ids.filter(i=>topics[i][1]===selected)):subjects.map((p,j)=>illustrated(p,'Teme · '+ids.filter(i=>topics[i][1]===p).length,'school('+s+','+j+')',coverFor(p))).join(''))+
  `<button onclick="add(${s},${subject})">＋ Dodaj temu</button>`)
 }
 function glossary(){
@@ -2944,7 +2950,7 @@ function recap(id){
 }
 function mapView(id){
  const [title]=guide[id-firstLesson],p=pathFor(id),n=stars(id)
- const steps=[[title,'Isprobaj i otkrij','experience'],['Interaktivne vježbe','Poređaj · Razvrstaj · Dopuni   ★ '+(+localStorage.getItem('psi-lab-'+(id-firstLesson))||0)+'/3','lab'],['Poveži parove','Spoji pojmove i primjere','workshop'],['Iz života',studioRows.has(id)?'Četiri primera':'Dvije situacije iz svakodnevice','situations'],['Kartice','Prisjeti se pa okreni karticu','start'],['Probni test','Odgovori uz objašnjenja','start']]
+ const steps=[[title,'Isprobaj i otkrij','experience'],['Interaktivne vježbe','Poređaj · Razvrstaj · Dopuni   ★ '+(+localStorage.getItem('psi-lab-'+(id-firstLesson))||0)+'/3','lab'],['Poveži parove','Spoji pojmove i primjere','workshop'],['Iz života',courses.has(id)?'Četiri zadatka':studioRows.has(id)?'Četiri primera':'Dvije situacije iz svakodnevice','situations'],['Kartice','Prisjeti se pa okreni karticu','start'],['Probni test','Odgovori uz objašnjenja','start']]
  const weak=Object.keys(p.miss).length
  return '<p>'+lessons[id-firstLesson].intro+'</p><section class="trail"><div class="row"><b>'+(n===6?'🏆 Završena tema':'Put kroz temu')+'</b><b>★ '+n+' / 6</b></div><progress max="6" value="'+n+'"></progress><div class="wrap"><button onclick="notes('+id+')">Ukratko</button>'+(weak?'<button class="dark" onclick="review('+id+')">Ponovi teško gradivo · '+weak+'</button>':'')+'</div></section>'+
  (lectures[id-mathBase]?tile(0,'Mini-predavanje · Opciono','Objašnjenje i rešeni primer · Ne utiče na zvezdice','miniLecture('+id+')','📖'):'')+
@@ -3119,6 +3125,7 @@ function simulate(id){
 }
 
 function experience(id){
+ if(courses.has(id))return difference(id)
  if(studioRows.has(id))return rally(id,true)
  if(mathBank[id-mathBase])return mathExperiment(id)
  const i=id-firstLesson,title=guide[i][0]
@@ -3239,7 +3246,7 @@ function topic(id){
  const [s,p,t,q]=topics[id]
  const lesson=lessons[id-firstLesson]
  state.last=id;save()
- if(lesson)return show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1>'+(s===0?rallyTile(id):'')+mapView(id))
+ if(lesson)return show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1>'+(s===0?assignment(id)+unitMenu(id)+rallyTile(id):'')+mapView(id))
  show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1><p>Broj kartica · '+q.length+'</p>'+
 
  ['Kartice','Probni test','Simulacija ispita'].map((m,j)=>tile(s,m,['Okreni karticu i označi šta želiš da ponoviš.','Odmah vidi tačan odgovor i objašnjenje.','Izaberi kada želiš provjeru.'][j],'start('+id+','+j+')',j+1)).join(''))
@@ -3295,6 +3302,7 @@ const icons={
 Object.assign(icons,{pen:icons.brush,pc:icons.screen,memo:icons.form,child:icons.group,bell:icons.sound,gear:icons.chart,note:icons.book,puzzle:icons.layers,album:icons.picture})
 motifs.push(...mathBank.map((l,i)=>l.questions.map(()=>'math'+i)))
 function cue(item,custom){
+ if(promptData.get(item)?.diagram!=null)return diagramIII(promptData.get(item).diagram)
  let k=lessons.findIndex(l=>l.questions.includes(item)),motif
  if(k>=0)motif=motifs[k][lessons[k].questions.indexOf(item)]
  else{
@@ -3324,7 +3332,7 @@ function start(id,mode,items,instant=true,block=null,isRetry=false){
  }
  let pos=0
  function step(){
- const shell=back(exit,mixed?subjectName:topics[id][2])+'<section class="panel quiz'+(math||mathBank[id-mathBase]?' mathQuiz':'')+'">'
+ const shell=back(exit,mixed?subjectName:courses.has(id)?topics[id][1]:topics[id][2])+'<section class="panel quiz'+(math||mathBank[id-mathBase]?' mathQuiz':'')+'">'
  if(pos===qs.length){
  if(lesson&&scenarios)finish(id,'cases')
  if(lesson&&!items)finish(id,mode?'test':'cards')
@@ -3506,8 +3514,8 @@ function attachTranslation(extra){
    if(!originals.has(n))originals.set(n,n.data)
    const source=originals.get(n)
    const value=index<0?source:source.replace(/\S(?:[\s\S]*\S)?/,s=>{
-    const lookup=k=>local.get(k)?.[index]||cardTranslations[k]?.[index]||k
-    if(local.has(s)||Object.hasOwn(cardTranslations,s))return lookup(s)
+    const lookup=k=>local.get(k)?.[index]||schoolWords.get(k)?.[index]||cardTranslations[k]?.[index]||k
+    if(local.has(s)||schoolWords.has(s)||Object.hasOwn(cardTranslations,s))return lookup(s)
     return panel.matches('.lecture')?s:s.replace(fragmentPattern,lookup)
    })
    if(value!==n.data)n.data=value
@@ -3794,6 +3802,630 @@ Psihička zavisnost/Психическая зависимость/Psychological 
 Delinkvencija/Делинквентность/Delinquency|Protivpravno ponašanje/Противоправное поведение/Unlawful conduct|Krađa u prodavnici/Кража в магазине/Shoplifting
 `
 // III razred. Keep the existing IDs of the original lessons and shift only imports.
+const courseSource=`@0
+#Pravac~Направление~Movement|Glavna ideja~Главная идея~Central idea|Postupak~Приём~Technique|Primer~Пример~Example
+Moderna~Модерн~Modernism|U središtu je unutrašnji život pojedinca.~В центре внутренний мир личности.~Individual inner life takes centre stage.|Pažljivo oblikovanje stiha~Тщательная работа над стихом~Carefully crafted verse|Dučićeva potraga za savršenom formom~Поиск Дучичем идеальной формы~Dučić’s search for perfect form
+Sumatraizam~Суматраизм~Sumatraism|Udaljeni delovi sveta povezani su osećanjem.~Чувство связывает далёкие части мира.~Feeling connects distant parts of the world.|Spajanje zavičaja i dalekih ostrva~Сближение родины и далёких островов~Linking home to distant islands|Crnjanski zamišlja trešnje u tuđini.~Црнянский представляет вишни на чужбине.~Crnjanski imagines cherry trees abroad.
+Simbolizam~Символизм~Symbolism|Vidljiv znak sugeriše nevidljivu ideju.~Видимый знак намекает на скрытую идею.~A visible sign suggests an unseen idea.|Višeznačni simbol i muzikalnost~Многозначный символ и музыкальность~Layered symbol and musicality|Ptica kao slika pesnika~Птица как образ поэта~A bird standing for the poet
+Impresionizam~Импрессионизм~Impressionism|Važan je prolazni utisak čula.~Важны мимолётные ощущения.~A fleeting sensation matters most.|Niz kratkih slika svetlosti~Череда коротких световых образов~A sequence of brief images of light|Odsjaj nestaje dok pada sumrak.~Отблеск исчезает в сумерках.~A reflection fades at dusk.
+Ekspresionizam~Экспрессионизм~Expressionism|Unutrašnja napetost preobražava stvarnost.~Внутреннее напряжение преображает реальность.~Inner tension transforms reality.|Krik, preuveličavanje i deformacija~Крик, преувеличение и деформация~Cries, exaggeration and distortion|Grad u strahu otvara ogromna usta.~Город в страхе раскрывает огромную пасть.~A terrified city opens a giant mouth.
+Futurizam~Футуризм~Futurism|Tehnika i brzina postaju ideal.~Техника и скорость становятся идеалом.~Technology and speed become ideals.|Dinamičan ritam i slobodna tipografija~Динамичный ритм и свободная типографика~Dynamic rhythm and free typography|Slova jure poput automobila.~Буквы мчатся как автомобили.~Letters race like cars.
+Avangarda~Авангард~Avant-garde|Umetnici osporavaju nasleđena pravila.~Художники оспаривают традиционные правила.~Artists challenge inherited conventions.|Manifest i eksperiment sa žanrom~Манифест и жанровый эксперимент~Manifesto and genre experiment|Pesma sastavljena od novinskih isečaka~Стихотворение из газетных вырезок~A poem made of newspaper cuttings
+#Delo~Произведение~Work|Autor~Автор~Author|Motiv~Мотив~Motif|Tumačenje~Интерпретация~Interpretation
+Albatros~Альбатрос~The Albatross|Šarl Bodler~Шарль Бодлер~Charles Baudelaire|Velika krila smetaju ptici na palubi.~Большие крылья мешают птице на палубе.~Great wings hinder the bird on deck.|Dar koji uzdiže pesnika izdvaja ga iz društva.~Дар поэта возвышает и отчуждает его.~The poet’s gift elevates and isolates him.
+Ostajte ovdje · izbor~Оставайтесь здесь · на выбор~Stay Here · suggested|Aleksa Šantić~Алекса Шантич~Aleksa Šantić|Obraćanje ljudima koji odlaze~Обращение к уезжающим~Address to departing neighbours|Domovina se poredi sa majkom.~Родина сравнивается с матерью.~The homeland is likened to a mother.
+Jablanovi · izbor~Тополя · на выбор~Poplars · suggested|Jovan Dučić~Йован Дучич~Jovan Dučić|Noć, vetar i nemirno drveće~Ночь, ветер и тревожные деревья~Night, wind and restless trees|Pejzaž otkriva strepnju govornika.~Пейзаж раскрывает тревогу говорящего.~Landscape reveals the speaker’s anxiety.
+Simonida · izbor~Симонида · на выбор~Simonida · suggested|Milan Rakić~Милан Ракич~Milan Rakić|Oštećene oči na fresci~Повреждённые глаза на фреске~Damaged eyes in a fresco|Umetnost čuva lik uprkos razaranju.~Искусство сохраняет образ вопреки разрушению.~Art preserves a face despite destruction.
+Možda spava · izbor~Может быть, она спит · на выбор~Perhaps She Sleeps · suggested|Vladislav Petković Dis~Владислав Петкович Дис~Vladislav Petković Dis|Zaboravljena pesma iz sna~Забытая песня из сна~A forgotten song from a dream|Neizvesna granica sna i smrti~Неясная граница сна и смерти~An uncertain boundary between sleep and death
+Svetkovina · izbor~Праздник · на выбор~Celebration · suggested|Sima Pandurović~Сима Пандурович~Sima Pandurović|Dvoje zaljubljenih izvan društva~Влюблённые вне общества~Two lovers outside society|Izolacija paradoksalno donosi slobodu.~Изоляция парадоксально даёт свободу.~Isolation paradoxically brings freedom.
+Mračajski proto~Мрачайский протоиерей~The Priest of Mračaj|Petar Kočić~Петар Кочич~Petar Kočić|Nepoverljiv sveštenik i posetioci~Недоверчивый священник и гости~Suspicious priest and visitors|Govor i gest otkrivaju usamljenost.~Речь и жесты раскрывают одиночество.~Speech and gestures expose loneliness.
+Proces~Процесс~The Trial|Franc Kafka~Франц Кафка~Franz Kafka|Jozef K. ne zna optužbu.~Йозеф К. не знает обвинения.~Josef K. does not know the charge.|Neprozirna vlast stvara osećaj krivice.~Непрозрачная власть порождает чувство вины.~Opaque authority creates guilt.
+Romansa mesečarka~Сомнамбулический романс~Sleepwalking Ballad|Federiko Garsija Lorka~Федерико Гарсиа Лорка~Federico García Lorca|Ponavljanje zelene boje~Повторение зелёного цвета~Recurring green colour|Refren spaja čežnju i pretnju.~Рефрен соединяет тоску и угрозу.~A refrain joins longing and danger.
+Gradinar~Садовник~The Gardener|Rabindranat Tagore~Рабиндранат Тагор~Rabindranath Tagore|Ljubavni razgovor kroz slike prirode~Любовный диалог через образы природы~Love dialogue through nature imagery|Jednostavne slike prenose intimno osećanje.~Простые образы передают сокровенное чувство.~Simple images convey intimacy.
+Plava grobnica~Голубая гробница~Blue Tomb|Milutin Bojić~Милутин Боич~Milutin Bojić|More kraj ostrva Vido~Море у острова Видо~Sea near Vido island|Svečani ton odaje počast vojnicima.~Торжественный тон отдаёт дань погибшим солдатам.~A solemn tone honours fallen soldiers.
+Čovek peva posle rata~Человек поёт после войны~A Man Sings After the War|Dušan Vasiljev~Душан Васильев~Dušan Vasiljev|Povratak razočaranog vojnika~Возвращение разочарованного солдата~Return of a disillusioned soldier|Ispovest ruši herojsku sliku rata.~Исповедь разрушает героический образ войны.~Confession undermines the heroic image of war.
+Sumatra~Суматра~Sumatra|Miloš Crnjanski~Милош Црнянский~Miloš Crnjanski|Daleki vrhovi i zavičajne trešnje~Далёкие вершины и родные вишни~Distant peaks and cherry trees back home|Posle rata uteha dolazi iz povezanosti sveta.~После войны утешает взаимосвязь мира.~After war, connection brings comfort.
+Ex Ponto|Ivo Andrić~Иво Андрич~Ivo Andrić|Usamljenost zatočenika~Одиночество заключённого~Solitude of a prisoner|Lirska proza pretvara patnju u razmišljanje.~Лирическая проза превращает боль в размышление.~Lyrical prose turns suffering into reflection.
+Srbija~Сербия~Serbia|Oskar Davičo~Оскар Давичо~Oskar Davičo|Obraćanje zemlji kao živoj osobi~Обращение к стране как к живому человеку~Addressing a country as a living person|Ljubav prema zemlji uključuje i kritiku.~Любовь к стране включает критику.~Love of country includes criticism.
+#Lektira~Чтение~Reading|Pisac~Писатель~Writer|Središnja slika~Ключевой образ~Central image|Sukob~Конфликт~Conflict
+Na Drini ćuprija~Мост на Дрине~The Bridge on the Drina|Ivo Andrić~Иво Андрич~Ivo Andrić|Kapija mosta u Višegradu~Капия моста в Вишеграде~The meeting place on the Višegrad bridge|Trajnost građevine naspram prolaznosti generacija~Долговечность моста и смена поколений~An enduring bridge versus passing generations
+Seobe~Переселения~Migrations|Miloš Crnjanski~Милош Црнянский~Miloš Crnjanski|Vuk Isakovič sanja Rusiju.~Вук Исакович мечтает о России.~Vuk Isakovič dreams of Russia.|Služba tuđoj carevini i čežnja za domom~Служба чужой империи и тоска по дому~Serving a foreign empire while longing for home
+Nečista krv~Дурная кровь~Impure Blood|Borisav Stanković~Борисав Станкович~Borisav Stanković|Sofkina udaja za Tomču~Брак Софки с Томчей~Sofka’s marriage to Tomča|Porodični ugled protiv lične slobode~Семейный престиж против личной свободы~Family status versus individual freedom
+Koštana~Коштана~Koštana|Borisav Stanković~Борисав Станкович~Borisav Stanković|Mitketova žal za mladošću~Тоска Митке по молодости~Mitke’s nostalgia for youth|Pesma budi želje koje običaji sputavaju.~Песня пробуждает желания, скованные обычаями.~Song awakens desires constrained by custom.
+Ujka Vanja~Дядя Ваня~Uncle Vanya|Anton Pavlovič Čehov~Антон Павлович Чехов~Anton Chekhov|Vanja i Sonja rade na imanju.~Ваня и Соня работают в имении.~Vanya and Sonya work on the estate.|Žrtvovani život i razočaranje u profesora~Жизнь, принесённая в жертву, и разочарование в профессоре~A sacrificed life and disappointment in the professor
+Starac i more~Старик и море~The Old Man and the Sea|Ernest Hemingvej~Эрнест Хемингуэй~Ernest Hemingway|Santjago i veliki marlin~Сантьяго и огромный марлин~Santiago and the great marlin|Gubitak ulova ne poništava dostojanstvo.~Потеря улова не лишает героя достоинства.~Losing the catch does not erase dignity.
+#Analiza~Анализ~Analysis|Značenje~Значение~Meaning|Kako prepoznati~Как узнать~How to identify|U tekstu~В тексте~In the text
+Lirski subjekt~Лирический герой~Lyric speaker|Glas pesme~Голос стихотворения~Voice in a poem|Ko govori u stihovima?~Кто говорит в стихах?~Who speaks in verse?|Glas povratnika kod Vasiljeva~Голос вернувшегося солдата у Васильева~The returning soldier’s voice in Vasiljev
+Pripovedač~Рассказчик~Narrator|Glas koji izlaže događaje~Голос, излагающий события~Voice recounting events|Ko vodi priču?~Кто ведёт рассказ?~Who tells the story?|Hroničar višegradske kasabe~Летописец Вишеграда~Chronicler of Višegrad
+Personifikacija~Олицетворение~Personification|Ljudske osobine neživom~Человеческие черты неживого~Human traits given to nonhuman things|Šta se ponaša kao osoba?~Что ведёт себя как человек?~What behaves like a person?|Grad se probudio.~Город проснулся.~The city woke up.
+Refren~Рефрен~Refrain|Stih koji se vraća~Повторяющаяся строка~A recurring line|Koje reči se pravilno ponavljaju?~Какие слова регулярно повторяются?~Which words recur regularly?|Zeleno u Lorkinoj romansi~Зелёный цвет в романсе Лорки~Green in Lorca’s ballad
+@2
+#Pravilo~Правило~Rule|Upotreba~Применение~Use|Oblik~Форма~Form|Primer~Пример~Example
+Reported statements|Prenesi izjavu~Передай утверждение~Report a statement|said (that) + clause|Lea said that she liked art.
+Reported questions|Prenesi pitanje bez inverzije~Передай вопрос без инверсии~Report a question without inversion|asked if + subject + verb|He asked if I cycled.
+Reported commands|Prenesi naredbu~Передай приказ~Report an order|told + object + to + verb|Dad told me to wait.
+Reported requests|Prenesi molbu~Передай просьбу~Report a request|asked + object + to + verb|She asked us to help.
+Time shifts|Promeni vremensku tačku~Измени точку отсчёта времени~Shift the time reference|yesterday → the day before|She had left the day before.
+#Uslov~Условие~Condition|Značenje~Значение~Meaning|Obrazac~Модель~Pattern|Primer~Пример~Example
+Zero conditional|Opšte pravilo~Общее правило~General truth|if + present, present|If ice melts, it becomes water.
+First conditional|Moguća budućnost~Возможное будущее~Possible future|if + present, will + verb|If you cycle, you will save time.
+Second conditional|Zamišljena sadašnjost~Воображаемое настоящее~Imagined present|if + past, would + verb|If I were rich, I would travel.
+Third conditional|Neostvarena prošlost~Несбывшееся прошлое~Unreal past|if + had + participle, would have + participle|If I had studied, I would have passed.
+Unless|Izuzetak od uslova~Исключение из условия~Exception to a condition|unless = if … not|Unless it rains, we will ride.
+#Pasiv~Пассив~Passive|Vreme radnje~Время действия~Time of action|Pomoćni glagol i particip~Связка и причастие~Auxiliary and participle|Primer~Пример~Example
+Present simple passive|Redovna radnja~Регулярное действие~Routine|is or are + V3|Posters are printed daily.
+Past simple passive|Završeno juče~Завершено вчера~Finished yesterday|was or were + V3|The lamp was invented in May.
+Future passive|Najavljeni rezultat~Будущий результат~Future result|will be + V3|The winner will be announced.
+Present perfect passive|Rezultat važan sada~Результат важен сейчас~Present relevance|has or have been + V3|The door has been painted.
+Modal passive|Obaveza u pasivu~Обязанность в пассиве~Obligation in passive voice|must be + V3|The file must be saved.
+#Slaganje vremena~Согласование времён~Sequence of tenses|Polazni oblik~Исходная форма~Original form|Pomeren oblik~Сдвинутая форма~Shifted form|Posle she said~После she said~After she said
+Present simple → past simple|I work|she worked|She said she worked in a studio.
+Present continuous → past continuous|I am reading|she was reading|She said she was reading a book.
+Present perfect → past perfect|I have eaten|she had eaten|She said she had eaten lunch.
+Future in the past|I will call|she would call|She said she would call later.
+Can → could|I can draw|she could draw|She said she could draw faces.
+@3
+#Pokret~Течение~Movement|Ideja~Идея~Idea|Prepoznaj~Узнай~Identify|Predstavnik~Представитель~Representative
+Evropski modernizam~Европейский модернизм~European modernism|Raskid sa akademskim pravilima~Разрыв с академизмом~Break with academic rules|Samostalnost boje i oblika~Самостоятельность цвета и формы~Autonomous colour and form|Anri Matis~Анри Матисс~Henri Matisse
+Ekspresionizam · slikarstvo~Экспрессионизм в живописи~Expressionist painting|Lično osećanje pre sličnosti~Чувство важнее сходства~Feeling before likeness|Izobličena lica i oštre boje~Искажённые лица и резкие цвета~Distorted faces and harsh colours|Ernst Ludvig Kirhner~Эрнст Людвиг Кирхнер~Ernst Ludwig Kirchner
+Analitički kubizam~Аналитический кубизм~Analytical Cubism|Razlaganje predmeta~Разложение предмета~Breaking objects apart|Smeđe i sive ravni~Коричневые и серые плоскости~Brown and grey planes|Žorž Brak~Жорж Брак~Georges Braque
+Sintetički kubizam~Синтетический кубизм~Synthetic Cubism|Građenje slike od fragmenata~Сборка изображения из фрагментов~Constructing an image from fragments|Kolaž od novina~Газетный коллаж~Newspaper collage|Pablo Pikaso~Пабло Пикассо~Pablo Picasso
+Futurizam · pokret~Футуризм и движение~Futurist motion|Brzina savremenog grada~Скорость современного города~Speed of the modern city|Uzastopne faze pokreta~Фазы движения~Successive phases of movement|Đakomo Bala~Джакомо Балла~Giacomo Balla
+Dadaizam~Дадаизм~Dadaism|Otpor ratnom apsurdu~Протест против абсурда войны~Opposition to wartime absurdity|Gotov predmet u galeriji~Готовый предмет в галерее~Readymade in a gallery|Marsel Dišan~Марсель Дюшан~Marcel Duchamp
+Nadrealizam · san~Сюрреализм и сон~Surrealist dreams|Istraživanje nesvesnog~Исследование бессознательного~Exploring the unconscious|Nemoguć spoj realnih predmeta~Невозможное сочетание реальных предметов~Impossible pairing of real objects|Rene Magrit~Рене Магритт~René Magritte
+#Umetnik~Художник~Artist|Pravac~Направление~Movement|Postupak~Приём~Method|Delo~Работа~Work
+Vasilij Kandinski~Василий Кандинский~Wassily Kandinsky|Apstrakcija~Абстракция~Abstraction|Ritam linija poput muzike~Музыкальный ритм линий~Musical rhythm of lines|Kompozicija VIII~Композиция VIII~Composition VIII
+Pit Mondrijan~Пит Мондриан~Piet Mondrian|Neoplasticizam~Неопластицизм~Neoplasticism|Vertikale, horizontale i osnovne boje~Вертикали, горизонтали и основные цвета~Verticals, horizontals and primary colours|Brodvejski bugi-vugi~Бродвейский буги-вуги~Broadway Boogie Woogie
+Kazimir Maljevič~Казимир Малевич~Kazimir Malevich|Suprematizam~Супрематизм~Suprematism|Čista geometrijska forma~Чистая геометрическая форма~Pure geometric form|Crni kvadrat~Чёрный квадрат~Black Square
+Vladimir Tatljin~Владимир Татлин~Vladimir Tatlin|Ruski konstruktivizam~Русский конструктивизм~Russian Constructivism|Spiralna čelična konstrukcija~Спиральная стальная конструкция~Spiral steel structure|Projekat spomenika Trećoj internacionali~Проект памятника III Интернационалу~Monument to the Third International project
+Nadežda Petrović~Надежда Петрович~Nadežda Petrović|Srpska moderna~Сербский модернизм~Serbian modernism|Snažan namaz i intenzivan kolorit~Плотный мазок и насыщенный колорит~Thick brushwork and intense colour|Gračanica~Грачаница~Gračanica
+#Arhitektura i skulptura~Архитектура и скульптура~Architecture and sculpture|Ime~Имя~Name|Načelo~Принцип~Principle|Primer~Пример~Example
+Bauhaus · osnivanje~Основание Баухауса~Bauhaus founding|Valter Gropijus~Вальтер Гропиус~Walter Gropius|Ujedinjenje zanata i umetnosti~Союз ремесла и искусства~Uniting craft and art|Vajmar 1919~Веймар 1919~Weimar 1919
+Bauhaus · radionica~Мастерская Баухауса~Bauhaus workshop|Marsel Brojer~Марсель Бройер~Marcel Breuer|Prototip za industrijsku proizvodnju~Прототип для промышленного производства~Prototype for industrial production|Stolica od čeličnih cevi~Стул из стальных труб~Tubular steel chair
+Moderna arhitektura~Современная архитектура~Modern architecture|Le Korbizje~Ле Корбюзье~Le Corbusier|Slobodan plan i stubovi~Свободный план и колонны~Free plan and pilotis|Vila Savoj~Вилла Савой~Villa Savoye
+Organska arhitektura~Органическая архитектура~Organic architecture|Frenk Lojd Rajt~Фрэнк Ллойд Райт~Frank Lloyd Wright|Veza građevine i pejzaža~Связь здания с пейзажем~Building integrated with landscape|Kuća nad vodopadom~Дом над водопадом~Fallingwater
+Skulptura · svođenje~Скульптурное обобщение~Sculptural reduction|Konstantin Brankuši~Константин Бранкузи~Constantin Brâncuși|Uklanjanje detalja radi suštine~Отказ от деталей ради сути~Removing detail to reveal essence|Ptica u prostoru~Птица в пространстве~Bird in Space
+Skulptura · praznina~Пустота в скульптуре~Sculptural void|Henri Mur~Генри Мур~Henry Moore|Otvor postaje deo forme~Отверстие становится частью формы~Holes become part of form|Ležeća figura~Лежащая фигура~Reclining Figure
+#Savremena umetnost~Современное искусство~Contemporary art|Medij~Средство~Medium|Uloga~Роль~Role|Primer~Пример~Example
+Pop art|Masovna slika~Массовый образ~Mass imagery|Ponavljanje robe kao ikone~Повторение товара как иконы~Repeating a product as an icon|Vorholove konzerve supe~Банки супа Уорхола~Warhol’s soup cans
+Performans~Перформанс~Performance art|Telo i vreme~Тело и время~Body and time|Umetnik izvodi radnju uživo~Художник действует вживую~Artist acts live|Marina Abramović sedi naspram posetioca.~Марина Абрамович сидит напротив посетителя.~Marina Abramović sits facing a visitor.
+Instalacija~Инсталляция~Installation|Organizovani prostor~Организованное пространство~Organised space|Publika ulazi u delo~Публика входит в работу~Visitors enter the work|Soba puna ogledala~Комната зеркал~Room filled with mirrors
+Konceptualna umetnost~Концептуальное искусство~Conceptual art|Ideja ili uputstvo~Идея или инструкция~Idea or instruction|Zamisao ima prvenstvo nad predmetom~Замысел важнее предмета~Concept takes precedence over object|Košutova Jedna i tri stolice~Один и три стула Кошута~Kosuth’s One and Three Chairs
+Video-art~Видеоарт~Video art|Elektronska pokretna slika~Электронное движущееся изображение~Electronic moving image|Montaža menja osećaj vremena~Монтаж меняет ощущение времени~Editing alters time perception|Petlja snimka na monitorima~Зацикленная запись на мониторах~Looped recording on monitors
+@4
+#Materijal~Материал~Material|Građa~Строение~Structure|Osobina~Свойство~Property|Primer~Пример~Example
+Makromolekul~Макромолекула~Macromolecule|Veoma veliki molekul~Очень крупная молекула~Very large molecule|Velika molekulska masa~Большая молекулярная масса~High molecular mass|Dugačak polimerni lanac~Длинная полимерная цепь~Long polymer chain
+Podela po poreklu~Деление по происхождению~Classification by origin|Prirodni, modifikovani i sintetički polimeri~Природные, модифицированные и синтетические полимеры~Natural, modified and synthetic polymers|Razlikuje ih način dobijanja~Различаются способом получения~Distinguished by production route|Celuloza, njen acetat i polietilen~Целлюлоза, её ацетат и полиэтилен~Cellulose, its acetate and polyethylene
+Umrežavanje~Сшивание~Crosslinking|Veze između lanaca~Связи между цепями~Bonds between chains|Ograničeno klizanje lanaca~Ограниченное скольжение цепей~Restricted chain movement|Gušća mreža povećava krutost~Плотная сетка повышает жёсткость~Denser networks increase stiffness
+Prirodni polimeri~Природные полимеры~Natural polymers|Nastaju u živim organizmima~Образуются в организмах~Produced by living organisms|Imaju gradivnu ili rezervnu ulogu~Имеют структурную или запасную функцию~Structural or storage role|Drvo i seme kao izvori~Древесина и семена как источники~Wood and seeds as sources
+Celulozna vlakna~Целлюлозные волокна~Cellulose fibres|Lanci beta-glukoze~Цепи бета-глюкозы~Beta-glucose chains|Vlakna povezuju vodonične veze~Волокна соединяют водородные связи~Hydrogen bonds bind fibres|List papira~Лист бумаги~Sheet of paper
+Skrob u papiru~Крахмал в бумаге~Starch in paper|Amiloza i amilopektin~Амилоза и амилопектин~Amylose and amylopectin|Zagrevanjem u vodi bubri~Набухает в горячей воде~Swells in heated water|Površinsko lepljenje papira~Поверхностная проклейка бумаги~Surface sizing of paper
+Belančevine~Белки~Proteins|Aminokiseline i peptidne veze~Аминокислоты и пептидные связи~Amino acids and peptide bonds|Mogu da denaturišu~Способны денатурировать~Can denature|Želatin kao vezivo~Желатин как связующее~Gelatin binder
+Kaučuk iz lateksa~Каучук из латекса~Rubber from latex|Prirodni poliizopren~Природный полиизопрен~Natural polyisoprene|Rastegljivi savitljivi lanci~Гибкие растяжимые цепи~Stretchable flexible chains|Sok drveta heveje~Сок гевеи~Sap of the rubber tree
+#Plastika~Пластмасса~Plastic|Sastav ili postupak~Состав или процесс~Composition or process|Ponašanje~Поведение~Behaviour|Primena~Применение~Application
+Plastična masa~Пластмасса~Plastic compound|Polimer sa dodacima~Полимер с добавками~Polymer with additives|Pigment menja boju~Пигмент меняет цвет~Pigment changes colour|Obojena ambalaža~Цветная упаковка~Coloured packaging
+Termoplasti~Термопласты~Thermoplastics|Neumreženi ili razgranati lanci~Несшитые или разветвлённые цепи~Uncrosslinked or branched chains|Višekratno omekšavanje~Многократное размягчение~Repeated softening|Polietilenska kesa~Полиэтиленовый пакет~Polyethylene bag
+Duroplasti~Реактопласты~Thermosets|Gusta trajna mreža~Плотная постоянная сетка~Dense permanent network|Posle očvršćavanja nema pretapanja~После отверждения не переплавляются~Cannot be remelted after curing|Očvrsla epoksidna smola~Отверждённая эпоксидная смола~Cured epoxy resin
+Ekstruzija~Экструзия~Extrusion|Potiskivanje kroz otvor~Выдавливание через отверстие~Forcing through a die|Neprekidno oblikovanje~Непрерывное формование~Continuous shaping|Proizvodnja folije u rolni~Производство рулонной плёнки~Film on a roll
+#Fotografija~Фотография~Photography|Pojam~Понятие~Concept|Ključ~Ключ~Key|Primer~Пример~Example
+Fotografski materijal~Фотоматериал~Photographic material|Nosač za beleženje slike svetlošću~Носитель для записи светом~Light-recording medium|Ekspozicija stvara latentnu sliku na filmu~Экспозиция создаёт скрытое изображение на плёнке~Exposure creates a latent film image|Nerazvijeni snimak~Непроявленный снимок~Undeveloped shot
+Slojevi filma~Слои плёнки~Film layers|Podloga, emulzija i zaštita~Основа, эмульсия и защита~Base, emulsion and protection|Kristali su u vezivu~Кристаллы находятся в связующем~Crystals sit in a binder|Srebrni halogenidi u želatinu~Галогениды серебра в желатине~Silver halides in gelatin
+Kontrast filma~Контраст плёнки~Film contrast|Razlika gustina~Разность плотностей~Density difference|Strmiji pravolinijski deo daje veći kontrast~Больший наклон прямой даёт больший контраст~Steeper straight section means higher contrast|Oštra razlika svetlog i tamnog~Резкое различие света и тени~Strong light-dark separation
+Opšta osetljivost~Общая чувствительность~Film speed|Potrebna količina svetlosti~Необходимое количество света~Amount of light needed|Viši ISO traži manje svetlosti~Более высокий ISO требует меньше света~Higher ISO needs less light|ISO 400 prema ISO 100~ISO 400 против ISO 100~ISO 400 versus ISO 100
+Spektralni odziv~Спектральный отклик~Spectral response|Zavisnost od talasne dužine~Зависимость от длины волны~Wavelength dependence|Različit odziv na boje~Различная реакция на цвета~Unequal response to colours|Ortohromatski film slabo vidi crveno~Ортохроматическая плёнка почти не видит красный~Orthochromatic film barely detects red
+Zrno i rezolucija~Зерно и разрешение~Grain and resolution|Razdvajanje sitnih detalja~Различение мелких деталей~Resolving fine detail|Sitnije zrno obično čuva više detalja~Мелкое зерно обычно сохраняет больше деталей~Finer grain usually preserves more detail|Parovi linija po milimetru~Пары линий на миллиметр~Line pairs per millimetre
+Kriva zacrnjenja~Характеристическая кривая~Characteristic curve|Gustina prema logaritmu ekspozicije~Плотность от логарифма экспозиции~Density versus log exposure|Podnožje, prav deo, rame~Нижний участок, прямая, плечо~Toe, straight part, shoulder|Zasićenje pri velikoj ekspoziciji~Насыщение при большой экспозиции~Saturation at high exposure
+Negativ i pozitiv~Негатив и позитив~Negative and positive|Podela prema tonskom odnosu~Деление по тональному соотношению~Classification by tone relation|Negativ obrće svetlo i tamno~Негатив меняет светлое и тёмное местами~A negative reverses lights and darks|Sneg je taman na negativu~Снег тёмный на негативе~Snow is dark on a negative
+#Štamparija~Типография~Print shop|Funkcija~Функция~Function|Mehanizam~Механизм~Mechanism|Primer~Пример~Example
+Elastomeri~Эластомеры~Elastomers|Povratak posle istezanja~Восстановление после растяжения~Recovery after stretching|Retka mreža savitljivih lanaca~Редкая сетка гибких цепей~Sparse network of flexible chains|Elastična zaptivka~Упругое уплотнение~Elastic seal
+Sintetički kaučuk~Синтетический каучук~Synthetic rubber|Kontrola svojstava izborom monomera~Настройка свойств выбором мономеров~Properties controlled by monomers|Industrijska polimerizacija~Промышленная полимеризация~Industrial polymerisation|Nitrilni kaučuk otporan na ulje~Маслостойкий нитрильный каучук~Oil-resistant nitrile rubber
+Knjigovezačka lepila~Переплётные клеи~Bookbinding adhesives|Spajanje listova~Соединение листов~Joining pages|Topli lepak se steže hlađenjem~Термоклей застывает при охлаждении~Hot melt sets on cooling|Lepljeni hrbat kataloga~Клеевой корешок каталога~Glued catalogue spine
+Adhezija i kohezija~Адгезия и когезия~Adhesion and cohesion|Prianjanje naspram unutrašnje čvrstoće~Сцепление и внутренняя прочность~Surface bonding versus internal strength|Adhezija deluje na granici materijala~Адгезия действует на границе материалов~Adhesion acts at an interface|Pucanje unutar lepka je kohezioni lom~Разрыв внутри клея когезионный~Rupture inside glue is cohesive failure
+Maziva~Смазки~Lubricants|Smanjenje trenja i habanja~Снижение трения и износа~Reducing friction and wear|Film razdvaja pokretne površine~Плёнка разделяет движущиеся поверхности~A film separates moving surfaces|Ulje u ležaju~Масло в подшипнике~Oil in a bearing
+Vulkanizacija~Вулканизация~Vulcanisation|Dobijanje stabilne gume~Получение устойчивой резины~Producing stable rubber|Umrežavanje lanaca kaučuka~Сшивка цепей каучука~Crosslinking rubber chains|Sumporni mostovi~Серные мостики~Sulphur bridges
+Ofset gumeni omotač~Офсетное полотно~Offset blanket|Posredan prenos slike~Косвенный перенос изображения~Indirect image transfer|Elastični sloj prati neravnine papira~Упругий слой повторяет неровности бумаги~Flexible layer follows uneven paper|Ploča → omotač → papir~Форма → полотно → бумага~Plate → blanket → paper
+@6
+#Javni život~Общественная жизнь~Public life|Značenje~Значение~Meaning|Važan uslov~Важное условие~Key condition|Primer~Пример~Example
+Demokratsko odlučivanje~Демократическое решение~Democratic decisions|Građani utiču na odluke~Граждане влияют на решения~Citizens shape decisions|Zaštita manjine~Защита меньшинства~Minority protection|Glasanje posle rasprave~Голосование после обсуждения~Vote after debate
+Politika i vlast~Политика и власть~Politics and power|Uređivanje zajedničkih poslova~Управление общими делами~Managing common affairs|Odgovornost nosilaca vlasti~Ответственность власти~Accountability of officials|Izbor budžetskih prioriteta~Выбор бюджетных приоритетов~Setting budget priorities
+Ograničena vlast~Ограниченная власть~Limited government|Vlast ima pravne granice~Власть ограничена законом~Power has legal limits|Kontrola zakonitosti~Контроль законности~Review of legality|Poništenje nezakonite odluke~Отмена незаконного решения~Invalidating an unlawful decision
+Podela vlasti~Разделение властей~Separation of powers|Zakonodavna, izvršna i sudska grana~Законодательная, исполнительная и судебная ветви~Legislative, executive and judicial branches|Međusobna kontrola~Взаимный контроль~Checks and balances|Skupština donosi zakon, vlada ga sprovodi~Парламент принимает закон, правительство исполняет~Parliament legislates, government implements
+Građanin i građanka~Гражданин и гражданка~Citizen|Osoba sa pravima i obavezama~Лицо с правами и обязанностями~Person with rights and duties|Jednak status~Равный статус~Equal status|Učešće na javnom sastanku~Участие в открытом собрании~Attending a public meeting
+Poštovanje zakona~Соблюдение закона~Respect for law|Pravila obavezuju i vlast~Правила обязательны и для власти~Rules also bind authorities|Jednakost pred zakonom~Равенство перед законом~Equality before the law|Isto pravilo za funkcionera i suseda~Единое правило для чиновника и соседа~Same rule for official and neighbour
+Lokalna samouprava~Местное самоуправление~Local government|Rešavanje pitanja mesta~Решение местных вопросов~Addressing local matters|Poznavanje potreba naselja~Знание потребностей района~Understanding neighbourhood needs|Plan uređenja parka~План благоустройства парка~Park improvement plan
+#Civilno društvo~Гражданское общество~Civil society|Pojam~Понятие~Concept|Princip~Принцип~Principle|Primer~Пример~Example
+Građansko društvo~Гражданское общество~Civil society|Samoorganizovanje građana~Самоорганизация граждан~Citizens organise themselves|Nezavisnost od države~Независимость от государства~Independence from government|Udruženje roditelja~Ассоциация родителей~Parents’ association
+Pluralizam~Плюрализм~Pluralism|Različiti interesi postoje zajedno~Сосуществование разных интересов~Different interests coexist|Uvažavanje razlika~Уважение различий~Respect for differences|Dve grupe nude različite planove~Две группы предлагают разные планы~Groups suggest different plans
+Država i udruženja~Государство и объединения~Government and associations|Saradnja i nadzor rada vlasti~Сотрудничество и общественный контроль~Cooperation and oversight|Javnost podataka~Открытые данные~Open data|Građani prate trošenje budžeta~Граждане следят за расходами~Citizens monitor spending
+Aktivizam~Активизм~Activism|Delovanje za promenu~Действия ради перемен~Action for change|Razmotriti korist i rizike~Оценить пользу и риски~Weigh benefits and risks|Kampanja za čistu reku~Кампания за чистую реку~Clean river campaign
+Uslovi udruživanja~Условия объединения~Conditions for organising|Sloboda govora i okupljanja~Свобода слова и собраний~Freedom of speech and assembly|Dobrovoljno članstvo~Добровольное членство~Voluntary membership|Otvoren poziv za pristupanje~Открытое приглашение вступить~Open invitation to join
+Ljudska prava~Права человека~Human rights|Pripadaju svakom čoveku~Принадлежат каждому~Belong to everyone|Univerzalnost i dostojanstvo~Всеобщность и достоинство~Universality and dignity|Zaštita od diskriminacije~Защита от дискриминации~Protection from discrimination
+#Lokalna akcija~Местная инициатива~Local action|Cilj~Цель~Goal|Korak~Шаг~Step|Rezultat~Результат~Result
+Moja opština~Мой муниципалитет~My municipality|Upoznati stanovnike~Узнать жителей~Understand residents|Anketirati različite grupe~Опросить разные группы~Survey different groups|Mapa potreba~Карта потребностей~Needs map
+Građanska inicijativa~Гражданская инициатива~Citizens’ initiative|Predložiti javnu meru~Предложить общественную меру~Propose a public measure|Prikupiti podršku~Собрать поддержку~Gather support|Predlog nove biciklističke staze~Предложение велодорожки~Bike lane proposal
+Priprema skupštine~Подготовка собрания~Assembly preparation|Organizovati raspravu~Организовать обсуждение~Organise a debate|Dostaviti materijal unapred~Заранее раздать материалы~Distribute documents in advance|Dnevni red~Повестка~Agenda
+Zasedanje skupštine~Заседание собрания~Assembly session|Doneti odluku~Принять решение~Make a decision|Raspravljati pa glasati~Обсудить и проголосовать~Debate then vote|Zapisnik sa odlukom~Протокол решения~Minutes with decision
+Osnivanje udruženja~Создание объединения~Forming an association|Trajno povezati zainteresovane~Объединить участников надолго~Connect members long term|Dogovoriti pravila rada~Согласовать правила работы~Agree on rules|Statut udruženja~Устав объединения~Association charter
+Plan lokalne akcije~План местной акции~Local action plan|Pretvoriti ideju u zadatke~Превратить идею в задачи~Turn an idea into tasks|Odrediti rokove i odgovorne~Назначить сроки и ответственных~Assign deadlines and owners|Kalendar čišćenja parka~График уборки парка~Park cleanup schedule
+@5
+#Vežbanje~Физкультура~Exercise|Pojam~Понятие~Concept|Šta pratimo~Что наблюдаем~What to observe|Primer~Пример~Example
+Uticaj vežbanja~Влияние нагрузки~Effects of exercise|Prilagođavanje organizma naporu~Адаптация организма к нагрузке~Adaptation to effort|Promena disanja~Изменение дыхания~Breathing changes|Disanje se ubrza tokom trčanja~При беге дыхание учащается~Breathing speeds up during running
+Vežbe oblikovanja~Общеразвивающие упражнения~Conditioning exercises|Usmereni pokreti delova tela~Направленные движения частей тела~Targeted body movements|Koji deo tela se pokreće~Какая часть тела движется~Which body part moves|Kruženje ramenima~Вращение плечами~Shoulder circles
+Podela vežbi~Классификация упражнений~Exercise classification|Grupisanje prema cilju~Группировка по цели~Grouping by purpose|Dominantna sposobnost~Ведущее качество~Main ability|Sprint razvija brzinu~Спринт развивает скорость~Sprints develop speed
+Ishrana i aktivnost~Питание и активность~Nutrition and activity|Energija i obnova tkiva~Энергия и восстановление тканей~Energy and tissue repair|Uloga hranljivih materija~Роль питательных веществ~Nutrient roles|Ugljeni hidrati kao izvor energije~Углеводы как источник энергии~Carbohydrates as fuel
+Bolest i aktivnost~Болезнь и активность~Illness and activity|Zdravstvena ograničenja~Ограничения по здоровью~Health limitations|Individualna procena lekara~Индивидуальная оценка врача~Individual medical assessment|Prilagođen školski program~Адаптированная школьная программа~Adapted school programme
+Fizičke sposobnosti~Физические качества~Physical abilities|Snaga, brzina, izdržljivost i druge osobine~Сила, скорость, выносливость и другие качества~Strength, speed, endurance and other traits|Razlike među zadacima~Различия задач~Differences across tasks|Duga trka traži izdržljivost~Длинная дистанция требует выносливости~Distance running requires endurance
+#Držanje tela~Осанка~Posture|Opis~Описание~Description|Gde posmatramo~Где наблюдаем~Where to look|Razlikovanje~Различие~Distinction
+Korektivna gimnastika~Корригирующая гимнастика~Corrective gymnastics|Stručno odabrane vežbe~Упражнения, подобранные специалистом~Professionally selected exercises|Funkcija i držanje tela~Функция и осанка~Function and posture|Program zavisi od stručne procene~Программа зависит от оценки специалиста~Programme follows professional assessment
+Lordoza~Лордоз~Lordosis|Krivina ispupčena napred~Изгиб выпуклостью вперёд~Forward convex curve|Vratni i slabinski deo~Шейный и поясничный отделы~Neck and lower back|Prirodna krivina može biti pojačana~Естественный изгиб может быть усилен~Natural curve can be exaggerated
+Kifoza~Кифоз~Kyphosis|Krivina ispupčena nazad~Изгиб выпуклостью назад~Backward convex curve|Grudni deo kičme~Грудной отдел позвоночника~Thoracic spine|Povećana zaobljenost gornjih leđa~Усиленное округление верха спины~Increased upper back rounding
+Skolioza~Сколиоз~Scoliosis|Bočna krivina sa rotacijom~Боковое искривление с ротацией~Sideways curvature with rotation|Kičma u tri ravni~Позвоночник в трёх плоскостях~Spine in three planes|Razlikuje se od prirodnih krivina u profilu~Отличается от естественных изгибов в профиль~Differs from natural curves seen in profile
+Ravno stopalo~Плоскостопие~Flat foot|Spušten svod~Сниженный свод~Lowered arch|Unutrašnja strana stopala~Внутренняя сторона стопы~Inner foot|Veći kontakt sredine stopala sa podlogom~Увеличенная площадь контакта средней части стопы~Greater midfoot ground contact
+#Trening~Тренировка~Training|Cilj~Цель~Purpose|Načelo~Принцип~Principle|Primer~Пример~Example
+Čas fizičkog~Урок физкультуры~PE class|Učenje pokreta u školi~Обучение движениям в школе~Learning movement in school|Uvod, priprema, glavni i završni deo~Введение, подготовка, основная и заключительная части~Introduction, preparation, main part and conclusion|Na kraju se sumira naučeno~В конце подводят итог~Learning is reviewed at the end
+Izborni sport~Спорт по выбору~Chosen sport|Produbljivanje jedne discipline~Углубление в одну дисциплину~Studying one discipline in depth|Izbor prema interesovanju~Выбор по интересам~Choice by interest|Odeljenje bira odbojku~Класс выбирает волейбол~Class chooses volleyball
+Ciljevi fizičkog vaspitanja~Цели физкультуры~PE goals|Razvoj navika i sposobnosti~Развитие привычек и способностей~Building habits and abilities|Vaspitni, obrazovni i zdravstveni zadaci~Воспитательные, учебные и оздоровительные задачи~Social, educational and health goals|Poštovanje protivnika~Уважение соперника~Respecting opponents
+Postepenost opterećenja~Постепенность нагрузки~Gradual progression|Prilagođavanje zahtevima~Адаптация к требованиям~Adapting to demands|Ravnoteža rada i odmora~Баланс работы и отдыха~Balance of effort and rest|Plan sa različitim intenzitetima~План с разной интенсивностью~Plan with varying intensities
+Sport i takmičenje~Спорт и соревнование~Sport and competition|Poređenje rezultata~Сравнение результатов~Comparing results|Dogovorena pravila~Согласованные правила~Agreed rules|Sudija registruje rezultat~Судья фиксирует результат~Referee records the score
+Sportski trening~Спортивная тренировка~Sports training|Planski razvoj učinka~Плановое развитие результата~Planned performance development|Kontinuitet i praćenje napretka~Регулярность и отслеживание прогресса~Consistency and progress tracking|Dnevnik treninga~Дневник тренировок~Training log
+Koordinacija pokreta~Координация движений~Motor coordination|Usklađivanje pokreta~Согласование движений~Coordinating movements|Preciznost u prostoru i vremenu~Точность в пространстве и времени~Spatial and temporal precision|Pogled prati loptu pri hvatanju~Взгляд следит за мячом при ловле~Eyes track a ball during a catch
+Zagrevanje~Разминка~Warm-up|Priprema za glavni deo~Подготовка к основной части~Preparation for main activity|Prelaz od mirovanja ka aktivnosti~Переход от покоя к движению~Transition from rest to activity|Opšti pa specifični deo~Общая и специальная части~General then specific phase
+#Sport i organizam~Спорт и организм~Sport and body|Tema~Тема~Theme|Ključ~Ключ~Key|Primer~Пример~Example
+Krv i aktivnost~Кровь и активность~Blood and activity|Prenos kiseonika~Перенос кислорода~Oxygen transport|Hemoglobin u eritrocitima~Гемоглобин в эритроцитах~Haemoglobin in red blood cells|Dopremanje kiseonika mišićima~Доставка кислорода мышцам~Delivering oxygen to muscles
+Krvotok pri naporu~Кровообращение при нагрузке~Circulation during effort|Promena protoka krvi~Изменение кровотока~Blood flow change|Minutni volumen je puls puta udarni volumen~Минутный объём равен пульсу на ударный объём~Cardiac output equals heart rate times stroke volume|Više krvi prolazi kroz aktivne mišiće~Больше крови идёт через работающие мышцы~More blood flows through active muscles
+Kondicija~Физическая форма~Fitness|Spremnost za fizički rad~Готовность к физической работе~Capacity for physical work|Više sposobnosti zajedno~Совокупность качеств~Combination of abilities|Održavanje tempa do kraja meča~Сохранение темпа до конца матча~Keeping pace to the end of a match
+Olimpijske igre~Олимпийские игры~Olympic Games|Međunarodno takmičenje više sportova~Международные состязания по многим видам спорта~International multisport competition|Ciklus od četiri godine za iste igre~Четырёхлетний цикл для тех же игр~Four-year cycle for the same Games|Atina 1896. i prve moderne igre~Афины 1896 и первые современные игры~Athens 1896 and the first modern Games
+Povrede i prva pomoć~Травмы и первая помощь~Injuries and first aid|Početna pomoć do dolaska stručnjaka~Первичная помощь до прибытия специалистов~Initial help before professionals arrive|Bezbednost i obaveštavanje odraslih~Безопасность и оповещение взрослых~Safety and alerting adults|Nastavnik dobija opis događaja i mesta~Учителю сообщают о событии и месте~Teacher receives the incident and location details
+#Sportske igre~Спортивные игры~Sports games|Način igre~Способ игры~Play|Bodovanje~Очки~Scoring|Pravilo~Правило~Rule
+Košarka · FIBA~Баскетбол ФИБА~FIBA basketball|Pet igrača na terenu po ekipi~Пять игроков на площадке от команды~Five players on court per team|Slobodno bacanje vredi jedan poen~Штрафной приносит одно очко~Free throw scores one point|Vođenje lopte pri kretanju~Ведение мяча в движении~Dribbling while moving
+Odbojka u sali~Волейбол в зале~Indoor volleyball|Šest igrača po ekipi na terenu~Шесть игроков команды на площадке~Six players per side on court|Prva četiri seta do 25 uz dva razlike~Первые четыре партии до 25 с разницей два~First four sets to 25 with two clear|Blok se ne računa u tri dodira~Блок не входит в три касания~Block excluded from three contacts
+Stoni tenis · singl~Настольный теннис одиночный~Singles table tennis|Dva igrača sa reketima~Два игрока с ракетками~Two players with bats|Set do 11 uz dva razlike~Партия до 11 с разницей два~Game to 11 with two clear|Pri servisu loptica dodiruje obe strane stola~При подаче мяч касается обеих сторон стола~Serve bounces on both sides
+Pravila sportskih igara~Правила спортивных игр~Rules of sports games|Jednaki uslovi za učesnike~Равные условия для участников~Equal conditions for participants|Utvrđuju šta donosi poen~Определяют условия начисления очка~Define how points are earned|Prekršaj ima propisanu posledicu~За нарушение предусмотрено последствие~A violation has a defined consequence
+@7
+#Postanje~Бытие~Genesis|Odgovor~Ответ~Answer|Veza~Связь~Connection|Podsetnik~Подсказка~Reminder
+Poreklo sveta~Происхождение мира~Origin of the world|Bog stvara iz ničega~Бог творит из ничего~God creates from nothing|Svet ima početak~У мира есть начало~The world has a beginning|Nema prethodne materije~Нет исходной материи~No prior matter
+Zašto Bog stvara~Зачем Бог творит~Why God creates|Iz ljubavi~Из любви~Out of love|Slobodan čin~Свободное действие~Free act|Dar postojanja~Дар бытия~Gift of existence
+Sinovi Adama i Eve~Сыновья Адама и Евы~Sons of Adam and Eve|Kain, Avelj i Sit~Каин, Авель и Сиф~Cain, Abel and Seth|Prva porodica~Первая семья~First family|Braća u Postanju~Братья в Бытии~Brothers in Genesis
+Adam posle izgona~Адам после изгнания~Adam after exile|Težak rad na zemlji~Тяжёлый труд на земле~Hard work on the land|Trnje i korov~Колючки и сорняки~Thorns and weeds|Hleb u znoju lica~Хлеб в поте лица~Bread by the sweat of one’s brow
+Eva posle pada~Ева после грехопадения~Eve after the fall|Bol pri rađanju~Боль при родах~Pain in childbirth|Posledica pada u biblijskoj priči~Следствие падения в библейском рассказе~Consequence of the biblical fall|Materinstvo u Postanju~Материнство в Бытии~Motherhood in Genesis
+Dani stvaranja~Дни творения~Days of creation|Šest dana stvaranja~Шесть дней творения~Six days of creation|Sedmi dan je odmor~Седьмой день отдых~Seventh day is rest|Biblijska sedmica~Библейская неделя~Biblical week
+Stvaranje čoveka~Сотворение человека~Creation of humans|Šesti dan~Шестой день~Sixth day|Po liku Božijem~По образу Божьему~In God’s image|Čovek i odgovornost za svet~Человек и ответственность за мир~Human responsibility for the world
+#Sveto pismo~Писание~Scripture|Odgovor~Ответ~Answer|Poveži~Связь~Connection|Detalj~Деталь~Detail
+Podela Biblije~Деление Библии~Divisions of the Bible|Stari i Novi zavet~Ветхий и Новый Заветы~Old and New Testaments|Dve zbirke knjiga~Два собрания книг~Two collections of books|Granica je dolazak Hrista~Граница связана с приходом Христа~Christ’s coming marks the division
+Pisci Starog zaveta~Авторы Ветхого Завета~Old Testament writers|Pretežno iz jevrejskog naroda~Преимущественно из еврейского народа~Mostly from the Jewish people|Više pisaca kroz vekove~Много авторов на протяжении веков~Many authors over centuries|Proroci i psalmi~Пророки и псалмы~Prophets and psalms
+Pisci Novog zaveta~Авторы Нового Завета~New Testament writers|Apostoli i njihovi saradnici po predanju~По преданию апостолы и их спутники~Traditionally apostles and companions|Četiri jevanđelja i druge knjige~Четыре Евангелия и другие книги~Four Gospels and other books|Matej, Marko, Luka i Jovan~Матфей, Марк, Лука и Иоанн~Matthew, Mark, Luke and John
+Sinajska gora~Гора Синай~Mount Sinai|Mojsije prima zapovesti~Моисей получает заповеди~Moses receives commandments|Savez sa narodom~Завет с народом~Covenant with the people|Kamene ploče~Каменные скрижали~Stone tablets
+Deset zapovesti · 1–4~Заповеди 1–4~Commandments 1–4|Jedan Bog i zabrana idola~Единый Бог и запрет идолов~One God and no idols|Ne zloupotrebljavaj Božije ime~Не произноси имя Бога напрасно~Do not misuse God’s name|Posveti dan odmora~Святи день отдыха~Keep the day of rest holy
+Deset zapovesti · 5–10~Заповеди 5–10~Commandments 5–10|Poštuj roditelje i ne ubij~Почитай родителей и не убивай~Honour parents and do not kill|Ne čini preljubu i ne kradi~Не прелюбодействуй и не кради~Do not commit adultery or steal|Ne svedoči lažno i ne poželi tuđe~Не лжесвидетельствуй и не желай чужого~Do not bear false witness or covet
+Gradovi iz priče o Lotu~Города из истории Лота~Cities in Lot’s story|Sodoma i Gomora~Содом и Гоморра~Sodom and Gomorrah|Propast dva grada~Гибель двух городов~Destruction of two cities|Lot napušta grad~Лот покидает город~Lot leaves the city
+#Hristov život~Жизнь Христа~Life of Christ|Odgovor~Ответ~Answer|Veza~Связь~Connection|Detalj~Деталь~Detail
+Bogorodičin zaručnik~Обручник Богородицы~Mary’s betrothed|Pravedni Josif~Праведный Иосиф~Joseph the righteous|Stara se o Mariji~Заботится о Марии~Cares for Mary|Zaštitnik porodice~Хранитель семьи~Family guardian
+Mesto rođenja~Место рождения~Birthplace|Vitlejem~Вифлеем~Bethlehem|Grad u Judeji~Город в Иудее~Town in Judea|Jasle~Ясли~Manger
+Priroda Hrista~Природа Христа~Nature of Christ|Bogočovek~Богочеловек~God-man|Istinski Bog i istinski čovek~Истинный Бог и истинный человек~Truly God and truly human|Dve prirode u jednoj ličnosti~Две природы в одной личности~Two natures in one person
+Hristova javna služba~Служение Христа~Christ’s ministry|Prvi vek naše ere~Первый век нашей эры~First century CE|Propovedanje u Galileji~Проповедь в Галилее~Preaching in Galilee|Pozivanje učenika~Призвание учеников~Calling disciples
+Jovan Krstitelj~Иоанн Креститель~John the Baptist|Hristov savremenik u prvom veku~Современник Христа в первом веке~Contemporary of Christ in the first century|Propoveda pokajanje~Проповедует покаяние~Preaches repentance|Reka Jordan~Река Иордан~River Jordan
+Prvo čudo~Первое чудо~First miracle|Voda postaje vino~Вода становится вином~Water becomes wine|Kana Galilejska~Кана Галилейская~Cana of Galilee|Svadba~Свадьба~Wedding
+Veliki četvrtak~Великий четверг~Holy Thursday|Tajna večera~Тайная вечеря~Last Supper|Ustanovljenje Evharistije~Установление Евхаристии~Institution of the Eucharist|Hristos pere noge učenicima~Христос омывает ноги ученикам~Christ washes the disciples’ feet
+Izdaja~Предательство~Betrayal|Juda Iskariotski~Иуда Искариот~Judas Iscariot|Trideset srebrnika~Тридцать сребреников~Thirty pieces of silver|Poljubac kao znak~Поцелуй как знак~Kiss as a sign
+Mesto raspeća~Место распятия~Place of crucifixion|Golgota~Голгофа~Golgotha|Brdo kod Jerusalima~Холм у Иерусалима~Hill near Jerusalem|Mesto lobanje~Лобное место~Place of the skull
+Raspeće i vaskrsenje~Распятие и воскресение~Crucifixion and resurrection|Petak i nedelja~Пятница и воскресенье~Friday and Sunday|Veliki petak pa Vaskrs~Великая пятница и Пасха~Good Friday then Easter|Treći dan po crkvenom računanju~Третий день по церковному счёту~Third day by church reckoning
+#Crkveni život~Церковная жизнь~Church life|Odgovor~Ответ~Answer|Smisao~Смысл~Meaning|Primer~Пример~Example
+Pričešće~Причастие~Communion|Primanje Tela i Krvi Hristove~Принятие Тела и Крови Христа~Receiving Christ’s Body and Blood|Zajednica sa Hristom~Общение со Христом~Communion with Christ|Pristupanje putiru~Подход к чаше~Approaching the chalice
+Vreme Liturgije~Время литургии~Liturgy times|Nedeljom i praznicima, i drugim danima~По воскресеньям, праздникам и в другие дни~Sundays, feasts and other days|Zajedničko bogosluženje~Общее богослужение~Common worship|Raspored parohije~Расписание прихода~Parish schedule
+Krsna slava~Семейная слава~Family patron feast|Žito, kolač, sveća i ikona~Коливо, хлеб, свеча и икона~Wheat, bread, candle and icon|Porodični svetitelj~Семейный святой~Family patron saint|Sećanje na pretke~Память о предках~Remembering ancestors
+Krštenje~Крещение~Baptism|Ulazak u Crkvu~Вступление в Церковь~Entry into the Church|Novo rođenje u Hristu~Новое рождение во Христе~New birth in Christ|Voda i trostruko pogruženje~Вода и тройное погружение~Water and threefold immersion
+Venčanje~Венчание~Church marriage|Blagoslov zajedničkog života~Благословение совместной жизни~Blessing of shared life|Uzajamna ljubav i pomoć~Взаимная любовь и помощь~Mutual love and help|Venci na glavama supružnika~Венцы на головах супругов~Crowns on the couple’s heads
+Amin i Aliluja~Аминь и Аллилуйя~Amen and Alleluia|Amin znači neka tako bude~Аминь значит да будет так~Amen means so be it|Aliluja znači hvalite Gospoda~Аллилуйя значит хвалите Господа~Alleluia means praise the Lord|Odgovori tokom bogosluženja~Ответы во время службы~Responses in worship
+@8
+#Dizajn~Дизайн~Design|Šta reguliše~Что регулирует~Controls|Postupak~Приём~Method|Provera~Проверка~Check
+Hijerarhija~Иерархия~Hierarchy|Redosled čitanja~Порядок чтения~Reading order|Izdvoji naslov veličinom~Выдели заголовок размером~Enlarge the headline|Šta vidiš prvo za tri sekunde?~Что замечаешь за три секунды?~What stands out in three seconds?
+Kontrast svetline~Светлотный контраст~Value contrast|Razliku svetlog i tamnog~Разницу светлого и тёмного~Difference in lightness|Potamni tekst na svetloj podlozi~Затемни текст на светлом фоне~Darken text on a light background|Proveri u sivim tonovima~Проверь в оттенках серого~Check in greyscale
+Mreža stranice~Сетка страницы~Page grid|Odnos kolona i margina~Соотношение колонок и полей~Columns and margins|Podeli širinu na module~Раздели ширину на модули~Divide the width into modules|Da li ivice prate vodilice?~Края совпадают с направляющими?~Do edges follow guides?
+Negativan prostor~Негативное пространство~Negative space|Prazninu između oblika~Пустоту между формами~Space between shapes|Oslobodi prostor oko znaka~Освободи место вокруг знака~Clear space around the mark|Uoči siluetu između slova~Найди силуэт между буквами~Identify a silhouette between letters
+Ravnoteža~Равновесие~Balance|Raspodelu vizuelne težine~Распределение зрительного веса~Visual weight|Spoji veliki svetli i mali tamni oblik~Сопоставь крупную светлую и малую тёмную фигуры~Pair a large pale shape with a small dark one|Da li strana deluje nagnuto?~Страница кажется перекошенной?~Does the page feel tilted?
+Ritam~Ритм~Rhythm|Ponavljanje i promenu~Повторение и изменение~Repetition and variation|Smenjuj jedan krug i dva kvadrata~Чередуй круг и два квадрата~Alternate one circle and two squares|Nastavi niz oblika~Продолжи ряд фигур~Continue the sequence
+#Tipografija~Типографика~Typography|Pojam~Понятие~Concept|Primer~Пример~Example|Signal greške~Признак ошибки~Warning sign
+Kerning~Кернинг~Kerning|Razmak jednog para~Интервал одной пары~Spacing of a pair|Približi A i V~Сблизь A и V~Bring A and V closer|Rupa između dva znaka~Дыра между двумя знаками~Gap between two letters
+Prored~Интерлиньяж~Leading|Razmak osnovnih linija~Расстояние между базовыми линиями~Distance between baselines|Tekst 12 pt sa korakom 15 pt~Текст 12 пт с шагом 15 пт~12 pt text on 15 pt baselines|Redovi se sudaraju~Строки сталкиваются~Lines collide
+Proširenje sloga~Трекинг~Tracking|Razmak cele grupe slova~Интервал всей группы букв~Spacing across a run|Raširi ceo naslov~Разряди весь заголовок~Space out the entire heading|Reč se raspada na slova~Слово распадается на буквы~Word breaks into isolated letters
+Pismo i rez~Гарнитура и начертание~Typeface and style|Porodica i njena varijanta~Семейство и вариант~Family and variant|Ista porodica u regularnom i masnom rezu~Одна гарнитура обычная и жирная~Regular and bold within a family|Previše nepovezanih pisama~Слишком много разрозненных шрифтов~Too many unrelated fonts
+#Proizvod~Продукт~Product|Cilj~Цель~Purpose|Obavezno u vežbi~Условие задания~Exercise constraint|Test~Тест~Test
+Vizuelni identitet~Фирменный стиль~Visual identity|Prepoznatljivost kroz medije~Узнаваемость на разных носителях~Recognition across media|Odredi paletu i pravila znaka~Задай палитру и правила знака~Define palette and logo rules|Uporedi vizitkartu i sajt~Сравни визитку и сайт~Compare business card and site
+Logotip~Логотип~Logotype|Prepoznatljivo ime~Узнаваемое имя~Distinctive name|Skiciraj tri verzije natpisa~Набросай три варианта надписи~Sketch three wordmarks|Smanji na 20 mm~Уменьши до 20 мм~Reduce to 20 mm
+Plakat događaja~Афиша~Event poster|Brzo obaveštenje~Быстрое сообщение~Quick communication|Istakni šta, gde i kada~Выдели что, где и когда~Highlight what, where and when|Čitaj sa udaljenosti~Читай с расстояния~Read from a distance
+Naslovna strana časopisa~Обложка журнала~Magazine cover|Najava sadržaja broja~Анонс содержания номера~Preview of issue contents|Naziv, broj i glavna tema~Название, номер и главная тема~Masthead, issue and cover story|Proveri odnos naslova i portreta~Проверь связь заголовка и портрета~Check headline against portrait
+Korice knjige~Обложка книги~Book cover|Predstaviti delo kao celinu~Представить книгу целиком~Present the whole book|Poleđina, hrbat i prednja strana~Задняя сторона, корешок и лицо~Back, spine and front|Presavij maketu oko knjižnog bloka~Оберни макет вокруг блока~Wrap a mock-up around the book block
+Ilustracija~Иллюстрация~Illustration|Vizuelno protumačiti tekst~Зрительно истолковать текст~Interpret a text visually|Izaberi ključnu scenu priče~Выбери ключевую сцену рассказа~Choose a key story scene|Uporedi ugođaj sa odlomkom~Сравни настроение с отрывком~Compare mood with the passage
+Etiketa boce~Этикетка бутылки~Bottle label|Identifikacija proizvoda~Идентификация продукта~Product identification|Odvoji naziv od sastava~Отдели название от состава~Separate name and ingredients|Obavij papir oko cilindra~Оберни бумагу вокруг цилиндра~Wrap paper around a cylinder
+Kartonska ambalaža~Картонная упаковка~Carton design|Zaštita i predstavljanje~Защита и презентация~Protection and presentation|Nacrtaj rasklop sa jezičcima~Начерти развёртку с клапанами~Draw a net with tabs|Sklopi kutiju bez štampe~Собери коробку без печати~Assemble an unprinted box
+@9
+#Radionica~Мастерская~Workshop|Zadatak~Задание~Task|Postupak~Действие~Method|Kontrola~Контроль~Check
+Projektni zadatak~Бриф~Brief|Odredi kome se obraćaš~Определи аудиторию~Define the audience|Zapiši cilj, format i rok~Запиши цель, формат и срок~Record aim, format and deadline|Prepričaj zahtev jednom rečenicom~Перескажи задачу одним предложением~Restate the brief in one sentence
+Male skice~Эскизы~Thumbnails|Napravi šest kompozicija~Сделай шесть композиций~Make six compositions|Koristi samo crne površine~Используй только чёрные пятна~Use black shapes only|Odaberi dve različite siluete~Выбери два разных силуэта~Pick two different silhouettes
+Vektorska putanja~Векторный контур~Vector path|Nacrtaj glatku kap~Нарисуй плавную каплю~Draw a smooth drop|Upravljaj ručicama krive~Настрой ручки кривой~Adjust curve handles|Uvećaj i proveri prelaze~Увеличь и проверь переходы~Zoom in and check joins
+Rasterska rezolucija~Разрешение растра~Raster resolution|Izračunaj potrebne piksele~Вычисли нужные пиксели~Calculate required pixels|Pomnoži inče sa PPI~Умножь дюймы на PPI~Multiply inches by PPI|2 inča pri 300 PPI daju 600 px~2 дюйма при 300 PPI дают 600 px~2 inches at 300 PPI gives 600 px
+Maska sloja~Маска слоя~Layer mask|Sakrij pozadinu bez brisanja~Скрой фон без удаления~Hide background without erasing|Crna skriva, bela otkriva~Чёрный скрывает, белый открывает~Black hides, white reveals|Isključi masku i uporedi original~Отключи маску и сравни оригинал~Disable mask to compare original
+Prelom teksta~Вёрстка текста~Typesetting|Složi dve kolone~Сверстай две колонки~Set two columns|Poveži okvire za tekst~Свяжи текстовые рамки~Link text frames|Proveri da li nedostaje kraj teksta~Проверь, не пропал ли конец текста~Check for missing final lines
+Stilovi pasusa~Стили абзацев~Paragraph styles|Ujednači podnaslove~Унифицируй подзаголовки~Standardise subheadings|Definiši zajednički stil~Определи общий стиль~Define a shared style|Jedna izmena utiče na sve podnaslove~Одна правка меняет все подзаголовки~One edit updates all subheadings
+#Priprema fajla~Подготовка файла~File preparation|Zadatak~Задание~Task|Postupak~Действие~Method|Kontrola~Контроль~Check
+Profil boja~Цветовой профиль~Colour profile|Uskladi boje sa izlazom~Согласуй цвета с выводом~Match colours to output|Koristi profil koji traži štamparija~Используй профиль типографии~Use the printer’s requested profile|Simuliraj otisak na ekranu~Смоделируй оттиск на экране~Soft proof on screen
+Napust pozivnice~Вылет приглашения~Invitation bleed|Dodaj 3 mm na svaku ivicu~Добавь по 3 мм с каждой стороны~Add 3 mm to each edge|Produži pozadinu van reza~Продли фон за обрез~Extend artwork beyond trim|100 × 150 → 106 × 156 mm
+Margina za tekst~Поле текста~Text margin|Ostavi 5 mm iznutra~Оставь 5 мм внутри~Leave 5 mm inside|Uvuci podatke od ivice~Сдвинь данные от края~Inset details from edge|100 × 150 → 90 × 140 mm
+Linije dorade~Линии отделки~Finishing lines|Razlikuj rez i savijanje~Различай рез и сгиб~Distinguish cut and fold|Označi ih prema legendi štamparije~Используй обозначения типографии~Use the print shop legend|Proveri položaj pregiba na maketi~Проверь сгибы на макете~Check creases on mock-up
+Izvoz PDF-a~Экспорт PDF~PDF export|Pripremi fajl za predaju~Подготовь файл к передаче~Prepare the delivery file|Izaberi dogovoreni PDF standard~Выбери согласованный стандарт PDF~Choose agreed PDF standard|Proveri ugrađene fontove~Проверь внедрение шрифтов~Check embedded fonts
+Preflight~Предпечатная проверка~Preflight|Otkrij tehničke greške~Найди технические ошибки~Detect technical errors|Pokreni proveru prema specifikaciji~Запусти проверку по спецификации~Run checks against specification|Ispravi nedostajuće veze ka slikama~Восстанови потерянные связи с изображениями~Fix missing image links
+Probna štampa~Пробная печать~Proof printing|Proceni otisak pre tiraža~Оцени оттиск до тиража~Assess output before production|Odštampaj u prirodnoj veličini~Распечатай в натуральном размере~Print at actual size|Izmeri format lenjirom~Измерь формат линейкой~Measure dimensions with a ruler
+Predaja projekta~Сдача проекта~Project delivery|Sačuvaj završnu verziju~Сохрани финальную версию~Preserve final version|Razdvoj izvor, resurse i PDF~Раздели исходник, ресурсы и PDF~Separate source, assets and PDF|Otvori paket na drugom računaru~Открой пакет на другом компьютере~Open package on another computer
+@10
+#Učenje~Научение~Learning|Mehanizam~Механизм~Mechanism|Ključ~Ключ~Key|Primer~Пример~Example
+Klasično uslovljavanje~Классическое обусловливание~Classical conditioning|Povezivanje draži~Связывание стимулов~Pairing stimuli|Neutralan signal stiče značenje~Нейтральный сигнал приобретает значение~Neutral cue gains meaning|Zvuk pre hrane izaziva lučenje pljuvačke~Звук перед едой вызывает слюноотделение~Sound preceding food prompts salivation
+Emocionalno uslovljavanje~Эмоциональное обусловливание~Emotional conditioning|Naučena emocionalna reakcija~Выученная эмоциональная реакция~Learned emotional response|Osećanje se vezuje za situaciju~Чувство связывается с ситуацией~Feeling attaches to a situation|Trema na zvuk školskog zvona~Волнение при звуке школьного звонка~Anxiety at the school bell
+Instrumentalno učenje~Инструментальное научение~Operant learning|Posledice menjaju ponašanje~Последствия меняют поведение~Consequences change behaviour|Potkrepljenje povećava učestalost~Подкрепление повышает частоту~Reinforcement increases frequency|Pohvala podstiče redovno vežbanje~Похвала поощряет регулярные занятия~Praise encourages regular practice
+Učenje po modelu~Научение по образцу~Observational learning|Posmatranje druge osobe~Наблюдение за другим человеком~Observing another person|Imitacija postupka~Подражание действию~Imitation of a method|Učenica ponavlja potez ilustratora~Ученица повторяет движение иллюстратора~Pupil copies an illustrator’s stroke
+#Individualne razlike~Индивидуальные различия~Individual differences|Pojam~Понятие~Concept|Ključ~Ключ~Key|Primer~Пример~Example
+Inteligencija · snalaženje~Интеллект и адаптация~Intelligence and adaptation|Rešavanje novih problema~Решение новых задач~Solving novel problems|Otkrivanje odnosa~Выявление связей~Discovering relationships|Dovršavanje niza figura~Завершение ряда фигур~Completing a pattern
+Standardizacija testa~Стандартизация теста~Test standardisation|Jednaki uslovi merenja~Единые условия измерения~Uniform testing conditions|Isto uputstvo i bodovanje~Одинаковые инструкции и оценивание~Same instructions and scoring|Svi imaju isto vreme~У всех одинаковое время~Everyone gets equal time
+Norme testa~Тестовые нормы~Test norms|Poređenje sa referentnom grupom~Сравнение с эталонной группой~Reference group comparison|Rezultat zavisi od grupe za poređenje~Результат зависит от группы сравнения~Interpretation depends on comparison group|Poređenje sa vršnjacima~Сравнение со сверстниками~Comparison with peers
+Temperament~Темперамент~Temperament|Način emocionalnog reagovanja~Характер эмоциональной реакции~Style of emotional response|Brzina i jačina reakcije~Скорость и сила реакции~Speed and intensity of response|Brzo se uzbudi pa smiri~Быстро возбуждается и успокаивается~Quick to react and settle
+Karakter~Характер~Character|Odnos prema obavezama i ljudima~Отношение к обязанностям и людям~Attitude to duties and people|Vrednosti u postupcima~Ценности в поступках~Values expressed in conduct|Vraća izgubljeni novčanik~Возвращает найденный кошелёк~Returns a lost wallet
+#Socijalna psihologija~Социальная психология~Social psychology|Pojam~Понятие~Concept|Mehanizam~Механизм~Mechanism|Primer~Пример~Example
+Formiranje stava~Формирование установки~Attitude formation|Sticanje odnosa prema nečemu~Формирование отношения к чему-либо~Acquiring an evaluation|Uticaj iskustva i okoline~Влияние опыта и окружения~Influence of experience and environment|Porodica prenosi naviku reciklaže~Семья передаёт привычку сортировки~Family passes on recycling habits
+Održavanje stava~Сохранение установки~Attitude maintenance|Očuvanje uverenja~Сохранение убеждения~Preserving a belief|Selektivno prihvatanje informacija~Избирательное восприятие информации~Selective acceptance of information|Čita samo izvore sa kojima se slaže~Читает только согласные с ним источники~Reads only sources that agree
+Promena stava~Изменение установки~Attitude change|Preispitivanje mišljenja~Пересмотр мнения~Reconsidering an opinion|Novi dokazi i uverljiv izvor~Новые данные и убедительный источник~New evidence and credible source|Posle rasprave menja procenu~После обсуждения меняет оценку~Revises judgement after debate
+Norme i ponašanje~Нормы и поведение~Norms and behaviour|Očekivanja grupe~Ожидания группы~Group expectations|Značenje zavisi od konteksta~Значение зависит от контекста~Meaning depends on context|Glasan aplauz na koncertu i u čitaonici~Громкие аплодисменты на концерте и в читальном зале~Loud applause at a concert versus a library
+Zavisnost i funkcionisanje~Зависимость и повседневность~Dependence and functioning|Teškoće kontrole uprkos šteti~Трудности контроля вопреки вреду~Impaired control despite harm|Posledice po odnose i obaveze~Влияние на отношения и обязанности~Effects on relationships and responsibilities|Obaveze trpe zbog upotrebe alkohola~Из-за алкоголя страдают обязанности~Alcohol use disrupts responsibilities
+`
+// Inputs, substitution and result are calculated from the same parameters.
+const measures=[
+['Površina trougla~Площадь треугольника~Triangle area','P = ah/2',(a,b)=>['a='+2*a+', h='+b,2*a+' · '+b+' / 2',a*b]],
+['Površina trapeza~Площадь трапеции~Trapezoid area','P = (a+b)h/2',(a,b)=>['a='+a+', b='+(a+2)+', h='+b,'('+a+' + '+(a+2)+') · '+b+' / 2',(a+1)*b]],
+['Površina romba~Площадь ромба~Rhombus area','P = d₁d₂/2',(a,b)=>['d₁='+2*a+', d₂='+b,2*a+' · '+b+' / 2',a*b]],
+['Kocka · površina~Площадь куба~Cube surface','P = 6a²',a=>['a='+a,'6 · '+a+'²',6*a*a]],
+['Kocka · promena zapremine~Изменение объёма куба~Cube volume change','ΔV = (a+1)³ − a³',a=>['a='+a+' → '+(a+1),(a+1)+'³ − '+a+'³',(a+1)**3-a**3]],
+['Kvadar · površina~Площадь прямоугольного параллелепипеда~Cuboid surface','P = 2(ab+bc+ac)',(a,b)=>['a='+a+', b='+b+', c=2','2 · ('+a*b+' + '+2*b+' + '+2*a+')',2*(a*b+2*b+2*a)]],
+['Kvadar · prostorna dijagonala~Пространственная диагональ~Space diagonal','D = √(a²+b²+c²)',a=>['a='+a+', b='+2*a+', c='+2*a,'√('+a*a+' + '+4*a*a+' + '+4*a*a+')',3*a]],
+['Prava prizma · omotač~Боковая поверхность прямой призмы~Right prism lateral area','M = Oₒ · H',(a,b)=>['Oₒ='+3*a+', H='+b,3*a+' · '+b,3*a*b]],
+['Prizma · visina~Высота призмы~Prism height','H = V/B',(a,b)=>['V='+a*b+', B='+b,a*b+' / '+b,a]],
+['Trougaona prizma · zapremina~Объём треугольной призмы~Triangular prism volume','V = (ah/2)H',(a,b)=>['a='+2*a+', h=3, H='+b,'('+2*a+' · 3 / 2) · '+b,3*a*b]],
+['Piramida · zapremina~Объём пирамиды~Pyramid volume','V = BH/3',(a,b)=>['B='+3*a+', H='+b,3*a+' · '+b+' / 3',a*b]],
+['Pravilna piramida · omotač~Боковая поверхность правильной пирамиды~Regular pyramid lateral area','M = Oₒs/2',(a,b)=>['Oₒ='+4*a+', s='+(a+b),4*a+' · '+(a+b)+' / 2',2*a*(a+b)]],
+['Zarubljena piramida~Усечённая пирамида~Pyramid frustum','V = H(B₁+√(B₁B₂)+B₂)/3',(a,b)=>['B₁='+a*a+', B₂=1, H='+3*b,b+' · ('+a*a+' + '+a+' + 1)',b*(a*a+a+1)]],
+['Valjak · zapremina~Объём цилиндра~Cylinder volume','V = πr²H',(a,b)=>['r='+a+', H='+b,'π · '+a+'² · '+b,a*a*b],'π'],
+['Valjak · površina~Площадь цилиндра~Cylinder surface','P = 2πr(r+H)',(a,b)=>['r='+a+', H='+b,'2π · '+a+' · ('+a+' + '+b+')',2*a*(a+b)],'π'],
+['Kupa · zapremina~Объём конуса~Cone volume','V = πr²H/3',(a,b)=>['r='+a+', H='+3*b,'π · '+a+'² · '+3*b+' / 3',a*a*b],'π'],
+['Kupa · izvodnica~Образующая конуса~Cone slant height','s = √(r²+H²)',a=>['r='+3*a+', H='+4*a,'√('+9*a*a+' + '+16*a*a+')',5*a]],
+['Zarubljena kupa~Усечённый конус~Cone frustum','V = πH(R²+Rr+r²)/3',(a,b)=>['R='+a+', r=1, H='+3*b,'π · '+b+' · ('+a*a+' + '+a+' + 1)',b*(a*a+a+1)],'π'],
+['Lopta · površina~Площадь сферы~Sphere surface','P = 4πr²',a=>['r='+a,'4π · '+a+'²',4*a*a],'π'],
+['Lopta · zapremina~Объём шара~Ball volume','V = 4πr³/3',a=>['r='+3*a,'4π · '+3*a+'³ / 3',36*a**3],'π'],
+['Vektor AB · prva koordinata~Первая координата вектора AB~First coordinate of AB','x = x(B) − x(A)',(a,b)=>['A('+b+', 1), B('+(a+b)+', 4)',(a+b)+' − '+b,a]],
+['Dužina vektora~Длина вектора~Vector length','|v| = √(x²+y²)',a=>['v=('+3*a+', '+4*a+')','√('+9*a*a+' + '+16*a*a+')',5*a]],
+['Linearna zavisnost · nađi k~Линейная зависимость, найди k~Linear dependence, find k','v = ku → k = v₁/u₁',(a,b)=>['u=('+b+', 1), v=('+a*b+', '+a+')',a*b+' / '+b,a]],
+['Skalarni proizvod~Скалярное произведение~Dot product','u · v = xx′ + yy′',(a,b)=>['u=('+a+', 2), v=('+b+', −1)',a+' · '+b+' − 2',a*b-2]],
+['Vektorski proizvod · z~Векторное произведение, z~Cross product, z','(u × v)ᶻ = xy′ − yx′',(a,b)=>['u=(1, '+a+', 0), v=('+b+', 1, 0)','1 − '+a+' · '+b,1-a*b]],
+['Mešoviti proizvod~Смешанное произведение~Scalar triple product','(u × v) · w',(a,b)=>['u=('+a+',0,0), v=(0,'+b+',0), w=(0,0,2)','(0,0,'+a*b+') · (0,0,2)',2*a*b]],
+['Prava kroz dve tačke · nagib~Наклон прямой через две точки~Slope through two points','k = (y₂−y₁)/(x₂−x₁)',(a,b)=>['A(1,'+b+'), B(3,'+(2*a+b)+')','('+(2*a+b)+' − '+b+') / (3 − 1)',a]],
+['Prava · odsečak na y-osi~Пересечение с осью y~Line intercept','n = y − kx',(a,b)=>['y='+b+'x+n, A(2,'+(2*b+a)+')',(2*b+a)+' − '+b+' · 2',a]],
+['Paralelne prave · nagib~Наклон параллельной прямой~Parallel slope','k₂ = k₁',(a,b)=>['p ∥ q, p: y='+a+'x+'+b+', k(q)=?', 'k(p) = '+a,a]],
+['Normalne prave · nagib~Наклон перпендикулярной прямой~Perpendicular slope','k₂ = −1/k₁',a=>['p ⟂ q, k(p)=1/'+a+', k(q)=?', '−1 ÷ (1/'+a+')',-a]],
+['Krug · centar iz jednačine~Центр окружности по уравнению~Circle centre from equation','x₀ = −D/2, x²+y²+Dx+Ey+F=0',(a,b)=>['x²+y²−'+2*a+'x+'+2*b+'y=1, x₀=?','−(−'+2*a+') / 2',a]],
+['Krug · poluprečnik iz dve tačke~Радиус по центру и точке~Radius from centre and point','r = √((x−x₀)²+(y−y₀)²)',a=>['C(1,2), M('+(3*a+1)+','+(4*a+2)+')','√('+3*a+'² + '+4*a+'²)',5*a]],
+['Krug · tangenta na x-osu~Окружность касается оси x~Circle tangent to x-axis','r = |y₀|',(a,b)=>['C('+b+',−'+a+'), y=0 ↔ r=?','|−'+a+'|',a]],
+['Elipsa · rastojanje žiže od centra~Фокусное расстояние эллипса от центра~Ellipse centre to focus','c = √(a²−b²)',a=>['x²/'+25*a*a+' + y²/'+9*a*a+' = 1','√('+25*a*a+' − '+9*a*a+')',4*a]],
+['Hiperbola · rastojanje žiže od centra~Расстояние от центра гиперболы до фокуса~Hyperbola centre to focus','c = √(a²+b²)',a=>['x²/'+9*a*a+' − y²/'+16*a*a+' = 1','√('+9*a*a+' + '+16*a*a+')',5*a]],
+['Parabola · žiža~Фокус параболы~Parabola focus','y² = 4fx → F(f,0)',a=>['y²='+4*a+'x, f=?',4*a+' / 4',a]],
+['Aritmetički niz · član~Член арифметической прогрессии~Arithmetic term','aₙ = a₁+(n−1)d',(a,b)=>['a₁='+a+', d='+b+', n=5',a+' + 4 · '+b,a+4*b]],
+['Aritmetički niz · zbir~Сумма арифметической прогрессии~Arithmetic sum','Sₙ = n(a₁+aₙ)/2',(a,b)=>['a₁='+a+', a₆='+(a+5*b)+', n=6','3 · ('+a+' + '+(a+5*b)+')',3*(2*a+5*b)]],
+['Geometrijski niz · član~Член геометрической прогрессии~Geometric term','aₙ = a₁ · q^(n−1)',(a,b)=>['a₁='+a+', q='+b+', n=4',a+' · '+b+'³',a*b**3]],
+['Geometrijski niz · zbir~Сумма геометрической прогрессии~Geometric sum','Sₙ = a₁(qⁿ−1)/(q−1), q ≠ 1',(a,b)=>['a₁='+a+', q='+b+', n=3',a+' · ('+b+'³ − 1) / '+(b-1),a*(b*b+b+1)]]
+]
+const courses=new Map(), units=[], schoolWords=new Map(), promptData=new WeakMap()
+function lang(text){
+ const parts=text.split('~')
+ if(parts.length===3)schoolWords.set(parts[0],parts.slice(1))
+ return parts[0]
+}
+function say(parts){
+ const key=parts.join('')
+ schoolWords.set(key,[0,1].map(i=>parts.map(x=>schoolWords.get(x)?.[i]||cardTranslations[x]?.[i]||x).join('')))
+ return key
+}
+const labels=[
+'Mini-lekcija~Мини-лекция~Mini lesson','Usmeni odgovor~Устный ответ~Oral answer',
+'Objasni naglas bez gledanja. Poveži tri podatka svojim rečima.~Объясни вслух без подсказки. Свяжи три факта своими словами.~Explain aloud from memory. Link the three facts in your own words.',
+'Uporedi odgovor~Сверить ответ~Compare answer','Otvori redom i pokušaj da predvidiš sledeću vezu.~Открывай по порядку и попробуй предсказать следующую связь.~Open in order and try to predict the next link.',
+'Još jedan primer~Ещё пример~Another example','Pravilo i podaci~Правило и данные~Rule and data',
+'Uvrsti vrednosti~Подставь значения~Substitute values','Izračunaj~Вычисли~Calculate',
+'Proveri rezultat~Проверь результат~Check result','Pokušaj ponovo~Попробуй ещё~Try again',
+'Uporedi sa sličnim pojmom~Сравни с похожим понятием~Compare with a related concept',
+'Prepoznaj vezu~Найди связь~Identify the link','Pogledaj primer~Посмотри пример~See example',
+'Šta treba naći? Izaberi formulu i proveri redosled operacija.~Что нужно найти? Выбери формулу и проверь порядок действий.~Identify the unknown, choose a formula and check operation order.',
+'Odgovor nije sačuvan. Pokušaj ponovo.~Ответ не сохранён. Попробуй ещё раз.~Answer not saved. Try again.',
+'Primeni u svom radu~Примени в своей работе~Apply in your project',
+'Upiši broj bez jedinice. Ako se pojavljuje π, upiši samo koeficijent.~Введи число без единицы. Если есть π, введи только коэффициент.~Enter a number without units. For π enter the coefficient only.',
+'Pomoć u dva koraka~Подсказка в два шага~Two-step help','Pokaži postupak~Показать решение~Show steps',
+'Prvi pokušaj~Первая попытка~First try','Uočena razlika~Различие найдено~Difference spotted',
+'Odaberi red koji pripada ovoj temi.~Выбери строку, которая относится к этой теме.~Choose the row that belongs to this topic.',
+'Zadatak~Задача~Task','Provera~Проверка~Check','Broj~Число~Number',
+'Objasni formulu, zameni podatke i obrazloži rezultat.~Объясни формулу, подставь данные и обоснуй результат.~Explain the formula, substitute the values and justify the result.',
+'Kako se razlikuju?~Чем отличаются?~How do they differ?',
+'Primer rešenja~Образец решения~Worked example','Izaberi sledeći korak~Выбери следующий шаг~Choose the next step'
+].map(lang)
+function prepareUnits(){
+ const subjects=[...new Set(studioData.map(l=>l.subject))]
+ let subject,group,headers,part=-1,english=0
+ for(const line of courseSource.trim().split('\n')){
+  if(line.startsWith('@')){subject=subjects[+line.slice(1)];continue}
+  if(line.startsWith('#')){part++;headers=line.slice(1).split('|').map(lang);group=[];continue}
+  const fields=line.split('|').map(lang)
+  const unit={subject,title:fields[0],headers,fields,group,bridge:bridges[part]}
+  if(subject===subjects[2])unit.grammar=grammarPractice[english++]
+  group.push(unit);units.push(unit)
+ }
+ measures.forEach(([title,rule,generate,suffix=''],index)=>units.push({subject:subjects[1],title:lang(title),rule,generate,suffix,index,bridge:mathNotesIII.find(([max])=>index<=max)[1]}))
+}
+function compareSet(u){
+ const group=u.group, pos=group.indexOf(u)
+ return group.slice(pos).concat(group.slice(0,pos)).filter((r,i,rows)=>!rows.slice(0,i).some(other=>other.fields.some((x,k)=>r.fields[k]===x)))
+}
+function unitQuestion(u,i,j,extra=false){
+ const f=u.fields,h=u.headers
+ const clue=f[i],other=[0,1,2,3].filter(k=>k!==i&&k!==j)
+ const prompt=(source,dest)=>{
+  const shared=u.group.some(v=>v!==u&&v.fields[source]===f[source])
+  return say([f[source],...(shared?[' · ',f[dest===2?3:2]]:[]),' → ',h[dest],'?'])
+ }
+ const ask=prompt(i,j)
+ const answer=f[j],why=say([f[other[0]],' · ',f[other[1]]])
+ const options=compareSet(u).slice(0,4).map(v=>v.fields[j])
+ const row=extra?[ask,answer,...options.slice(1,3),why]:[ask,answer,why]
+ mathChoices.set(row,options);mathHelp.set(row,say([h[other[1]],' · ',f[other[1]]]))
+ promptData.set(row,{reverse:prompt(j,i),back:clue,backChoices:compareSet(u).slice(0,4).map(v=>v.fields[i]),third:prompt(other[0],j),last:f[other[1]]})
+ return row
+}
+function calculation(u,a,b){
+ const [given,sub,result]=u.generate(a,b)
+ const answer=String(result)+u.suffix
+ const q=say([u.title,' · ',given])
+ const explanation=u.rule+' → '+sub+' = '+answer
+ const row=[q,answer,explanation]
+ const opts=[result,result+1,result-1,result<0?-result:result*2+1].map(x=>String(x)+u.suffix)
+ mathChoices.set(row,opts);mathHelp.set(row,u.rule)
+ promptData.set(row,{diagram:u.index,sub,given,result,third:sub+' = ?',last:labels[14]})
+ return row
+}
+function installCourse(){
+ for(const u of units){
+  const id=demos.length,math=!!u.generate
+  const design=studioData.find(l=>l.subject===u.subject).design
+  const [main,accent,m]=design
+  const questions=math?Array.from({length:10},(_,i)=>calculation(u,i+2,3)):
+   [[0,1],[0,2],[0,3],[1,0],[2,0],[3,0],[1,2],[2,3],[3,1],[3,2]].map(([i,j])=>unitQuestion(u,i,j))
+  const cases=math?[2,3,4,5].map(a=>calculation(u,a,5)):[[1,3],[2,1],[3,0],[2,3]].map(([i,j])=>unitQuestion(u,i,j,true))
+  const rows=math?questions.slice(0,4).map(r=>[r[1],promptData.get(r).given,promptData.get(r).sub]):
+    compareSet(u).slice(0,4).map(v=>[v.fields[0],v.fields[1],v.fields[3]])
+  const [a,b,c]=[0,1,2].map(j=>rows.map(r=>r[j]))
+  const summary=math?'<p>'+esc(u.rule)+'</p>'+questions.slice(0,2).map(([q,,e])=>'<p>'+esc(q)+'<br>'+esc(e)+'</p>').join(''):factTable(u)
+  u.id=id;courses.set(id,u)
+  const data=[0,u.subject,u.title,questions]
+  demos.push(data);topics.splice(id,0,data);studioRows.set(id,rows)
+  lessons.push({title:u.title,questions,intro:math?u.rule:u.fields[1]})
+  guide.push([math?'Računska radionica':'Otkrij razliku',summary+'<p>'+esc(u.bridge)+'</p>',cases])
+  const safe=x=>x.replaceAll('|','∣').replaceAll(':','∶').replaceAll(';','·').replaceAll('_','–')
+  const join=xs=>xs.map(safe).join('|')
+  activities.push([
+   [say([orderLabel,' · ',b[0],' → ',b[1],' → ',b[2]]),orderHint,join(a.slice(0,3))],
+   [pairLabel,studioHint,a.map((x,i)=>safe(x)+':'+safe(c[i])).join(';')],
+   [fillLabel,studioHint,say([b[2],' → '])+'_ • '+say([b[3],' → '])+'_',join(a.slice(2)),join(a.slice(0,2))]
+  ])
+  motifs.push(questions.map((r,j)=>math?'math'+(u.index%5):[m,'lens','target','book','picture'][j%5]))
+  thumbnails.push([math?'math'+u.index%5:main,['pen','books','eye','memo','lens','light','puzzle'][id%7],id%5])
+ }
+}
+function factTable(u){
+ return u.fields.map((x,j)=>'<p><small>'+esc(u.headers[j])+'</small><br><b>'+esc(x)+'</b></p>').join('')
+}
+function unitMenu(id){
+ const u=courses.get(id)
+ if(!u)return studioRows.has(id)?'<div class="wrap"><button onclick="overview('+id+')">Mini-lekcija · Usmeni odgovor</button></div>':''
+ return '<div class="wrap"><button class="dark" onclick="explainUnit('+id+')">'+labels[0]+'</button><button onclick="explainUnit('+id+',true)">'+labels[1]+'</button></div>'
+}
+function overview(id){
+ const rows=studioRows.get(id)
+ show(back('topic('+id+')',topics[id][2])+'<section class="panel play unit"><h2>'+esc(topics[id][2])+'</h2><p>'+labels[2]+'</p>'+rows.map(([a,b,c])=>'<details><summary>'+esc(a)+'</summary><p>'+esc(b)+'</p><p>'+esc(c)+'</p></details>').join('')+'<button onclick="rally('+id+')">'+labels[12]+'</button></section>')
+}
+function explainUnit(id,oral=false){
+ const u=courses.get(id),math=!!u.generate,q=topics[id][3][0]
+ const sample=math?calculationSample(u,3,4):factTable(u)
+ const more=math?'<button class="dark" onclick="numberGame('+id+')">'+labels[8]+'</button>':
+ '<details><summary>'+labels[11]+'</summary>'+factTable(compareSet(u)[1])+'</details>'
+ show(back('topic('+id+')',u.title)+'<section class="panel play unit"><small>'+labels[oral?1:0]+'</small>'+cue(q)+'<h2>'+esc(u.title)+'</h2>'+
+ (oral?'<p>'+labels[math?26:2]+'</p>'+(math?'<p>'+esc(u.generate(3,4)[0])+'</p>':u.headers.slice(1).map(x=>'<p>'+esc(x)+'</p>').join(''))+'<details><summary>'+labels[3]+'</summary>'+sample+'</details>':
+ math?sample:'<p>'+labels[4]+'</p>'+u.fields.slice(1).map((x,i)=>'<details '+(!i?'open':'')+'><summary>'+esc(u.headers[i+1])+'</summary><p>'+esc(x)+'</p></details>').join(''))+
+ (oral?'':'<p>'+esc(u.bridge)+'</p>'+grammarForm(u))+more+'<button onclick="experience('+id+')">'+(math?labels[8]:labels[12])+'</button></section>')
+ listenGap(u)
+}
+function calculationSample(u,a,b){
+ const [given,sub,n]=u.generate(a,b)
+ return [[labels[6],given,u.rule],[labels[7],sub],[labels[8],n+u.suffix]].map(([k,...v])=>'<div class="worked typeset"><small>'+k+'</small>'+v.map(s=>'<p>'+mathText(String(s))+'</p>').join('')+'</div>').join('')
+}
+function numberGame(id,round=0,previous=0){
+ const u=courses.get(id),a=2+(previous-2+1+Math.floor(Math.random()*8)+9)%9,b=2+Math.floor(Math.random()*5)
+ const [given,sub,n]=u.generate(a,b)
+ show(back('topic('+id+')',u.title)+'<section class="panel play unit"><small>'+(round+1)+' / 5</small>'+printStudio(round,5)+'<h2>'+esc(u.title)+'</h2><p>'+esc(given)+'</p><p>'+labels[17]+'</p><label>'+labels[25]+'<input autocomplete="off" type="text" id="num" maxlength="24"></label>'+hintBox(u.rule)+'<details><summary>'+labels[7]+'</summary><p class="typeset">'+mathText(sub)+'</p></details><button class="dark" id="verify" disabled>'+labels[9]+'</button><div role="status"></div></section>')
+ const inp=app.querySelector('#num'),btn=app.querySelector('#verify'),out=app.querySelector('[role=status]')
+ inp.oninput=()=>btn.disabled=!/^[-−+]?\d+([.,]\d+)?$/.test(inp.value.trim())
+ inp.onkeydown=e=>{if(e.key==='Enter')btn.click()}
+ let missed=false
+ btn.onclick=()=>{
+  const ok=Number(inp.value.trim().replace('−','-').replace(',','.'))===n
+  if(!ok&&!missed){track(id,a-2,false);missed=true}
+  if(!ok){
+   out.innerHTML='<p class="verdict bad">× <span>'+labels[10]+'</span></p><details><summary>'+labels[19]+'</summary>'+calculationSample(u,a,b)+'</details>'
+   inp.select();return
+  }
+  if(!missed)track(id,a-2,true)
+  inp.disabled=btn.disabled=true
+  app.querySelector('svg').outerHTML=printStudio(round+1,5)
+  out.innerHTML='<p class="verdict good">✓ Tačno!</p>'+calculationSample(u,a,b)+'<button class="dark advance">'+(round===4?'★ 5 / 5':labels[5])+'</button>'
+  if(round===4)finish(id,'experience')
+  out.lastChild.onclick=()=>round===4?topic(id):numberGame(id,round+1,a)
+  out.scrollIntoView({block:'nearest'})
+ }
+}
+function difference(id,stage=0){
+ const u=courses.get(id)
+ if(u.generate)return numberGame(id)
+ const peer=compareSet(u)[1],j=stage+1
+ const options=shuffle([u,peer])
+ show(back('topic('+id+')',u.title)+'<section class="panel play unit"><small>'+labels[27]+' · '+j+' / 3</small>'+printStudio(stage,3)+'<h2>'+esc(u.title)+'</h2><p>'+labels[22]+'</p><b>'+u.headers[j]+'</b>'+hintBox(u.fields[j%3+1])+options.map(v=>'<button class="tile pick">'+esc(v.fields[j])+'</button>').join('')+'<div role="status"></div><button hidden class="dark advance">Dalje →</button></section>')
+ const buttons=[...app.querySelectorAll('.pick')],out=app.querySelector('[role=status]'),next=app.querySelector('.advance')
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  const ok=options[i]===u
+  track(id,stage,ok)
+  b.classList.add(ok?'good':'bad');b.disabled=true
+  b.prepend(ok?'✓ ':'× ')
+  out.innerHTML='<p>'+esc(options[i].title)+'</p><p>'+esc(options[i].fields[j%3+1])+'</p>'
+  if(!ok)return
+  buttons.forEach(el=>el.disabled=true)
+  next.hidden=false;app.querySelector('svg').outerHTML=printStudio(j,3)
+  if(j===3)finish(id,'experience')
+  next.onclick=()=>j===3?topic(id):difference(id,j)
+ })
+}
+function courseList(ids){
+ const marked=ids.filter(i=>state.paths[i]?.assigned)
+ const picked=schoolBlocks(marked).map((block,i)=>illustrated('Moj ispit · '+(i+1),'Odabrane teme · '+block.length+' · Pitanja · '+block.reduce((n,id)=>n+Math.min(3,topics[id][3].length),0)+(state.scores[studioKey(block)]?' · '+state.scores[studioKey(block)]:''),'studioExam(['+block+'])',['trophy','light',2])).join('')
+ return picked+'<section class="panel unit"><label>Pronađi temu<input type="search" id="findUnit" placeholder="Naziv ili pojam" oninput="filterUnits()"></label><label><input id="onlyAssigned" type="checkbox" onchange="filterUnits()"> Samo za ispit · '+marked.length+'</label><p id="unitCount" role="status">Tema · '+ids.length+'</p></section><div id="courseList">'+ids.map(i=>'<div data-unit="'+i+'">'+list([i])+'</div>').join('')+'</div>'
+}
+function filterUnits(){
+ const key=s=>s.toLowerCase().replaceAll('đ','dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ const q=key(app.querySelector('#findUnit').value.trim()),only=app.querySelector('#onlyAssigned').checked
+ let n=0
+ for(const row of app.querySelectorAll('[data-unit]')){
+  const id=+row.dataset.unit
+  row.hidden=!!((only&&!state.paths[id]?.assigned)||!key([topics[id][2],...(courses.get(id)?.fields||[])].join(' ')).includes(q))
+  if(!row.hidden)n++
+ }
+ app.querySelector('#unitCount').textContent='Tema · '+n
+}
+function assignment(id){
+ return '<label class="examMark"><input type="checkbox" '+(state.paths[id]?.assigned?'checked':'')+' onchange="pathFor('+id+').assigned=this.checked;save()"> Za ispit · prema nastavniku</label>'
+}
+
+const bridges=[
+'Pravac prepoznaj po načinu prikazivanja. Opiši kišu kao pesnik ovog pravca, pa promeni stil.~Направление видно по способу изображения. Опиши дождь в этом стиле, затем смени стиль.~Identify a movement through its technique. Describe rain in this style, then change styles.',
+'Motiv je konkretna slika, a tumačenje objašnjava zašto je važna. Iz teksta izdvoji još jednu sliku kao dokaz.~Мотив это конкретный образ. Интерпретация объясняет его значение. Найди ещё один образ в тексте как доказательство.~A motif is a specific image. Interpretation explains why it matters. Find a second image in the text as evidence.',
+'Sukob otkriva šta lik želi i šta ga sprečava. Prepričaj jedan događaj i objasni koju cenu lik plaća.~Конфликт раскрывает цель героя и препятствие. Перескажи эпизод и объясни, чем платит герой.~Conflict reveals desire and obstacle. Retell a scene and explain its cost to a character.',
+'Najpre pronađi trag u tekstu, zatim imenuj pojavu i objasni njen efekat.~Найди признак в тексте, назови приём и объясни эффект.~Find textual evidence, name the feature and explain its effect.',
+'Najpre razlikuj izjavu, pitanje i zahtev. Pri prepričavanju proveri lice, vreme i red reči.~Различай утверждение, вопрос и просьбу. Проверь лицо, время и порядок слов.~Distinguish statement, question and request. Check person, tense and word order.',
+'Odredi da li je uslov stvaran ili zamišljen i na koje vreme se odnosi. Napiši novu rečenicu o školi.~Определи реальность условия и время. Напиши свою фразу о школе.~Decide whether the condition is real or imaginary and when it applies. Write a new example about school.',
+'V3 je treći oblik glagola. Vreme se vidi u pomoćnom glagolu, a vršilac radnje se može izostaviti.~V3 означает третью форму. Время выражает вспомогательный глагол, исполнителя можно опустить.~V3 is the past participle. The auxiliary carries tense and the agent may be omitted.',
+'Kada prepričavamo iz prošlosti, često pomeramo vreme unazad. Ako tvrdnja i dalje važi, pomeranje nije uvek obavezno.~При пересказе из прошлого время часто сдвигают назад. Для актуальных утверждений сдвиг не всегда обязателен.~Reporting from the past often shifts tense back. A still true statement does not always require a shift.',
+'Zamisli isti portret u dva pravca. Šta bi promenila u boji, potezu ili prostoru da gledalac prepozna razliku?~Представь один портрет в двух стилях. Как изменить цвет, мазок или пространство, чтобы показать разницу?~Imagine one portrait in two movements. How would colour, brushwork or space distinguish them?',
+'Zamisli muzejsku legendu bez imena umetnika. Opiši postupak po kome bi posetilac prepoznao delo.~Представь музейную этикетку без имени. Опиши технику, по которой можно узнать работу.~Imagine an anonymous museum label. Describe a technique that identifies the work.',
+'Uporedi oblik sa namenom. Kod građevine posmatraj kretanje ljudi, a kod skulpture prostor oko mase.~Сопоставь форму с назначением. В здании проследи путь людей, в скульптуре изучи пустоты.~Compare form and purpose. Trace movement through a building or space around a sculpture.',
+'Ko učestvuje u delu i da li ono postoji i kada se publika udalji? Promeni medij i opiši šta se gubi.~Кто участвует в работе и остаётся ли она без зрителей? Смени медиум и опиши, что теряется.~Who participates and does the work remain without viewers? Change the medium and explain what is lost.',
+'Građa lanca utiče na osobine, a osobine određuju upotrebu. Objasni tu vezu na konkretnom materijalu.~Строение цепи влияет на свойства, а они определяют применение. Покажи связь на материале.~Chain structure affects properties, which determine use. Explain this chain for one material.',
+'Posmatraj šta se menja zagrevanjem. Razlikuj sastav materijala od postupka kojim dobija oblik.~Объясни влияние нагрева. Различай состав материала и процесс формования.~Consider the effect of heating. Distinguish composition from shaping process.',
+'Prati put od svetlosti do slike. Da li se menja količina svetlosti, odziv na boju ili prikaz detalja?~Проследи путь от света до изображения. Меняется количество света, реакция на цвет или детализация?~Trace light to image. Does the amount of light, colour response or detail change?',
+'Poveži problem u štampariji sa svojstvom materijala. Šta bi se promenilo kada bi taj materijal izostao?~Свяжи задачу типографии со свойством материала. Что изменится без него?~Link a printing problem to a material property. What changes if it is missing?',
+'Zamisli odluku o školskom dvorištu. Ko predlaže, ko odlučuje i ko može da proveri odluku?~Представь решение о школьном дворе. Кто предлагает, решает и проверяет?~Imagine a decision on the schoolyard. Who proposes, decides and reviews it?',
+'Razlikuj inicijativu građana od odluke državnog organa. Navedi primer saradnje i primer neslaganja.~Отличай инициативу граждан от решения власти. Приведи пример сотрудничества и разногласия.~Separate civic initiative from government decision. Give examples of cooperation and disagreement.',
+'Isplaniraj akciju za pristupačniji ulaz u školu. Ko je odgovoran i kako bi proverila rezultat?~Спланируй доступный вход в школу. Кто отвечает и как проверить результат?~Plan a more accessible school entrance. Who is responsible and how would you verify results?',
+'Razlikuj cilj aktivnosti od promene koju možeš da posmatraš. Navedi primer bez izvođenja vežbe.~Различай цель занятия и наблюдаемое изменение. Приведи пример без выполнения упражнения.~Distinguish the goal from an observable change. Give an example without exercising.',
+'Na crtežu razlikuj pogled sa strane od pogleda otpozadi. Termin opisuje oblik i sam po sebi ne određuje terapiju.~Различай вид сбоку и сзади. Термин описывает форму и сам по себе не определяет лечение.~Distinguish side and rear views in a drawing. A descriptive term alone does not determine treatment.',
+'Objasni razliku između cilja i načina rada. Zamisli da komentarišeš snimak časa.~Различай цель и способ работы. Представь, что комментируешь запись урока.~Separate goal from method. Imagine commenting on a recorded lesson.',
+'Izdvoji jednu činjenicu koju bi sportski komentator mogao precizno da objasni publici.~Выбери факт, который комментатор мог бы точно объяснить зрителям.~Choose a fact a sports commentator could explain accurately.',
+'Zamisli da vodiš zapisnik. Opiši situaciju, navedi pravilo i objasni kako se menja rezultat.~Представь, что ведёшь протокол. Опиши ситуацию, правило и изменение счёта.~Imagine keeping score. Describe a situation, the rule and the score change.',
+'Prema Knjizi postanja, događaji imaju redosled i simbolički smisao. Razdvoji šta se događa od značenja priče.~В книге Бытия есть последовательность и символический смысл. Различай событие и смысл рассказа.~Genesis presents a sequence with symbolic meaning. Distinguish event from meaning.',
+'Smesti podatak u odgovarajući zavet. Navedi ko učestvuje i koju poruku nosi odlomak.~Соотнеси факт с Заветом. Назови участников и смысл отрывка.~Place the fact in the appropriate Testament. Identify the participants and message.',
+'Poveži događaj sa ličnošću, mestom ili praznikom u pravoslavnom predanju.~Свяжи событие с человеком, местом или праздником православной традиции.~Connect the event to a person, place or feast in Orthodox tradition.',
+'Objasni vidljivi znak i njegovo značenje u pravoslavnom bogosluženju.~Объясни видимый знак и его смысл в православной службе.~Explain the visible sign and its meaning in Orthodox worship.',
+'Nacrtaj dve verzije istog plakata. Promeni samo jedan element i proceni da li se poruka brže razume.~Нарисуй две версии афиши. Измени один элемент и сравни скорость восприятия.~Draw two versions of one poster. Change one element and compare readability.',
+'Uporedi isti naslov u dve verzije. Menjaj samo jedno svojstvo sloga da bi videla njegov efekat.~Сравни две версии заголовка. Меняй один параметр набора, чтобы увидеть его эффект.~Compare two versions of one heading. Vary one typographic property to isolate its effect.',
+'Pripremi skicu za školsku izložbu. Uoči ograničenje formata i proveri rešenje u stvarnoj veličini.~Подготовь эскиз для школьной выставки. Учти формат и проверь решение в натуральном размере.~Sketch for a school exhibition. Consider format and check your design at actual size.',
+'Sačuvaj početnu i završnu verziju. Objasni jednu izmenu koju bi mogla ponoviti na drugom projektu.~Сохрани начальную и конечную версии. Объясни правку, которую сможешь повторить в другом проекте.~Keep both versions. Explain one edit you could repeat on another project.',
+'Prati zahtev iz zadatka do provere u izlaznom fajlu. Zapiši šta proveravaš i po čemu znaš da je ispravno.~Проследи требование до готового файла. Запиши проверку и критерий успеха.~Trace a requirement to the output file. Write down the check and its success criterion.',
+'Pronađi šta prethodi ponašanju i šta sledi posle njega. Promeni jedan uslov i predvidi ishod.~Определи, что предшествует поведению и следует за ним. Измени условие и предскажи итог.~Find what precedes and follows behaviour. Change one condition and predict the outcome.',
+'Jedan postupak ili rezultat ne opisuje celu osobu. Objasni šta još treba znati pre zaključka.~Один поступок или балл не описывает человека. Что ещё нужно знать до вывода?~A single action or score does not describe the whole person. What else do you need to know?',
+'Razdvoji ono što osoba misli, oseća i radi. Navedi kako se ponašanje menja u drugoj sredini.~Раздели мысли, чувства и действия. Как меняется поведение в другой среде?~Separate thoughts, feelings and actions. How does behaviour change in a different setting?'
+].map(lang)
+const grammarPractice=[
+ ['“I like art,” Lea said. → Lea said she … art.','liked'],
+ ['“Do you cycle?” → He asked if I … .','cycled'],
+ ['“Wait!” → Dad told me … wait.','to'],
+ ['“Please help us.” → They asked me … help them.','to'],
+ ['yesterday → the day …','before'],
+ ['If you heat ice enough, it … . (melt)','melts'],
+ ['If it rains tomorrow, we … stay home. (will / would)','will'],
+ ['If I … you, I would ask. (formal English, be)','were'],
+ ['If they had left earlier, they would … arrived on time.','have'],
+ ['If it does not rain = … it rains','unless'],
+ ['They print posters daily. → Posters … printed daily.','are'],
+ ['They built a lamp. → A lamp … built.','was'],
+ ['They will paint it. → It will … painted.','be'],
+ ['We have sent the files. → The files have … sent.','been'],
+ ['You must save the file. → The file must … saved.','be'],
+ ['“I work here.” → She said she … there.','worked'],
+ ['“I am reading.” → She said she … reading.','was'],
+ ['“I have finished.” → She said she … finished.','had'],
+ ['“I will return.” → She said she … return.','would'],
+ ['“I can draw.” → She said she … draw.','could']
+]
+function grammarForm(u){
+ if(!u.grammar)return ''
+ return '<div class="worked"><label>'+lang('Dopuni jednom rečju~Вставь одно слово~Fill in one word')+'<p lang="en">'+esc(u.grammar[0])+'</p><input lang="en" id="word" maxlength="60" autocomplete="off"></label><button id="gap" class="dark">'+labels[9]+'</button><p role="status" id="gapStatus"></p></div>'
+}
+function listenGap(u){
+ const input=app.querySelector('#word')
+ if(!input)return
+ const btn=app.querySelector('#gap'),out=app.querySelector('#gapStatus')
+ input.oninput=()=>out.textContent=''
+ input.onkeydown=e=>{if(e.key==='Enter')btn.click()}
+ btn.onclick=()=>{
+  const value=input.value.trim().toLowerCase().replace(/[.!?]$/,'')
+  if(!value)return input.focus()
+  const ok=value===u.grammar[1]
+  out.className='verdict '+(ok?'good':'bad')
+  out.innerHTML=ok?'✓ '+esc(u.grammar[0].replace('…',value)):'× <span>'+labels[10]+'</span><br>'+esc(u.fields[2])
+  track(u.id,1,ok)
+ }
+}
+const mathNotesIII=[
+[2,'Visina pada pod pravim uglom na izabranu osnovicu. Kod trapeza prvo nađi prosek osnovica. Kod romba koristi normalne dijagonale.~Высота перпендикулярна основанию. Для трапеции найди среднее оснований. У ромба используй перпендикулярные диагонали.~Height is perpendicular to the base. Average trapezoid bases first. Use perpendicular diagonals in a rhombus.'],
+[6,'Za površinu saberi strane mreže. Za promenu zapremine oduzmi dve zapremine. Prostorna dijagonala koristi sve tri dimenzije.~Для площади сложи грани развёртки. Для изменения объёма вычти объёмы. Пространственная диагональ учитывает все три измерения.~Sum faces for surface area. Subtract volumes for volume change. A space diagonal uses all three dimensions.'],
+[9,'B je površina osnove, Oₒ njen obim, H visina tela. Omotač prave prizme razvija se u pravougaonik širine Oₒ i visine H.~B это площадь основания, Oₒ его периметр, H высота тела. Боковая поверхность прямой призмы разворачивается в прямоугольник Oₒ на H.~B is base area, Oₒ perimeter and H solid height. Unroll the lateral faces of a right prism into an Oₒ by H rectangle.'],
+[12,'Piramida ima trećinu zapremine prizme iste osnove i visine. Razlikuj uspravnu visinu H i visinu bočnog trougla s. Kod zarubljenog tela postoje dve osnove.~Объём пирамиды равен трети объёма призмы с тем же основанием и высотой. Различай высоту H и апофему s. У усечённого тела два основания.~A pyramid takes a third of a matching prism’s volume. Distinguish height H from face height s. A frustum has two bases.'],
+[14,'Osnova valjka je krug površine πr². Za ukupnu površinu dodaj dve osnove omotaču širine 2πr.~Основание цилиндра это круг площади πr². К боковой поверхности шириной 2πr прибавь два основания.~A cylinder has base area πr². Add both bases to the unrolled rectangle of width 2πr for total surface.'],
+[17,'U preseku prave kupe r i H su katete, s je hipotenuza. Kod zarubljene kupe R je veći, a r manji poluprečnik.~В сечении прямого конуса r и H являются катетами, s гипотенузой. У усечённого конуса R больше r.~In a right cone section r and H are legs and s is the hypotenuse. In a frustum R is the larger radius.'],
+[19,'Površina raste sa kvadratom poluprečnika, a zapremina sa kubom. Udvostruči r i proveri faktor 4 ili 8.~Площадь растёт как квадрат радиуса, объём как куб. Удвой r и проверь множитель 4 или 8.~Surface scales with radius squared and volume with radius cubed. Double r and check for a factor of 4 or 8.'],
+[22,'Koordinate vektora dobijaš oduzimanjem početka od kraja. Dužina je nenegativna. Kod proporcionalnosti proveri isti množilac u obe koordinate.~Вычти начало из конца. Длина неотрицательна. При пропорциональности проверь один множитель в обеих координатах.~Subtract start from end. Length is nonnegative. Check the same scale factor in both coordinates.'],
+[25,'Skalarni proizvod sabira proizvode odgovarajućih koordinata. Vektorski proizvod daje vektor, a mešoviti ponovo broj. Redosled u determinantama utiče na znak.~Скалярное произведение складывает произведения координат. Векторное даёт вектор, смешанное число. Порядок в определителях влияет на знак.~A dot product sums matching products. A cross product gives a vector and a triple product a number. Determinant order affects sign.'],
+[29,'U obliku y = kx + n nagib k meri promenu y po jedinici x. Paralelne prave dele nagib, a kod normalnih je proizvod konačnih nagiba −1.~В y = kx + n наклон k показывает изменение y на единицу x. У параллельных прямых наклоны равны, у перпендикулярных с конечными наклонами произведение равно −1.~In y = kx + n, k is rise per unit run. Parallel lines share a slope. Finite perpendicular slopes multiply to −1.'],
+[32,'Krug ima centar C i poluprečnik r. Za tačku na kružnici važi (x−x₀)² + (y−y₀)² = r². Rastojanje do tangente jednako je r.~Для точки окружности (x−x₀)² + (y−y₀)² = r². Расстояние от центра до касательной равно r.~On the circle (x−x₀)² + (y−y₀)² = r². The distance from the centre to a tangent equals r.'],
+[35,'Kod elipse je zbir rastojanja do žiža stalan, kod hiperbole apsolutna razlika. Parabola ima jednu žižu i direktrisu. Proveri znak između članova.~У эллипса постоянна сумма расстояний до фокусов, у гиперболы модуль разности. У параболы один фокус и директриса. Проверь знак.~An ellipse has a constant distance sum and a hyperbola a constant absolute difference. A parabola has one focus and directrix. Check the sign.'],
+[39,'Od prvog do n-tog člana ima n−1 koraka. Aritmetički niz dodaje d, geometrijski množi sa q. Za zbir geometrijskog niza sa q=1 koristi n·a₁.~До члена n нужно n−1 шагов. В арифметической прогрессии прибавляй d, в геометрической умножай на q. При q=1 сумма равна n·a₁.~There are n−1 steps to term n. Add d in arithmetic progressions and multiply by q in geometric ones. For q=1 the sum is n·a₁.']
+].map(([limit,text])=>[limit,lang(text)])
+function diagramIII(i){
+ const axis='<path d="M-65 0H65M0 -40V40" stroke="#958ec2" stroke-width="1.5"/>'
+ const draw=i===0?'M-52 30L15 -32L54 30ZM15 -32V30h10v-10H15':
+ i===1?'M-55 28L-26 -24H23L55 28ZM-26 -24V28':
+ i===2?'M-55 0L0 -33L55 0L0 33ZM-55 0H55M0 -33V33':
+ i<=9?'M-42 -15H14V34H-42ZM14 34L43 14V-35H-13L-42 -15M14 -15L43 -35M-42 34L43 -35':
+ i<=12?(i===12?'M-21 -23L-6 -33H24L12 -23ZM-21 -23L-53 20L5 36L50 12L24 -33M12 -23L5 36':'M0 -37L-53 17L6 36L52 13ZM0 -37L6 36M0 -37V17'):
+ i<=14?'M-34 -25A34 10 0 1 1 34 -25A34 10 0 1 1 -34 -25V25A34 10 0 0 0 34 25V-25M0 -25H34M0 -25V25':
+ i<=17?(i===17?'M-19 -25A19 8 0 1 0 19 -25A19 8 0 1 0 -19 -25L-44 25A44 10 0 1 0 44 25L19 -25':'M0 -37L-43 25A43 11 0 1 0 43 25ZM0 -37V25H43'):
+ i<=19?'M-35 0A35 35 0 1 0 35 0A35 35 0 1 0 -35 0M-35 0A35 10 0 1 0 35 0A35 10 0 1 0 -35 0M0 0L25 -25':
+ i<=25?'M-36 24L19 -24L5 -23M19 -24L17 -10M-36 24L50 10L40 19M50 10L37 4':
+ i<=29?'M-50 30L48 -28'+(i===28?'M-22 38L58 -10':i===29?'M-20 -34L20 34':''):
+ i<=32?'M-20 -12A26 26 0 1 0 32 -12A26 26 0 1 0 -20 -12M6 -12L32 -12'+(i===32?'M-53 14H55':''):
+ i===33?'M-54 0A54 29 0 1 0 54 0A54 29 0 1 0 -54 0M-45 0L0 -29L45 0':
+ i===34?'M-53 -37Q15 0 -53 37M53 -37Q-15 0 53 37':
+ i===35?'M50 -37Q-50 0 50 37':
+ i<=37?'M-48 24H-30V11H-12V-2H6V-15H24V-28H42':'M-48 30H-30V26H-12V18H6V2H24V-30H42'
+ return '<div class="cue" style="--wash:#e0f3ff;--accent:#7065de"><svg viewBox="-120 -48 240 96" aria-hidden="true"><rect x="-78" y="-44" width="156" height="88" rx="20" fill="#f3faff"/><g stroke-linejoin="round" stroke-linecap="round" fill="none">'+(i>=20&&i<=35?axis:'')+'<path d="'+draw+'" stroke="#433884" stroke-width="2.6"/></g></svg></div>'
+}
+
 const studioBase=demos.length, studioRows=new Map(), studioData=[]
 function phrase(str){
  const [sr,ru,en]=str.split('/')
@@ -3817,12 +4449,13 @@ const orderHint=phrase('Prvo pročitaj opise redom, pa poređaj odgovore./Сна
    group={subject,title:line.slice(1),design,rows:[]};studioData.push(group)
   }else group.rows.push(line.split('|').map(phrase))
  }
- const delta=studioData.length-(state.studioCount||0)
+ prepareUnits()
+ const delta=studioData.length+units.length-(state.studioCount||0)
  if(delta){
   const shift=k=>+k>=studioBase+(state.studioCount||0)?+k+delta:k
   for(const field of ['scores','paths'])state[field]=Object.fromEntries(Object.entries(state[field]).map(([k,v])=>[shift(k),v]))
   if(state.last!=null)state.last=shift(state.last)
-  state.studioCount=studioData.length
+  state.studioCount=studioData.length+units.length
  }
  for(const {subject,title,design:[main,accent,m],rows} of studioData){
   const id=demos.length, [a,b,c]=[0,1,2].map(j=>rows.map(r=>r[j]))
@@ -3832,6 +4465,16 @@ const orderHint=phrase('Prvo pročitaj opise redom, pa poređaj odgovore./Сна
    mathChoices.set(item,a)
    mathHelp.set(item,i<4?c[i]:b[i-4])
   }
+  // Keep indices 0–3 intact so existing review history still names the same cards.
+  for(const [from,to,why] of [[0,2,1],[2,1,0]]){
+   for(const source of rows){
+    const row=[source[from],source[to],source[why]]
+    mathChoices.set(row,rows.map(r=>r[to]))
+    mathHelp.set(row,source[why])
+    promptData.set(row,{reverse:source[to],back:source[from],backChoices:rows.map(r=>r[from]),third:source[why],last:studioHint})
+    questions.push(row)
+   }
+  }
   const summary=rows.map(([t,d,x])=>'<p><b>'+t+'</b> · '+d+'<br>↳ '+x+'</p>').join('')
   lessons.push({title,questions,intro:'Pronađi četiri veze. '+a.join(' · ')})
   guide.push([linkLabel,summary,cases])
@@ -3840,12 +4483,13 @@ const orderHint=phrase('Prvo pročitaj opise redom, pa poređaj odgovore./Сна
    [pairLabel,studioHint,a.map((x,i)=>x+':'+c[i]).join(';')],
    [fillLabel,studioHint,b[2]+' → _ • '+b[3]+' → _',a.slice(2).join('|'),a.slice(0,2).join('|')]
   ])
-  motifs.push([m,'lens',m,'target'])
+  motifs.push(questions.map((r,j)=>[m,'lens',m,'target'][j%4]))
   covers.set(subject,[main,accent,id%5])
   thumbnails.push([main,['books','memo','lens','pen','puzzle'][id%5],id%5])
   const data=[0,subject,title,questions]
   demos.push(data);topics.splice(id,0,data);studioRows.set(id,rows)
  }
+ installCourse()
  save()
 }
 const archiveUrl='https://grafickomedijska.edu.rs/wp-content/uploads/2022/03/III-razred.zip'
@@ -3858,8 +4502,8 @@ function studioMenu(p,ids){
  if(!p)return dailyStudio()+'<details class="panel"><summary>III razred · Plan pripreme</summary><p>Vežbe po izboru tema iz <a href="'+archiveUrl+'">školske arhive iz 2022.</a> Proveri obim sa nastavnicima. Izaberi građansko ili versku nastavu. Dva izborna predmeta dodaj kada saznaš nazive. Teme sa oznakom „Primer“ su dodatne.</p></details>'
  const own=ids.filter(i=>topics[i][1]===p)
  const practice=['Oblikovanje grafičkih proizvoda','Praktična nastava'].includes(p)
- return (practice?'<p>Predlog za vežbu · Proveri zadatak sa nastavnikom.</p>':'')+
- (p==='Engleski jezik'?englishMenu():'')+
+ return (p==='Verska nastava'?'<p>Pravoslavni katihizis · odgovori prema crkvenom predanju</p>':'')+(p==='Srpski jezik i književnost'?'<p>Pesme sa oznakom „izbor“ su predlozi. Proveri izbor sa nastavnikom.</p>':'')+(practice?'<p>Predlog za vežbu · Proveri zadatak sa nastavnikom.</p>':'')+
+ (p==='Engleski jezik'?'<details class="panel unit"><summary>English Studio · 6 priča i pisanje</summary>'+englishMenu()+'</details>':'')+
  (p==='Praktična nastava'?'<section class="panel"><b>Mini-projekat · Pozivnica</b><p>Nacrtaj pozivnicu 100 × 150 mm. Dodaj napust 3 mm sa svih strana, pomeri tekst 5 mm od reza i proveri probni otisak.</p><details><summary>Proveri mere</summary>Sa napustom 106 × 156 mm. Za tekst ostaje 90 × 140 mm.</details></section>':'')+
  schoolBlocks(own).map((block,i)=>{
  const n=block.reduce((s,j)=>s+Math.min(3,topics[j][3].length),0)
@@ -3873,7 +4517,13 @@ function studioKey(block){
  return 'school-'+h
 }
 function studioExam(block){
- start(studioKey(block),2,shuffle(block.flatMap(i=>shuffle(topics[i][3]).slice(0,3))),true,block)
+ const selected=block.flatMap(id=>{
+  const bank=topics[id][3],unit=courses.get(id)
+  if(!unit||unit.generate)return shuffle(bank).slice(0,3)
+  // Balance identification, interpretation and use within each oral theme.
+  return [shuffle(bank.slice(0,3))[0],shuffle(bank.slice(3,6))[0],shuffle(bank.slice(6))[0]]
+ })
+ start(studioKey(block),2,shuffle(selected),true,block)
 }
 const rounds=['Pronađi odgovor/Найди ответ/Find the answer','Obrni karticu/Переверни карточку/Reverse the card','Prepoznaj primer/Узнай пример/Recognise the example'].map(phrase)
 const feedbackText=['Pokušaj ponovo kasnije/Попробуй ещё раз позже/Try again later','Veza je tačna/Связь верна/Correct match','Pogledaj drugu stranu/Посмотри обратную сторону/See the other side','Sledeći krug/Следующий раунд/Next round'].map(phrase)
@@ -3890,7 +4540,7 @@ function rally(id,explore=false){
  for(let r=0;r<(explore?1:3);r++)queue.push(...ids.map(i=>[i,r,0]))
  const total=queue.length
  function step(){
-  const head=back('topic('+id+')',topics[id][2])
+  const head=back('topic('+id+')',courses.has(id)?topics[id][1]:topics[id][2])
   if(!queue.length){
    if(explore)finish(id,'experience')
    else{
@@ -3903,10 +4553,12 @@ function rally(id,explore=false){
    return show(head+'<section class="panel"><h2>'+(points===total?'🏅 Bravo!':'Još malo vežbe')+' '+points+' / '+total+'</h2>'+printStudio(points,total)+'<button class="dark" onclick="topic('+id+')">Nazad na temu</button></section>'+recap(id))
   }
   const [i,r,retry]=queue.shift(),item=qs[i], [q,a,e]=item
-  const prompt=r===1?a:r===2?(rows?e:q):q
-  const column=r===1?0:1,correct=item[column]
-  const opts=shuffle([correct,...shuffle([...new Set(qs.map(x=>x[column]).filter(x=>x!==correct))]).slice(0,3)])
-  const help=rows?(r===2?q:e):r===1?studioHint:hintFor(a,e)
+  const meta=promptData.get(item),num=meta?.given
+  const prompt=r===1?(num?a:meta?.reverse||a):r===2?(meta?.third||(rows?e:q)):q
+  const column=r===1?0:1,correct=r===1&&meta?.back?meta.back:item[column]
+  const choices=r===1?meta?.backChoices||(!meta&&rows?rows.map(r=>r[1]):null):mathChoices.get(item)
+  const opts=choices?shuffle(choices):shuffle([correct,...shuffle([...new Set(qs.map(x=>x[column]).filter(x=>x!==correct))]).slice(0,3)])
+  const help=meta?(r===2?meta.last:mathHelp.get(item)):rows?(r===2?q:e):r===1?studioHint:hintFor(a,e)
   show(head+'<section class="panel play"><small>★ '+points+' / '+total+' · '+(r+1)+' / '+(explore?1:3)+'</small><progress max="'+total+'" value="'+points+'"></progress><h2>'+rounds[r]+'</h2>'+printStudio(points,total)+'<h2>'+esc(prompt)+'</h2><p>'+(r===2&&!rows?'Dodirni za odgovor ↻':'Izaberi jedan tačan odgovor.')+'</p>'+hintBox(help)+'<div id="picks"></div><div role="status" class="verdict"></div><button hidden class="dark advance">Dalje →</button></section>')
   const picks=app.querySelector('#picks'),next=app.querySelector('.advance')
   function reveal(x){
@@ -3935,7 +4587,8 @@ function rally(id,explore=false){
 function dailyStudio(){
  const ids=topics.map((_,i)=>i).filter(i=>topics[i][0]===0&&lessons[i-firstLesson])
  const due=ids.filter(i=>state.paths[i]?.nextReview<=Date.now()||Object.keys(state.paths[i]?.miss||{}).length)
- const next=due.sort((a,b)=>(state.paths[a].nextReview||0)-(state.paths[b].nextReview||0))[0]??ids.find(i=>!state.paths[i]?.nextReview)??ids.slice().sort((a,b)=>state.paths[a].nextReview-state.paths[b].nextReview)[0]
+ const active=ids.filter(i=>state.paths[i]?.assigned||state.paths[i]?.nextReview||Object.keys(state.paths[i]?.done||{}).length)
+ const next=due.sort((a,b)=>(state.paths[a].nextReview||0)-(state.paths[b].nextReview||0))[0]??active.find(i=>!state.paths[i]?.nextReview)??(active.length?active:ids).slice().sort((a,b)=>(state.paths[a]?.nextReview||0)-(state.paths[b]?.nextReview||0))[0]
  return illustrated(due.length?'Danas za ponavljanje · '+due.length:'Dnevni izazov',topics[next][1]+' · '+topics[next][2],'rally('+next+')',['trophy','clock',2])
 }
 // Build a screen-printed landscape, one layer for each correct response.
