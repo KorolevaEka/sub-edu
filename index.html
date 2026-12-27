@@ -2883,6 +2883,7 @@ function school(s,subject){
  const subjects=[...new Set(ids.map(i=>topics[i][1]))]
  const selected=subjects[subject]
  show((selected?back('school('+s+')',names[s]):back('home()'))+heading(s,selected)+
+ (s===1&&selected===uniEnglish?illustrated('Zajednički ispit · English','16 pitanja · po jedno iz svake teme'+(state.scores.uniExam?' · Rezultat '+state.scores.uniExam:''),'uniExam()',['trophy','pen',0]):'')+
  (s===0?studioMenu(selected,ids):'')+
  (s===1&&selected===mathName?illustrated('Formule i primeri','Pregled formula i izvori za učenje','formulaBook()',['books','lens',2])+illustrated('Zajednički ispit · Matematika','15 pitanja · po 3 iz svake teme','mathExam()',['trophy','pen',0]):'')+
  (s===1&&selected===mgName?illustrated('Teorija · MG120','32 zadatka · po 4 iz svake lekcije','theory()',['books','puzzle',0])+illustrated('Osnovni pojmovi','Pretraga i sažeci svih osam lekcija','glossary()',['books','lens',0])+illustrated('Zajednički ispit · MG120','24 pitanja · po 3 iz svake lekcije','exam(true)',['trophy','memo',1]):'')+
@@ -3251,7 +3252,7 @@ function topic(id){
  const lesson=lessons[id-firstLesson]
  state.last=id;save()
  if(lesson)return show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1>'+(s===0?assignment(id)+unitMenu(id)+rallyTile(id):'')+mapView(id))
- show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1><p>Broj kartica · '+q.length+'</p>'+
+ show(back('school('+s+','+subjectId(s,p)+')',p)+'<h1>'+esc(t)+'</h1>'+(englishUnits.has(id)?englishPractice(id):'')+'<p>Broj kartica · '+q.length+'</p>'+
 
  ['Kartice','Probni test','Simulacija ispita'].map((m,j)=>tile(s,m,['Okreni karticu i označi šta želiš da ponoviš.','Odmah vidi tačan odgovor i objašnjenje.','Izaberi kada želiš provjeru.'][j],'start('+id+','+j+')',j+1)).join(''))
 }
@@ -3328,7 +3329,7 @@ function start(id,mode,items,instant=true,block=null,isRetry=false){
  const subjectName=block?topics[block[0]][1]:math?mathName:business?mgName:'Psihologija'
  const lesson=lessons[id-firstLesson],cases=guide[id-firstLesson]?.[2]
  const scenarios=items===cases&&!!cases
- const exit=mixed?'school('+Number(business)+','+subjectId(Number(business),subjectName)+')':'topic('+id+')'
+ const exit=mixed?'school('+Number(business||id==='uniExam')+','+subjectId(Number(business||id==='uniExam'),subjectName)+')':'topic('+id+')'
  const all=mixed?lessons.flatMap(l=>l.questions):topics[id][3],qs=items||shuffle(all),wrong=[]
  if(lesson&&!items&&mode!==2){
  const miss=pathFor(id).miss
@@ -3352,7 +3353,9 @@ function start(id,mode,items,instant=true,block=null,isRetry=false){
  const item=qs[pos], [q,a]=item,e=item.at(-1)===a?'':item.at(-1),scenario=cases?.indexOf(item)??-1
  show(shell+'<div class="row"><b>'+(pos+1)+' / '+qs.length+'</b>'+(mode===2?'<button class="timing" aria-pressed="'+instant+'">'+(instant?'✓ Provjera odmah':'Provjera na kraju')+'</button>':'')+'</div>'+'<progress max="'+qs.length+'" value="'+pos+'"></progress><div id="body"></div></section>',topics[id]?.[4])
  const body=document.querySelector('#body')
- const pic=cue(item)
+ const readingNote=englishUnits.get(block?.find(j=>topics[j][3].includes(item))??id)?.note
+ const pic=readingNote?.startsWith('Autorski tekst')?'':cue(item)
+ if(readingNote?.startsWith('Autorski tekst'))body.insertAdjacentHTML('beforebegin','<details class="panel"><summary>Pročitaj tekst</summary><p>'+esc(readingNote)+'</p></details>')
  if(mode===2)app.querySelector('.timing').onclick=function(){
  instant=!instant
  this.textContent=instant?'✓ Provjera odmah':'Provjera na kraju'
@@ -4717,6 +4720,94 @@ const readingRu=[
 readings.forEach((r,i)=>[1,3,4,6].forEach((j,k)=>cardTranslations[r[j]]=[readingRu[i][k],r[j]]))
 
 const fragmentPattern=new RegExp('(?<![\\p{L}\\d])(?:'+Object.keys(cardTranslations).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\d])','gu')
+
+// Metropolitan English. Append after existing units to preserve saved topic IDs.
+const uniEnglish='Engleski jezik', englishUnits=new Map()
+const uniRows=`Names|Pri upoznavanju pitaj kako osoba želi da je oslovljavaš. Given name je lično ime, surname je prezime, a nickname je nadimak.|Introduce yourself and say what friends call you.|My name is Aleksandra Petrović, but my friends call me Saša.
+Mina Jović signs up. What goes under “surname”?|Jović|Mina|Ms|Porodično ime|Surname i family name znače prezime.
+“Please call me Jo.” How do you greet her?|Hi, Jo!|Hi, Josephine!|Hi, Ms Jo Smith!|Poslušaj njenu želju|Jo je oblik koji je sama izabrala.
+You heard the name but need to write it. Ask for the letters.|How do you spell it?|How do you pronounce it?|What does it mean?|Treba ti pravopis|Spell znači izgovoriti slovo po slovo.
+Expressing Future|Will koristimo za trenutnu odluku, be going to za raniju nameru ili prognozu na osnovu dokaza. Za dogovor koristimo i present continuous, a za red vožnje present simple.|Offer help, then mention a fixed arrangement.|I’ll carry your bag. I’m meeting Ana at six.
+The phone rings. You decide now. “I ___ answer it!”|will|am|going to|Odluka u trenutku govora|Will prati osnovni oblik glagola.
+Look at those clouds! It ___ rain.|is going to|going to|is going|Potrebni su be i to|Oblaci su vidljiv dokaz za prognozu.
+Use the timetable form. The last train ___ at 11 tonight.|leaves|leave|leaving|Voz je u jednini|Present simple za raspored dobija nastavak -s uz train.
+Home Reading Assignment|Autorski tekst · The spare seat. Read once for the main idea, then look for evidence. “Every Friday, Lea saved a seat for her brother on the bus to campus. When he moved away, she still put her bag there. One rainy morning a new student stood beside her. Lea hesitated, then lifted the bag. By June, the two students were building a robot together.”|Summarise the change in two sentences. Use one detail as evidence.|Lea kept a place for her absent brother. Moving her bag opened the door to a new friendship.
+Why was her brother no longer on the bus?|He had moved away.|He had missed the bus.|He had bought a car.|Potraži when|Moved away znači da se odselio.
+What made the seat available?|Lea picked up her bag.|The driver stopped.|Her brother stood up.|Šta je uradila posle oklevanja?|Lifted znači podigla.
+Which detail best supports the idea that they stayed in touch?|They worked on a robot.|It was raining.|Lea hesitated.|Pogledaj poslednju rečenicu|Zajednički projekat u junu pokazuje da su nastavili da se viđaju.
+Comparison|Kratki pridevi obično dobijaju -er i -est. Duži koriste more i most. Than uvodi drugi član poređenja, a as … as označava jednakost. Good → better → best.|Compare two laptops by price and speed.|The blue laptop is cheaper than the grey one, but it is just as fast.
+This file is ___ than that one.|smaller|smallest|more smaller|Uporedi dva fajla|Small dobija samo -er.
+Of all five designs, this is the ___ accessible.|most|more|much|Cela grupa|The most accessible je superlativ.
+Both scores are 90. Mine is ___ yours.|as good as|better than|worse than|Rezultati su isti|As good as označava jednak kvalitet.
+Vocabulary — Education|Degree je akademska diploma, a scholarship stipendija. Attend lectures znači prisustvovati predavanjima. Take an exam znači polagati, pass an exam položiti.|Describe a course and a deadline.|I’m taking a design course. My first assignment is due on Friday.
+A grant that helps pay for study is a ___.|scholarship|syllabus|lecture|Finansijska pomoć|Scholarship je stipendija.
+Where can you check the course topics and assessment rules?|In the syllabus|On a diploma|On a student ID|Plan predmeta|Syllabus opisuje sadržaj i ocenjivanje.
+Which statement confirms a successful result?|I passed the exam.|I took the exam.|I sat the exam.|Traži ishod|Took i sat opisuju izlazak na ispit.
+Social Conversations|Započni razgovor zajedničkom temom, pokaži interesovanje potpitanjem i završi ljubazno. “How about you?” vraća pitanje sagovorniku.|Start a conversation during a conference break and ask a follow-up.|Hi, how did you like the talk? Which example did you find most useful?
+“I’ve just moved to Belgrade.” Ask about their experience.|How do you like it so far?|Where is Belgrade?|When will you move?|Osoba je već stigla|So far se odnosi na dosadašnje utiske.
+You missed a word. Ask politely for repetition.|Sorry, could you say that again?|You should speak better.|Never mind, forget it.|Zamoli sagovornika|Could you ublažava molbu.
+End the chat warmly before class.|Nice talking to you. See you later!|So, tell me more.|How do you do?|Vreme je za odlazak|Nice talking to you je prirodan završetak.
+Adverbial Clauses|Because uvodi razlog, although suprotnost, if uslov, a when vreme. U vremenskoj rečenici za budućnost koristimo present simple. Kada zavisna rečenica ide prva, obično sledi zarez.|Promise an update and say when it will come.|When the tests finish, I’ll send you the results.
+I stayed home ___ I was ill. Give the reason.|because|although|unless|Zašto?|Because povezuje posledicu sa uzrokom.
+___ she was nervous, she gave a great talk.|Although|Because of|Despite|Sledi subjekat i glagol|Although uvodi celu rečenicu sa neočekivanim ishodom.
+I’ll call when the lecture ___.|ends|will end|ending|Vremenska rečenica|Posle when ovde koristimo present simple.
+Work|Job je brojiva imenica za radno mesto, work je obično nebrojiva kada znači posao. Work for uvodi poslodavca, work as ulogu, work on projekat.|Describe your role and current project.|I work as a developer for a small studio. I’m working on a mobile game.
+Give her job title. She works ___ a designer.|as|for|on|Njena uloga|As uvodi zanimanje koje obavlja.
+I have too ___ work today.|much|many|a lot|Work je ovde nebrojivo|Much koristimo uz nebrojive imenice.
+Which phrase means finishing on time?|meet a deadline|miss a deadline|extend a deadline|Rok ostaje isti|Meet znači ispoštovati rok.
+Present Perfect Tense|Have ili has + past participle povezuje prošlost sa sadašnjošću. Ever pita za iskustvo. Since označava početak, for trajanje. Za završeno vreme kao yesterday koristi past simple.|Ask about experience and give a dated example.|Have you ever built an app? I built one last summer.
+Has Ana ever ___ a talk?|given|gave|give|Treći oblik glagola|Give → gave → given.
+We have lived here ___ 2022.|since|for|during|Početna godina|Since označava početnu tačku.
+I ___ my first app yesterday.|published|have published|have publish|Završen period|Yesterday traži past simple.
+Achievements|Achievement je postignuće. Opiši cilj, sopstveni doprinos i rezultat. By označava veličinu promene, to krajnju vrednost.|Describe an improvement from 10 minutes to 6 minutes.|I simplified the setup and cut waiting time by four minutes.
+Errors fell from 50 to 40. They fell by ___.|20%|10%|40%|Podeli razliku početnom vrednošću|10 od 50 je 20%.
+Which sentence gives a measurable outcome?|I helped 12 students pass.|I helped students.|I wanted to help.|Traži broj i ishod|Broj i pass pokazuju konkretan rezultat.
+Load time went from 8 seconds to 3. We reduced it ___ 3 seconds.|to|by|from|Tri je krajnja vrednost|To označava novu vrednost, by bi zahtevalo pet.
+Resume Writing|U CV-ju istakni relevantne veštine. Stavku započni glagolom radnje, navedi šta si uradio i rezultat. Za završene projekte koristi past simple. Navodi samo proverljive podatke.|Rewrite “Responsible for testing” using a concrete action and result from a sample project.|Tested the checkout flow and identified three payment errors before release.
+Which bullet gives the clearest evidence of coding skills?|Built a booking app in Python.|Interested in technology.|Hard-working person.|Traži alat i proizvod|Built opisuje radnju, Python alat, a app proizvod.
+___ a dashboard during my internship last year.|Created|Create|Creating|Završena praksa|Created je past simple za završen projekat.
+Which section usually lists a university degree?|Education|Languages|References|Formalno obrazovanje|Degree je akademska kvalifikacija.
+Job Interviews|Za pitanja o iskustvu koristi STAR. Situation je kontekst, Task tvoj zadatak, Action tvoj postupak, Result ishod. Odvoji svoj doprinos od rada tima.|Answer “Tell me about a time you solved a problem” using STAR.|Our demo crashed. I had to restore it before class. I rolled back the update, and we presented on time.
+Which sentence describes your action?|I checked the logs.|The site was down.|Our goal was recovery.|Šta si uradio?|Checked opisuje konkretan postupak.
+Which sentence gives the result?|We shipped on time.|I needed to fix a bug.|I reviewed the code.|Kako se završilo?|On time potvrđuje da je cilj ostvaren.
+Ask about expectations for the role.|What would success look like in my first month?|When was the company founded?|Where is the office?|Pitaj o merilima uspeha|Prvo pitanje otkriva prioritete poslodavca.
+Bravery|Brave je pridev, bravely prilog, bravery imenica. Courage znači hrabrost. Speak up znači otvoreno reći šta misliš, čak i kada ti je neprijatno.|Describe one brave act and explain the risk.|Mila spoke up about an error even though she feared criticism.
+It took ___ to admit the mistake.|courage|brave|bravely|Potrebna je imenica|It took courage znači da je bila potrebna hrabrost.
+She acted ___ despite her fear.|bravely|bravery|brave|Kako je postupila?|Prilog opisuje način radnje.
+A trainee questions an unfair rule aloud. What did he do?|He spoke up.|He gave up.|He kept quiet.|Iznosi mišljenje|Speak up znači otvoreno se oglasiti.
+Mr. W.|Autorski tekst · “Mr. W. put a broken clock on his desk. ‘What time is it?’ he asked. Everyone read the hands except Iva. ‘When did it stop?’ she asked. Mr. W. smiled and handed her the key to the lab. ‘You checked the tool before trusting the answer.’” Read for clues about the teacher’s intentions.|Explain why Mr. W. smiled. Quote one clue.|Iva questioned the clock’s accuracy. Mr. W. praised her for checking the tool.
+What was wrong with the clock?|It had stopped.|It had no hands.|It was missing.|Pogledaj Ivino pitanje|When did it stop pokazuje da sat ne radi.
+What did Iva receive?|A lab key|A new clock|A watch|Šta joj je pružio?|Handed znači predao.
+What lesson does the final line suggest?|Check the source first.|Always answer first.|Trust the majority.|Uporedi Ivu sa ostalima|Iva je proverila pouzdanost izvora.
+Storytelling|Past continuous postavlja scenu, a past simple opisuje događaje. Past perfect označava nešto što se desilo još ranije. Suddenly uvodi preokret, in the end rasplet.|Tell a three-sentence story with a surprise.|I was walking home when I heard a noise. Suddenly a kitten jumped out. In the end, it followed me home.
+Set the background. I ___ dinner when the lights went out.|was cooking|am cooking|have cooked|Radnja je bila u toku|Was cooking gradi pozadinu za kraći događaj.
+By the time I arrived, the bus ___ already left.|had|has|was|Odlazak prethodi dolasku|Had left je past perfect.
+Which phrase signals the final outcome?|In the end|Once upon a time|Meanwhile|Rasplet|Meanwhile označava istovremenost, in the end ishod.
+Intensifying Adverbs|Very i extremely pojačavaju stepenujuće prideve kao cold. Uz jake prideve kao freezing često koristimo absolutely. Really može uz obe grupe. Za komparativ koristi much ili far.|Make “It was cold and the trip was better” more emphatic.|It was absolutely freezing, and the trip was much better.
+Choose the usual pairing. The film was ___ amazing.|absolutely|very much|much|Amazing već izražava snažan utisak|Absolutely amazing je uobičajen spoj.
+This version is ___ faster than the old one.|much|very|absolutely|Faster je komparativ|Much pojačava komparativ.
+Replace “very tired” with a natural stronger phrase.|absolutely exhausted|much tired|very much exhausted|Traži jak pridev|Exhausted već znači veoma umoran.`.split('\n').map(line=>line.split('|'))
+for(let i=0;i<uniRows.length;i+=4){
+ const [title,note,prompt,sample]=uniRows[i],id=topics.length
+ const bank=uniRows.slice(i+1,i+4).map(([q,a,b,c,h,e])=>{
+  const item=[q,a,e]
+  mathChoices.set(item,[a,b,c])
+  mathHelp.set(item,h)
+  return item
+ })
+ englishUnits.set(id,{note,prompt,sample})
+ topics.push([1,uniEnglish,title,bank])
+}
+function englishPractice(id){
+ const {note,prompt,sample}=englishUnits.get(id)
+ return '<details class="panel" open><summary>Mini lekcija</summary><p>'+esc(note)+'</p></details>'+
+ '<details class="panel"><summary>Piši na engleskom · samoprovera</summary><label>'+esc(prompt)+'<textarea lang="en" rows="4" style="display:block;width:100%;font:inherit;box-sizing:border-box"></textarea></label>'+
+ '<details><summary>Uporedi sa primerom</summary><p>'+esc(sample)+'</p>Da li si odgovorio na sve delove zadatka? Proveri glagole i ključne izraze. Drugačija formulacija je u redu.</details></details>'
+}
+function uniExam(){
+ const ids=[...englishUnits.keys()]
+ start('uniExam',2,shuffle(ids.map(id=>shuffle(topics[id][3])[0])),false,ids)
+}
 
 home()
 </script></html>
