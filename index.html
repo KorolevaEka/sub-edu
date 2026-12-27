@@ -164,6 +164,29 @@ progress{width:100%;accent-color:#654eca;margin:18px 0}.card{width:100%;min-heig
 .textbook .fraction{line-height:1.32}.textbook .fraction>bdi{padding:.1em .23em}.textbook .rootSign>bdi{padding-top:.12em}
 .verdict .textbook{display:block;margin-top:8px}.question h2,.question>*{min-width:0}
 @media(max-width:520px){.textbook.typeset{font-size:1.1rem}.textbook .fraction{font-size:min(1em,4.6vw)}}
+.timeMap,.wordPictures{margin:18px 0;text-align:left}
+.timeMap summary,.wordPictures summary{cursor:pointer;font-weight:700;padding:10px 0}
+.timeGrid,.wordGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.timeGrid>*{font-size:14px;text-align:center;border-radius:12px;padding:9px 3px;overflow-wrap:anywhere;line-height:1.3}
+.timeGrid span{display:block;font-weight:450;margin-top:5px}
+.shade0{background:#e2efff;color:#174e83}.shade1{background:#dff5e9;color:#125b47}.shade2{background:#fff0d6;color:#89400c}
+.timeGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 3px currentColor}
+.timeExample{margin:12px 0;padding:16px;border-radius:15px;text-align:left}
+.timeExample p{color:inherit;margin:7px 0;font-size:1.1em}
+.timeExample p b{text-decoration:underline;text-underline-offset:3px}
+.wordGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+.wordGrid details,.unit .wordGrid details{background:#f4f2ff;border-radius:16px;padding:12px;margin:0;text-align:center}
+.wordGrid summary{list-style:none;font-weight:550;font-size:16px}
+.wordGrid summary span:first-child{display:block;font-size:36px;margin-bottom:8px}
+.wordGrid summary small{display:block;color:#544499;margin-top:8px}
+.wordGrid details[open] summary small{display:none}
+@media(max-width:540px){
+ .timeGrid{gap:4px}.timeGrid>*{font-size:clamp(11px,3vw,14px);padding:10px 2px}
+ .unit details.timeMap,.unit details.wordPictures{padding:0;background:transparent}
+ .wordGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wordGrid summary,.unit .wordGrid summary{font-size:14px;padding:4px 0}
+ .wordGrid details,.unit .wordGrid details{padding:8px}
+}
 </style>
 <header><nav><button class="logo" onclick="home()"><svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#7055df"/><path d="M9 12Q15 11 20 15Q25 11 31 12V28Q25 27 20 31Q15 27 9 28Z" fill="white"/><path d="M20 15V31" stroke="#7055df" stroke-width="2"/></svg>Učionica</button></nav></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pic-brain" viewBox="0 0 36 36"><path fill="#EA596E" d="M29.896 26.667c.003.283-.07.653-.146.958-.531 2.145-2.889 4.552-6.208 4.333-3.008-.198-5.458-1.642-5.458-3.667s2.444-3.667 5.458-3.667 6.335.018 6.354 2.043z"/><path fill="#DD2E44" d="M23.542 24.964c-1.619 0-5.314.448-6.162.448-1.498 0-2.713.94-2.713 2.1 0 .558.286 1.062.744 1.438 0 0 1.006 1.009 2.818.525.793-.212 2.083-1.786 4.354-2.036 1.131-.125 3.25.75 6.974.771.16-.344.193-.583.193-.583 0-2.027-3.194-2.663-6.208-2.663z"/><path fill="#F4ABBA" d="M29.75 27.625s2.184-.443 3.542-2.229c1.583-2.083 1.375-4.312 1.375-4.312 1.604-3-.5-5.813-.5-5.813C33.958 12.104 32 10.792 32 10.792c-1.271-3.021-4.083-3.833-4.083-3.833-2.208-2.583-6.125-2.5-6.125-2.5s-3.67-1.345-8.708.167c-.833.25-3.625.833-5.667 2.083C.981 10.649.494 16.793.584 17.792 1.083 23.375 5 24.375 7.5 24.958c.583 1.583 2.729 4.5 6.583 3.417 4.75-.833 6.75-2.25 7.917-2.25s4.417 1.25 7.75 1.5z"/><g fill="#EA596E"><path d="M17.737 18.648c2.328-1.255 3.59-1.138 4.704-1.037.354.032.689.057 1.028.055 1.984-.045 3.591-.881 4.302-1.69.182-.208.161-.523-.046-.706-.206-.182-.521-.163-.706.045-.548.624-1.899 1.313-3.573 1.351-.3.009-.601-.021-.913-.05-1.195-.111-2.679-.247-5.271 1.152-.665.359-1.577.492-2.565.592-2.197-3.171-.875-5.933-.497-6.591.037.002.073.014.111.014.4 0 .802-.098 1.166-.304.24-.136.325-.441.189-.681s-.441-.325-.681-.189c-.64.362-1.482.153-1.88-.467-.149-.233-.458-.301-.69-.151-.232.149-.3.458-.151.69.237.371.571.65.948.837-.521 1.058-1.51 3.84.372 6.951-1.324.13-2.65.317-3.688.986-.67.432-1.355 1.064-1.878 1.791-.629-.108-2.932-.675-3.334-3.231.25-.194.452-.45.577-.766.102-.257-.024-.547-.281-.649s-.547.024-.649.281c-.089.225-.25.389-.454.461-.202.072-.431.048-.643-.07-.243-.135-.546-.046-.68.194-.134.241-.047.546.194.68.284.158.588.238.89.238.037 0 .072-.017.109-.019.476 2.413 2.383 3.473 3.732 3.794-.176.388-.295.788-.331 1.192-.024.274.179.518.454.542l.045.002c.256 0 .475-.195.498-.456.108-1.213 1.265-2.48 2.293-3.145.964-.621 2.375-.752 3.741-.879 1.325-.121 2.577-.237 3.558-.767zm12.866-1.504c-.131.242-.041.546.2.677.076.042.159.062.24.062.176 0 .347-.093.438-.259.019-.034 1.842-3.449-1.571-5.744-.228-.152-.539-.093-.694.136-.154.229-.093.54.136.694 2.644 1.778 1.309 4.326 1.251 4.434zM9.876 9.07c.156 0 .309-.072.406-.208 1.45-2.017 3.458-1.327 3.543-1.295.259.094.544-.038.64-.296.096-.259-.036-.546-.295-.642-.96-.356-3.177-.468-4.7 1.65-.161.223-.11.536.114.697.089.064.191.094.292.094zm13.072-1.888c2.225-.181 3.237 1.432 3.283 1.508.094.158.26.246.431.246.086 0 .174-.022.253-.069.238-.14.318-.446.179-.684-.054-.091-1.34-2.218-4.224-1.998-.275.021-.48.262-.459.538.022.275.271.484.537.459zm9.15 14.611c-.246-.014-.517.181-.539.457-.002.018-.161 1.719-1.91 2.294-.262.086-.405.368-.318.631.068.21.265.344.475.344.052 0 .104-.008.156-.025 2.372-.778 2.586-3.064 2.594-3.161.021-.276-.183-.518-.458-.54z"/><path d="M7.347 16.934c-.072.267.086.541.353.613.043.012.087.017.13.017.221 0 .422-.147.482-.37.19-.711.927-1.167 1.652-1.014.271.055.535-.116.592-.387.057-.27-.116-.535-.387-.592-.426-.09-.854-.048-1.248.086-1.166-1.994-.939-3.96-.936-3.981.036-.273-.156-.524-.429-.562-.272-.033-.524.154-.562.427-.013.097-.28 2.316 1.063 4.614-.334.301-.588.694-.71 1.149zm11.179-2.47c.407-.377 1.06-.37 1.455.015.098.094.223.141.349.141.131 0 .261-.051.358-.152.192-.198.188-.515-.01-.707-.23-.223-.505-.372-.797-.465.296-1.016.179-1.467-.096-2.312-.048-.147-.101-.311-.157-.498l-.03-.1c-.364-1.208-.605-2.005.087-3.13.145-.235.071-.543-.164-.688-.231-.144-.542-.073-.688.164-.928 1.508-.587 2.637-.192 3.944l.03.1c.059.194.113.364.163.517.247.761.322 1.016.02 1.936-.369.069-.722.236-1.01.504-.202.188-.213.505-.025.707.189.202.506.212.707.024zm6.365-2.985c.291 0 .585-.061.859-.191.25-.118.357-.416.239-.666-.117-.25-.419-.354-.665-.239-.502.236-1.121.031-1.384-.457-.131-.244-.436-.333-.677-.205-.243.13-.335.434-.204.677.18.336.448.601.76.785-.537 1.305-.232 2.691.017 3.426.07.209.265.34.474.34.053 0 .106-.008.16-.026.262-.088.402-.372.313-.633-.168-.498-.494-1.756-.002-2.826.038.002.073.015.11.015zm4.797 9.429c-.019-.275-.257-.492-.531-.467-1.014.072-1.878-.697-1.947-1.703-.02-.275-.265-.48-.533-.465-.275.019-.483.258-.465.533.041.59.266 1.122.608 1.555-.804.946-1.857 1.215-2.444 1.284-.519.062-.973.009-1.498-.053-.481-.055-1.025-.118-1.698-.098l-.005.001c-.02-.286-.088-.703-.305-1.05-.146-.233-.455-.304-.689-.158-.233.146-.305.455-.158.689.134.215.159.558.159.725-.504.181-.94.447-1.334.704-.704.458-1.259.82-2.094.632-.756-.173-1.513-.208-2.155-.118-.1-.251-.258-.551-.502-.782-.201-.19-.517-.182-.707.02-.189.2-.181.517.02.707.086.081.154.199.209.317-1.103.454-1.656 1.213-1.682 1.25-.16.224-.107.533.115.694.088.063.19.094.292.094.155 0 .308-.071.406-.205.005-.008.554-.743 1.637-1.04.56-.154 1.363-.141 2.146.037.219.05.422.067.619.07.093.218.129.477.134.573.016.266.236.472.499.472l.027-.001c.275-.015.486-.248.473-.523-.003-.05-.023-.346-.13-.686.461-.167.862-.428 1.239-.673.572-.373 1.113-.726 1.82-.749.592-.021 1.08.036 1.551.091.474.055.94.091 1.454.061.091.253.084.591.07.704-.033.273.16.523.434.559.021.003.042.004.063.004.247 0 .462-.183.495-.435.008-.062.059-.512-.059-.981.718-.193 1.608-.612 2.345-1.471.431.264.934.419 1.469.419.062 0 .125-.002.187-.006.275-.018.483-.255.465-.531z"/></g></symbol>
@@ -3433,7 +3456,7 @@ function attachTranslation(extra){
   panel.lang=index<0?'sr-Latn':lang
   const walker=document.createTreeWalker(panel,NodeFilter.SHOW_TEXT)
   for(let n=walker.nextNode();n;n=walker.nextNode()){
-   if(n.parentElement.closest('svg,.typeset'))continue
+   if(n.parentElement.closest('svg,.typeset,.timeMap,.wordPictures,.timeExample'))continue
    if(!originals.has(n))originals.set(n,n.data)
    const source=originals.get(n)
    const value=index<0?source:source.replace(/\S(?:[\s\S]*\S)?/,s=>{
@@ -4247,7 +4270,7 @@ function unitMenu(id){
 }
 function overview(id){
  const rows=studioRows.get(id)
- show(back('topic('+id+')',topics[id][2])+'<section class="panel play unit"><h2>'+esc(topics[id][2])+'</h2><p>'+labels[2]+'</p>'+rows.map(([a,b,c])=>'<details><summary>'+esc(a)+'</summary><p>'+esc(b)+'</p><p>'+esc(c)+'</p></details>').join('')+'<button onclick="rally('+id+')">'+labels[12]+'</button></section>')
+ show(back('topic('+id+')',topics[id][2])+'<section class="panel play unit"><h2>'+esc(topics[id][2])+'</h2><p>'+labels[2]+'</p>'+(topics[id][1]===uniEnglish?lessonVisuals(topics[id][2]):'')+rows.map(([a,b,c])=>'<details><summary>'+esc(a)+'</summary><p>'+esc(b)+'</p><p>'+esc(c)+'</p></details>').join('')+'<button onclick="rally('+id+')">'+labels[12]+'</button></section>')
 }
 function explainUnit(id,oral=false){
  const u=courses.get(id),math=!!u.generate,q=topics[id][3][0]
@@ -4257,7 +4280,7 @@ function explainUnit(id,oral=false){
  show(back('topic('+id+')',u.title)+'<section class="panel play unit"><small>'+labels[oral?1:0]+'</small>'+cue(q)+'<h2>'+esc(u.title)+'</h2>'+
  (oral?'<p>'+labels[math?26:2]+'</p>'+(math?'<p>'+esc(u.generate(3,4)[0])+'</p>':u.headers.slice(1).map(x=>'<p>'+esc(x)+'</p>').join(''))+'<details><summary>'+labels[3]+'</summary>'+sample+'</details>':
  math?sample:'<p>'+labels[4]+'</p>'+u.fields.slice(1).map((x,i)=>'<details '+(!i?'open':'')+'><summary>'+esc(u.headers[i+1])+'</summary><p>'+esc(x)+'</p></details>').join(''))+
- (oral?'':'<p>'+esc(u.bridge)+'</p>'+grammarForm(u))+more+'<button onclick="experience('+id+')">'+(math?labels[8]:labels[12])+'</button></section>')
+ (!oral&&topics[id][1]===uniEnglish?lessonVisuals(u.title):'')+(oral?'':'<p>'+esc(u.bridge)+'</p>'+grammarForm(u))+more+'<button onclick="experience('+id+')">'+(math?labels[8]:labels[12])+'</button></section>')
  listenGap(u)
 }
 function calculationSample(u,a,b){
@@ -4700,7 +4723,7 @@ function meaning(i,value){
 function reading(i,write=false){
  const [title,story,rule,prompt,answer,groups,hint,gap,key]=readings[i],u=enLabels
  const exit='school(0,'+subjectId(0,'Engleski jezik')+')'
- show(back(exit,'Engleski jezik')+'<section class="panel play"><small>'+u[0]+'</small><h2>'+title+'</h2><p lang="en">'+story+'</p><details '+(write?'':'open')+'><summary>'+u[1]+'</summary><p>'+rule+'</p></details><h3>'+u[write?3:2]+'</h3><label>'+esc(write?prompt:gap)+'<textarea lang="en" rows="'+(write?4:1)+'" style="width:100%;font:inherit;padding:12px;border-radius:12px" maxlength="800"></textarea></label>'+hintBox(write?hint:rule)+(write?'<small>'+u[10]+'</small>':'')+'<button class="dark" id="check" disabled>'+u[4]+'</button><button id="sample">'+u[12]+'</button><div role="status" id="response"></div></section>')
+ show(back(exit,'Engleski jezik')+'<section class="panel play"><small>'+u[0]+'</small><h2>'+title+'</h2><p lang="en">'+story+'</p>'+wordPictures(title,false)+'<details '+(write?'':'open')+'><summary>'+u[1]+'</summary><p>'+rule+'</p></details><h3>'+u[write?3:2]+'</h3><label>'+esc(write?prompt:gap)+'<textarea lang="en" rows="'+(write?4:1)+'" style="width:100%;font:inherit;padding:12px;border-radius:12px" maxlength="800"></textarea></label>'+hintBox(write?hint:rule)+(write?'<small>'+u[10]+'</small>':'')+'<button class="dark" id="check" disabled>'+u[4]+'</button><button id="sample">'+u[12]+'</button><div role="status" id="response"></div></section>')
  const input=app.querySelector('textarea'),check=app.querySelector('#check'),box=app.querySelector('#response')
  input.oninput=()=>{check.disabled=!input.value.trim();box.replaceChildren()}
  function reply(sample){
@@ -4964,10 +4987,146 @@ function toggleSpeech(button){
   out.textContent=seconds+' s'+(seconds>=60?' · Vreme za zaključak':'')
  },250)
 }
+const timeFocus={
+ 'Present Perfect Tense':[7,0],'Past Perfect Simple':[6,0],
+ 'Expressing Future':[2,4,1],'Revision of the Future Tenses':[5,8,2],
+ 'Storytelling':[3,0,6],'Adverbial Clauses':[1,2],
+ 'Conditionals — Zero and First':[1,2],'Conditionals — Second Conditional':[0],'Second conditional':[0],'Third Conditional':[6],
+ 'The Passive Voice':[0,1,2],'Reported Statements':[0,6],
+ 'Reported Questions':[0,6],'Course Revision':[7,6,8]
+}
+// Row = aspect, column = time. Keep the same subject and verb across the grid.
+const periods=['Past','Present','Future']
+const aspects=['Simple','Continuous','Perfect','Perfect Continuous']
+const timeForms=[
+ ['V2','wrote','a page yesterday.','Završena radnja u određenom trenutku.'],
+ ['V1 (+ s/es za he, she, it)','write','a page every day.','Navika koja se ponavlja.'],
+ ['will + V1','will write','a page tomorrow.','Odluka ili predviđanje.'],
+ ['was/were + V-ing','was writing','at eight yesterday.','Pisanje je bilo u toku u osam.'],
+ ['am/is/are + V-ing','am writing','right now.','Pisanje je sada u toku.'],
+ ['will be + V-ing','will be writing','at eight tomorrow.','Radnja će biti u toku u osam.'],
+ ['had + V3','had written','a page before class began.','Stranica je bila gotova pre početka časa.'],
+ ['have/has + V3','have written','three pages so far.','Rezultat do sada su tri stranice.'],
+ ['will have + V3','will have written','three pages by noon tomorrow.','Rezultat do sutrašnjeg roka.'],
+ ['had been + V-ing','had been writing','for an hour when class began.','Trajanje do početka časa u prošlosti.'],
+ ['have/has been + V-ing','have been writing','for an hour now.','Pišem već sat vremena i još pišem.'],
+ ['will have been + V-ing','will have been writing','for an hour by noon tomorrow.','Sutra u podne navršiće se sat pisanja.']
+]
+function timeDiagram(i){
+ const col=i%3,row=Math.floor(i/3),x=[82,210,338][col]
+ const ink=['#225d96','#116851','#99480c'][col]
+ const point=a=>'<circle cx="'+a+'" cy="35" r="6" fill="'+ink+'"/>'
+ const bar=(a,b)=>'<path d="M'+a+' 35 H'+b+'" stroke="'+ink+'" stroke-width="9" stroke-linecap="round"/>'
+ const event=row===0?(col===1?[158,184,210,236,262].map(point).join(''):point(x)):
+ row===1?bar(x-44,x+44):
+ (row===2?point(x-52)+'<path d="M'+(x-52)+' 35 q26 -32 52 0" fill="none" stroke="'+ink+'" stroke-width="3"/>':bar(x-58,x))+
+ '<path d="M'+x+' 21v28" stroke="'+ink+'" stroke-width="4"/>'
+ return '<svg viewBox="0 0 420 75" aria-hidden="true" style="width:100%;display:block"><path d="M10 35H409l-7 -5m7 5l-7 5" stroke="#7d899a" fill="none" stroke-width="2"/><path d="M210 3V50" stroke="#394359" stroke-dasharray="3 3" stroke-width="2"/>'+event+
+ '<g text-anchor="middle" fill="#30394b" font-size="16"><text x="82" y="69">Past</text><text x="210" y="69">Now</text><text x="338" y="69">Future</text></g></svg>'
+}
+function timeName(i){return periods[i%3]+' '+aspects[Math.floor(i/3)]}
+function timeExample(i){
+ const [formula,verb,end,meaning]=timeForms[i]
+ return '<div class="timeExample shade'+i%3+'"><b>'+timeName(i)+'</b>'+timeDiagram(i)+
+ '<strong>S + '+formula+'</strong><p lang="en">I <b>'+verb+'</b> '+end+'</p>'+meaning+'</div>'
+}
+function selectTime(button,i){
+ const box=button.closest('.timeMap')
+ box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ box.querySelector('.timeRead').innerHTML=timeExample(i)
+}
+function timeMap(title){
+ const focus=timeFocus[title]||[]
+ const active=focus[0]??1
+ return '<details class="timeMap" '+(focus.length?'open':'')+'><summary>Mapa vremena · 12 oblika</summary>'+
+ (focus.length?'<p>U lekciji · '+focus.map(timeName).join(' · ')+'</p>':'')+
+ '<div class="timeGrid">'+periods.map((t,c)=>'<b class="shade'+c+'">'+t+'</b>').join('')+
+ timeForms.map((f,i)=>'<button type="button" class="shade'+i%3+'" aria-label="'+timeName(i)+'" aria-pressed="'+(i===active)+'" onclick="selectTime(this,'+i+')">'+aspects[Math.floor(i/3)]+'<span>'+f[1]+'</span></button>').join('')+'</div>'+
+ '<div class="timeRead" aria-live="polite">'+timeExample(active)+'</div>'+
+ '<small>S = subjekat · V1 write · V2 wrote · V3 written · V-ing writing</small>'+
+ '<p><small>Tačka označava događaj, traka trajanje, a uspravna puna crta trenutak do kojeg posmatramo radnju.</small></p>'+
+ (focus.length>1?'<details><summary>Uporedi oblike iz lekcije</summary>'+focus.map(timeExample).join('')+'</details>':'')+
+ (title==='Expressing Future'?'<p>Plan · I <b>am going to write</b> tonight. Dogovor · I <b>am meeting</b> my editor tomorrow. Raspored · The class <b>starts</b> at nine.</p>':'')+
+ (title.includes('Second conditional')||title.includes('Second Conditional')?'<p>U uslovu Past Simple označava zamišljenu sadašnjost. If I <b>had</b> wings, I <b>would fly</b>. Primer na mapi prikazuje uobičajenu prošlu radnju.</p>':'')+
+ (title==='Third Conditional'?'<p>If I <b>had written</b> earlier, I <b>would have finished</b> on time. Na mapi je oblik iz uslova.</p>':'')+
+ (title==='The Passive Voice'?'<p>Mapa prikazuje aktiv. Pasiv iste radnje · A page <b>was written</b> yesterday.</p>':'')+'</details>'
+}
+Object.assign(timeFocus,{
+ 'Grammar · prepoznaj konstrukciju':[0,1,2],'Sequence of tenses · prenošenje iz prošlosti':[0,1,6],
+ 'Reported statements':[0,1],'Reported questions':[0,1],'Time shifts':[0,6],
+ 'Zero conditional':[1],'First conditional':[1,2],'Unless':[1,2],
+ 'Third conditional':[6],'Present simple passive':[1],'Past simple passive':[0],
+ 'Future passive':[2],'Present perfect passive':[7],
+ 'Present simple → past simple':[1,0],'Present continuous → past continuous':[4,3],
+ 'Present perfect → past perfect':[7,6],'Future in the past':[2]
+})
+const transformations={
+ 'Present simple passive':['I write a page every day.','A page is written every day.'],
+ 'Past simple passive':['I wrote a page.','A page was written.'],
+ 'Future passive':['I will write a page.','A page will be written.'],
+ 'Present perfect passive':['I have written a page.','A page has been written.'],
+ 'Modal passive':['I can print the poster.','The poster can be printed.'],
+ 'Present simple → past simple':['“I write.”','She said she wrote.'],
+ 'Present continuous → past continuous':['“I am writing.”','She said she was writing.'],
+ 'Present perfect → past perfect':['“I have written.”','She said she had written.'],
+ 'Future in the past':['“I will write.”','She said she would write.'],
+ 'Can → could':['“I can write.”','She said she could write.'],
+ 'Reported requests':['“Please wait.”','She asked me to wait.'],
+ 'Reported commands':['“Don’t run!”','She told me not to run.'],
+ 'Reported questions':['“Where do you live?”','She asked where I lived.'],
+ 'Reported statements':['“I live here.”','She said she lived there.'],
+ 'Time shifts':['“I’ll call tomorrow.”','She said she would call the next day.'],
+ 'Zero conditional':['If ice gets warm enough,','it melts.'],
+ 'First conditional':['If it rains,','we will stay home.'],
+ 'Second conditional':['If I had wings,','I would fly.'],
+ 'Third conditional':['If I had left earlier,','I would have caught the bus.'],
+ 'Unless':['Unless you hurry, you’ll be late.','If you don’t hurry, you’ll be late.']
+}
+const pictureWords={
+ 'Reading · reči iz naslova':'💡|invention|pronalazak|изобретение|A new device is an ___.;🍽️|luncheon|ručak|обед|We attended a formal ___ at noon.;🎨|art|umetnost|искусство|Painting is a form of ___.;🚬|smoker|pušač|курильщик|A person who smokes is a ___.',
+ 'Art is the greatest thing in the world':'🌗|shadows|senke|тени|Dark ___ covered the doors.;🎭|mood|raspoloženje|настроение|Colour changes the ___ of a painting.',
+ 'Bike for a better city':'🚲|bike racks|stalci za bicikle|велопарковки|We lock our bikes at the ___.;🚗|lift|prevoz|подвоз|Can you give me a ___ to school?',
+ 'Smokers and smoking':'🖼️|poster|plakat|плакат|The club designed a ___ for the wall.;🚪|hallway|hodnik|коридор|We met in the ___ outside our classroom.',
+ 'My father':'🛠️|repair|popraviti|починить|Dad can ___ broken clocks.;🔍|fault|kvar|неисправность|Find the ___ before you fix it.',
+ 'I never have anything for luncheon':'🥪|sandwich|sendvič|сэндвич|I put cheese between two slices of bread to make a ___.;🍎|snack|užina|перекус|I had a small ___ between meals.',
+ 'The spirit of invention':'🫙|jar|tegla|банка|Nina used a glass ___ with a lid.;💡|lamp|lampa|лампа|Turn on the ___ so we can read.',
+ 'Names':'🪪|surname|prezime|фамилия|My first name is Mia and my ___ is Ilić.;🏷️|nickname|nadimak|прозвище|Everyone calls me Jo. It’s my ___.',
+ 'Vocabulary — Education':'🎓|degree|diploma|диплом|I earned a ___ in design.;💰|scholarship|stipendija|стипендия|A ___ helped pay my tuition.;📑|syllabus|plan predmeta|программа курса|Check the ___ for weekly topics.',
+ 'Work':'📅|deadline|rok|крайний срок|Friday is the ___ for applications.;💼|job|radno mesto|должность|I got a new ___ at a studio.;👥|colleague|kolega|коллега|We work together. He is my ___.',
+ 'Achievements':'🏆|achievement|postignuće|достижение|Winning was my proudest ___.;🎯|goal|cilj|цель|My ___ is to finish the race.',
+ 'Resume Writing':'📄|résumé|radna biografija|резюме|I sent my ___ with my application.;🧰|skills|veštine|навыки|List your technical ___ here.',
+ 'Job Interviews':'🤝|interview|razgovor za posao|собеседование|They invited me to a job ___.;🙋|candidate|kandidat|кандидат|Each ___ answered the same questions.',
+ 'Bravery':'🦁|courage|hrabrost|смелость|It took ___ to admit my mistake.;📣|speak up|izneti mišljenje|высказаться|If you see a problem, please ___.',
+ 'Tourism Words and Phrases':'🎟️|admission|ulaz|вход|How much is ___ to the museum?;🧭|guided tour|obilazak sa vodičem|экскурсия с гидом|A local expert led our ___.;🧳|luggage|prtljag|багаж|Where can I leave my ___?',
+ 'Travel':'🚆|journey|putovanje|путь|The train ___ took three hours.;🚌|day trip|jednodnevni izlet|однодневная поездка|We went on a ___ and returned that evening.;🛬🏃🛫|connection|presedanje|стыковка|My first flight was late, so I missed my ___.',
+ 'Toys of the Future':'🤖|prototype|probni model|прототип|We built a ___ to test our idea.;🎙️|voice-controlled|na glasovne komande|с голосовым управлением|The ___ car stops when I say “stop”.',
+ 'Myths in Fitness':'🔎|evidence|dokazi|доказательства|What ___ supports this claim?;💬|claim|tvrdnja|утверждение|Can you prove that ___?',
+ 'Waste, Spend, Save':'🐷|save|uštedeti|сэкономить|I put money aside to ___ for a trip.;🛍️|spend|potrošiti|тратить|How much do you ___ on food?;🚰|waste|rasipati|расходовать зря|Turn off the tap. Don’t ___ water.',
+ 'Bestsellers':'📚|bestseller|bestseler|бестселлер|The book sold millions and became a ___.;🗺️|setting|mesto i vreme radnje|место и время действия|Paris in 1920 is the novel’s ___.',
+ 'Celebrities':'⭐|famous|poznat|знаменитый|She is ___ for her songs.;🗣️|rumour|glasina|слух|Nobody has confirmed the ___.',
+ 'Netflixization of Academia':'▶️|on demand|na zahtev|по запросу|Watch the lecture ___ whenever you like.;📺|binge-watching|gledanje više epizoda zaredom|просмотр запоем|Watching six episodes in a row is ___.',
+ 'Happiness':'😊|happiness|sreća|счастье|Small things bring me ___.;💐|cheer|oraspoložiti|развеселить|These flowers will ___ her up.',
+ 'Revise, Reuse, Recycle':'✏️|revise|doraditi|доработать|I need to ___ my draft.;🔁|reuse|ponovo upotrebiti|использовать повторно|Wash the bottle and ___ it.;♻️|recycle|reciklirati|переработать|We ___ paper to make new paper.',
+ 'Losing Weight':'👖|loose|širok|свободный|These jeans are too ___ around the waist.;🔑|lose|izgubiti|потерять|Don’t ___ your keys.',
+ 'New Year’s Resolutions':'🗓️|resolution|odluka|новогоднее обещание|My New Year’s ___ is to read more.;📈|progress|napredak|прогресс|I track my ___ every week.'
+}
+function wordPictures(title,expanded=true){
+ if(!pictureWords[title])return ''
+ return '<details class="wordPictures" '+(expanded?'open':'')+'><summary>Reči u slikama</summary><p>Pogledaj sliku, dopuni rečenicu naglas i otvori odgovor.</p><div class="wordGrid">'+
+ pictureWords[title].split(';').map(entry=>{
+  const [icon,word,sr,ru,line]=entry.split('|')
+  return '<details><summary><span aria-hidden="true">'+icon+'</span><span lang="en">'+esc(line)+'</span><small>Proveri odgovor</small></summary><b lang="en">'+esc(word)+'</b><br>'+esc(sr)+'<br><small lang="ru">'+esc(ru)+'</small></details>'
+ }).join('')+'</div></details>'
+}
+function lessonVisuals(title){
+ const pair=transformations[title]
+ return (pair?'<div class="timeExample shade1" lang="en">'+esc(pair[0])+' <b>→</b> '+esc(pair[1])+'</div>':'')+wordPictures(title)+timeMap(title)
+}
+
 function englishPractice(id){
  const {note,prompt,sample}=englishUnits.get(id)
  const oral=topics[id][2].includes('Oral Presentations')
- return '<details class="panel" open><summary>Mini lekcija</summary><p>'+esc(note)+'</p></details>'+
+ return '<details class="panel" open><summary>Mini lekcija</summary><p>'+esc(note)+'</p>'+lessonVisuals(topics[id][2])+'</details>'+
  (oral?oralPractice(id):'')+'<details class="panel"'+(oral?' open':'')+'><summary>'+(oral?'Zadatak i beleške':'Piši na engleskom · samoprovera')+'</summary><label>'+esc(prompt)+'<textarea lang="en" rows="4" style="display:block;width:100%;font:inherit;box-sizing:border-box"></textarea></label>'+
  '<details><summary>Uporedi sa primerom</summary><p>'+esc(sample)+'</p>Da li si odgovorio na sve delove zadatka? Proveri glagole i ključne izraze. Drugačija formulacija je u redu.</details></details>'
 }
