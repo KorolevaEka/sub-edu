@@ -2883,7 +2883,7 @@ function school(s,subject){
  const subjects=[...new Set(ids.map(i=>topics[i][1]))]
  const selected=subjects[subject]
  show((selected?back('school('+s+')',names[s]):back('home()'))+heading(s,selected)+
- (s===1&&selected===uniEnglish?illustrated('Zajednički ispit · English','16 pitanja · po jedno iz svake teme'+(state.scores.uniExam?' · Rezultat '+state.scores.uniExam:''),'uniExam()',['trophy','pen',0]):'')+
+ (s===1&&selected===uniEnglish?illustrated('Zajednički ispit · English',englishUnits.size+' pitanja · po jedno iz svake teme'+englishScore('uniExam',englishUnits.size),'uniExam()',['trophy','pen',0])+illustrated('Brza provera','10 nasumičnih tema'+englishScore('uniQuick',10),'uniExam(true)',['books','lens',2]):'')+
  (s===0?studioMenu(selected,ids):'')+
  (s===1&&selected===mathName?illustrated('Formule i primeri','Pregled formula i izvori za učenje','formulaBook()',['books','lens',2])+illustrated('Zajednički ispit · Matematika','15 pitanja · po 3 iz svake teme','mathExam()',['trophy','pen',0]):'')+
  (s===1&&selected===mgName?illustrated('Teorija · MG120','32 zadatka · po 4 iz svake lekcije','theory()',['books','puzzle',0])+illustrated('Osnovni pojmovi','Pretraga i sažeci svih osam lekcija','glossary()',['books','lens',0])+illustrated('Zajednički ispit · MG120','24 pitanja · po 3 iz svake lekcije','exam(true)',['trophy','memo',1]):'')+
@@ -3329,7 +3329,7 @@ function start(id,mode,items,instant=true,block=null,isRetry=false){
  const subjectName=block?topics[block[0]][1]:math?mathName:business?mgName:'Psihologija'
  const lesson=lessons[id-firstLesson],cases=guide[id-firstLesson]?.[2]
  const scenarios=items===cases&&!!cases
- const exit=mixed?'school('+Number(business||id==='uniExam')+','+subjectId(Number(business||id==='uniExam'),subjectName)+')':'topic('+id+')'
+ const exit=mixed?'school('+Number(business||block&&topics[block[0]][0]===1)+','+subjectId(Number(business||block&&topics[block[0]][0]===1),subjectName)+')':'topic('+id+')'
  const all=mixed?lessons.flatMap(l=>l.questions):topics[id][3],qs=items||shuffle(all),wrong=[]
  if(lesson&&!items&&mode!==2){
  const miss=pathFor(id).miss
@@ -4786,7 +4786,139 @@ Which phrase signals the final outcome?|In the end|Once upon a time|Meanwhile|Ra
 Intensifying Adverbs|Very i extremely pojačavaju stepenujuće prideve kao cold. Uz jake prideve kao freezing često koristimo absolutely. Really može uz obe grupe. Za komparativ koristi much ili far.|Make “It was cold and the trip was better” more emphatic.|It was absolutely freezing, and the trip was much better.
 Choose the usual pairing. The film was ___ amazing.|absolutely|very much|much|Amazing već izražava snažan utisak|Absolutely amazing je uobičajen spoj.
 This version is ___ faster than the old one.|much|very|absolutely|Faster je komparativ|Much pojačava komparativ.
-Replace “very tired” with a natural stronger phrase.|absolutely exhausted|much tired|very much exhausted|Traži jak pridev|Exhausted već znači veoma umoran.`.split('\n').map(line=>line.split('|'))
+Replace “very tired” with a natural stronger phrase.|absolutely exhausted|much tired|very much exhausted|Traži jak pridev|Exhausted već znači veoma umoran.
+Conditionals — Zero and First|Zero conditional opisuje pravilo (if + present, present), first realnu mogućnost (if + present, will + glagol).|Give a general rule and a plan for tomorrow.|If water freezes, it expands. If it freezes tonight, I’ll check the pipes tomorrow.
+General rule. If you heat ice enough, it ___.|melts|would melt|melted|Opšta pojava|Oba dela pravila koriste present simple.
+If it ___ tomorrow, we’ll stay in.|rains|will rain|rained|Realna mogućnost|Posle if za realan uslov ide present simple.
+If we leave now, we ___ catch the train. Use the first conditional.|will|would|had|Realna buduća posledica|Will + osnovni oblik izražava očekivani ishod.
+Conditionals — Second Conditional|If + past simple, would + glagol opisuje zamišljenu sadašnjost ili malo verovatnu budućnost. If I lived nearby, I would walk. Prošli oblik ovde označava udaljenost od stvarnosti.|Imagine studying in another country. Give a condition and a result.|If I studied in Italy, I would practise Italian every day.
+If I had wings, I ___ fly to class.|would|will|am|Zamišljena situacija|Had ovde izražava nestvaran uslov u sadašnjosti.
+If she ___ more time, she would join us.|had|has|will have|Drugi kondicional|Past simple u uslovu odgovara izrazu would join.
+“If I lived closer, I would cycle.” What does the speaker suggest?|I live too far away now.|I moved closer yesterday.|I cycle every day.|Uporedi zamišljeno sa stvarnim|Govornik zamišlja drugačiju sadašnju udaljenost.
+Tourism Words and Phrases|A guided tour je obilazak sa vodičem. Admission je ulaz, a fee naknada. Included znači uračunato, extra se doplaćuje.|Ask about a museum tour and its price.|When does the guided tour start? Is admission included?
+Which option includes a person explaining the sights?|a guided tour|a city map|a single room|Ko objašnjava znamenitosti?|A guide vodi grupu.
+“Breakfast is included.” What do you pay for breakfast on top of the rate?|Nothing extra|A booking fee|Half the price|Pogledaj included|Doručak je već u ceni.
+Ask about the cost of entering a gallery.|How much is admission?|What time do you close?|Can I take photos?|Cena ulaza|Admission se odnosi na ulazak.
+Linking Words for Contrast|Although uvodi rečenicu, despite imeničku grupu ili -ing oblik. However može da poveže dve zasebne rečenice. Whereas direktno poredi dve činjenice.|Express the same contrast with although and despite.|Although it rained, we walked. Despite the rain, we walked.
+___ the delay, we arrived on time.|Despite|Although|Whereas|Sledi imenica|Despite može neposredno ispred the delay.
+___ it was late, we kept working.|Although|Despite|In spite of|Sledi puna rečenica|It was late ima subjekat i glagol.
+It was cheap. ___, it broke after a day.|However|Because|Although|Nova rečenica uvodi obrt|However ovde stoji na početku sa zarezom.
+Comparison/Contrast Paragraphs|U uvodu imenuj oba predmeta i kriterijum. Poredi ih po istoj osobini, dodaj konkretan primer i zaključi šta razlika znači za čitaoca.|Compare online and campus classes in three sentences using one criterion.|Both formats offer feedback. In class I get an immediate reply, whereas online I sometimes wait a day. Campus classes suit me when I need quick help.
+Which opening sets a shared criterion?|Buses and trains differ in cost.|Trains are popular.|I travelled yesterday.|Dva predmeta i jedna osobina|Cost daje osnov za poređenje.
+“The bus costs €5.” Add a parallel detail.|The train costs €9.|The train is blue.|The train has Wi-Fi.|Zadrži kriterijum|Obe rečenice sada porede cenu.
+Bus €5, train €9. Which conclusion follows?|The bus suits a tighter budget.|The train is faster.|The bus is safer.|Osloni se na podatke|Iz cena možemo zaključiti samo o trošku.
+Modal Verbs|Can opisuje sposobnost, might mogućnost, must obavezu. Mustn’t označava zabranu, don’t have to odsustvo obaveze. Posle modala ide osnovni oblik.|Write one rule and one optional activity.|You must wear a badge. You don’t have to attend lunch.
+Photos are forbidden. You ___ take photos.|mustn’t|don’t have to|might|Zabrana|Mustn’t znači da nešto nije dozvoljeno.
+Attendance is optional. You ___ come.|don’t have to|must|mustn’t|Postoji izbor|Don’t have to ostavlja izbor.
+She can ___ three languages.|speak|speaks|to speak|Oblik posle can|Can traži glagol bez to.
+Polite Requests|Could you + glagol traži uslugu. Would you mind + -ing pita da li nekome nešto smeta. May I traži dozvolu za sopstvenu radnju.|Ask to borrow a charger in two polite ways.|Could you lend me your charger? May I borrow your charger?
+Would you mind ___ the window?|closing|close|to close|Šta ide posle mind?|Mind se vezuje sa -ing oblikom.
+Could you ___ this form, please?|check|checking|to check|Modalni glagol|Posle could you ide osnovni oblik.
+Ask permission to leave early yourself.|May I leave early?|Could you leave early?|When did you leave?|Ko odlazi?|May I traži dozvolu za govornika.
+Toys of the Future|A prototype je probni model. Voice-controlled znači da se uređajem upravlja glasom. Razlikuj postojeću funkciju (can) i moguću buduću (might).|Pitch a toy with one current and one possible future feature.|Our robot can follow a line. One day it might recognise a child’s voice.
+A working model used for early tests is a ___.|prototype|receipt|warranty|Probna verzija|Prototype služi za ispitivanje ideje.
+Which toy responds to spoken instructions?|a voice-controlled car|a wind-up car with no sensors|a wooden block|Izgovorena naredba|Voice označava glas.
+Which prediction shows uncertainty?|It might learn new games.|It definitely will learn.|It already learns.|Mogućnost|Might ostavlja mogućnost da se to ne desi.
+Verbs with Two Objects|Give, send i show dopuštaju dva reda reči. Give Ana the key = give the key to Ana. Buy Ana lunch = buy lunch for Ana. Uz explain koristimo explain something to someone.|Rewrite “I sent Tom the file” and “I bought Mia a book” with prepositions.|I sent the file to Tom. I bought a book for Mia.
+Show the photo ___ Leo.|to|for to|at|Primalac|Show something to someone označava kome pokazuješ.
+I bought a gift ___ my sister.|for|of|from to|Kome je poklon namenjen?|Buy something for someone označava korisnika.
+Which sentence is standard English?|Explain the rule to me.|Explain me the rule.|Explain to the rule me.|Explain ima poseban obrazac|Sadržaj stoji odmah iza explain.
+Myths in Fitness|Myth je raširena, neutemeljena tvrdnja. Claim je tvrdnja, evidence dokaz. Reči always i never traže posebno jake dokaze. Razlikuj lični primer od zaključka o svima.|Challenge “Everyone enjoys running” with a counterexample.|My friend prefers swimming and dislikes running, so the claim does not hold for everyone.
+Which word makes “Stretching always feels good” absolute?|always|stretching|feels|Učestalost|Always isključuje izuzetke.
+Which is a personal observation?|I enjoyed my first class.|Everyone loves this class.|Nobody ever quits.|Iskustvo jedne osobe|I ograničava izjavu na govornika.
+Ask someone to support a claim.|What evidence supports it?|Who designed the logo?|When does class start?|Traži osnov tvrdnje|Evidence znači dokaz.
+Waste, Spend, Save|Spend time doing something ili spend money on something opisuje utrošak. Waste podrazumeva uzaludan utrošak. Save znači uštedeti ili sačuvati.|Describe an expense and a way to save time.|I spent €5 on a ticket. Buying it online saved me ten minutes.
+I spent an hour ___ for my keys.|looking|look|to looking|Radnja posle spend time|Spend time prati -ing oblik.
+She spent €20 ___ books.|on|at|of|Predlog uz trošak|Spend money on nešto je ustaljen spoj.
+Which verb explicitly suggests a pointless use of time?|waste|spend|save|Negativna ocena|Waste nosi značenje uzaludnosti.
+Travel|Travel je opšti pojam za putovanje. Trip je pojedinačan odlazak, često sa povratkom. Journey naglašava put od tačke A do B. A connection je sledeći prevoz na presedanju.|Describe a trip and a problem on the way.|We took a day trip to Novi Sad. Our train was late and we missed our connection.
+We went on a day ___ to the coast.|trip|travel|luggage|Izlet|Day trip je jednodnevni izlet.
+What does “I missed my connection” mean at an airport?|My next flight left without me.|I lost my passport.|I forgot my suitcase.|Presedanje|Connection je naredni let u ovom kontekstu.
+Choose the uncountable term for travelling in general.|travel|trip|journey|Opšta aktivnost|Trip i journey su brojive imenice.
+Past Perfect Simple|Had + past participle označava radnju pre druge prošle radnje. Negacija je hadn’t + participle. U pitanju had ide ispred subjekta.|Explain why you could not enter a room using two past tenses.|I couldn’t enter because I had left my key at home.
+By the time we got there, the film ___ started.|had|has|is|Dve prošle radnje|Početak filma prethodi dolasku.
+She had already ___ the email.|written|wrote|write|Treći oblik|Write → wrote → written.
+“He had eaten when I arrived.” What happened first?|He ate.|I arrived.|We ate together.|Pronađi had + participle|Past perfect označava raniji događaj.
+Third Conditional|If + had + participle, would have + participle opisuje zamišljenu drugačiju prošlost. Could have govori o mogućem ishodu.|You missed the bus because you woke up late. Imagine a different outcome.|If I had woken up earlier, I would have caught the bus.
+If we ___ booked earlier, we would have paid less.|had|would|have|Uslov u prošlosti|If deo koristi past perfect.
+If I had known, I ___ have called.|would|will|had|Zamišljena posledica|Would have called opisuje neostvareni ishod.
+“If Jo had studied, she would have passed.” What does the speaker imply?|Jo didn’t pass.|Jo passed easily.|The exam is tomorrow.|Nestvarna prošlost|Govornik zamišlja suprotan ishod.
+Subjunctive|U formalnom engleskom posle suggest, insist ili essential u that rečenici možemo koristiti osnovni oblik za sve osobe. Za nestvarnu situaciju često koristimo were, kao u If I were you.|Make a formal recommendation and give personal advice.|I suggest that he arrive early. If I were you, I’d bring notes.
+Use the base-form subjunctive. They request that she ___ present.|be|is|was|Osnovni oblik be|Subjunktiv nema nastavak za treće lice.
+I suggest that he ___ the form. Use the subjunctive.|sign|signs|signed|Preporuka|Sign ostaje bez -s.
+Choose the formal hypothetical form. If I ___ you, I would wait.|were|am|will be|Zamišljena uloga|Were je uobičajen formalni oblik za nestvaran uslov.
+Preparing Oral Presentations|Počni pitanjem za publiku, najavi dve tačke i završi jasnom porukom. First, next i finally vode slušaoce kroz govor. Govori prema beleškama.|Give a one-minute talk about a useful app. Open with a question, give two benefits and close with a recommendation.|Ever missed a deadline? First, this app collects tasks. Next, it reminds you before each deadline. Try it for one project this week.
+Which opening directly engages listeners?|Have you ever lost your notes?|Slide number one.|That concludes my talk.|Uključi publiku|Pitanje povezuje temu sa iskustvom publike.
+Signal a move to your second point.|Let’s move on to the next benefit.|Thanks for listening.|That’s all.|Prelaz|Move on uvodi sledeći deo.
+Which line summarises the message?|In short, shared notes save time.|Can you hear me?|Let me start again.|Sažetak|In short najavljuje zaključak.
+Relative Clauses|Who se odnosi na ljude, which na stvari, whose na pripadanje. Dopunsku informaciju odvajamo zarezima i tada ne koristimo that. U odredbenoj rečenici možemo izostaviti objekat, ali subjekat ostaje.|Join “I met a student. Her app won a prize.”|I met a student whose app won a prize.
+The tutor ___ helped me teaches English.|who|whose|where|Osoba vrši radnju|Who je subjekat glagola helped.
+My bike, ___ is ten years old, still works.|which|that|who|Dodatni podatak između zareza|Which uvodi dopunsku informaciju o predmetu.
+The writer ___ book won is here.|whose|who|which|Čija knjiga?|Whose izražava pripadanje.
+Bestsellers|A bestseller je knjiga koja se mnogo prodaje. Plot je radnja, setting mesto i vreme, review prikaz, a spoiler otkriva važan obrt. Visoka prodaja sama ne govori o kvalitetu.|Recommend an imaginary bestseller without revealing the ending.|Set in a quiet village, The Last Letter follows a missing parcel. I recommend it for its clever dialogue.
+Which fact directly supports bestseller status?|High sales figures|A beautiful cover|A long final chapter|Prodaja|Bestseller se odnosi na prodaju.
+“The story takes place in Belgrade in 2030.” What does this describe?|setting|author|sales|Gde i kada?|Setting obuhvata vreme i mesto.
+Which detail is a spoiler in a mystery review?|The identity of the killer|The number of pages|The publisher’s name|Šta otkriva rasplet?|Otkrivanje krivca uklanja glavnu neizvesnost.
+Celebrities|Famous for uvodi razlog slave, known as ime ili ulogu. A rumour je nepotvrđena priča. According to navodi izvor tvrdnje.|Introduce a fictional celebrity and attribute a piece of news to a source.|Lena is famous for her film scores. According to her website, she is planning a tour.
+The actor is famous ___ his comedy roles.|for|as|at|Razlog slave|Famous for odgovara na pitanje zbog čega.
+She is known ___ DJ Nova.|as|for|by to|Umetničko ime|Known as uvodi ime.
+Which phrase identifies a source?|According to her agent|Everybody knows|Obviously|Ko daje izjavu?|Agent je jasno naveden kao izvor.
+The Passive Voice|Pasiv gradiš pomoću be u odgovarajućem vremenu i past participle. Objekat aktivne rečenice postaje subjekat. By uvodi izvršioca kad je važan.|Rewrite “The team released the app yesterday” with the app first.|The app was released by the team yesterday.
+The emails ___ sent yesterday.|were|was|are|Množina i prošlost|Were odgovara množini u past simple.
+The report is ___ every week.|written|wrote|writing|Pasiv zahteva particip|Written je treći oblik glagola write.
+They will publish the results. → The results ___.|will be published|will publish|will be publish|Sačuvaj buduće vreme|Will be + participle gradi budući pasiv.
+Netflixization of Academia|Tema za diskusiju. On-demand lectures su predavanja dostupna na zahtev. A recommendation system predlaže sadržaj. Binge-watching znači gledanje više epizoda zaredom. Razmotri prednosti i ograničenja takvog učenja.|Argue for or against a streaming model of education. Include one counterpoint.|On-demand lessons let students pause and replay difficult parts. However, a playlist alone cannot answer a student’s questions.
+Which feature is on demand?|Play a lecture whenever you choose.|Attend only at noon.|Wait for a live broadcast.|Ko bira vreme?|On demand daje korisniku izbor vremena.
+A platform suggests lessons based on viewing history. What does it use?|a recommendation system|a paper timetable|a microphone|Personalizovan izbor|Preporuke koriste prethodno ponašanje.
+Which statement raises a concern about autoplay?|It may leave less time for reflection.|The next video starts automatically.|The video lasts ten minutes.|Traži moguću manu|May izražava mogući rizik bez tvrdnje da se uvek javlja.
+Happiness|Happy je pridev, happiness imenica. Feel happy opisuje stanje, cheer someone up znači razveseliti nekoga, a look forward to + -ing iščekivati nešto sa radošću.|Describe what cheers you up and what you look forward to.|Walking with friends cheers me up. I look forward to seeing them on Saturday.
+Small things bring me ___.|happiness|happy|happily|Potreban je pojam|Happiness je imenica.
+I look forward to ___ you.|seeing|see|saw|To je ovde predlog|Posle ovog predloga ide -ing oblik.
+Which phrase means “make someone feel happier”?|cheer someone up|let someone down|put someone off|Popraviti raspoloženje|Cheer up znači razveseliti.
+Reported Statements|Pri prenošenju izjava iz prošlosti često pomeramo vreme unazad. Am → was, will → would. Prilagodi zamenice i vreme kontekstu. Say može bez primaoca, tell zahteva primaoca u ovom obrascu.|Report the next day what Nina said to you. “I will call you tomorrow.”|Nina told me she would call me that day.
+“I am tired,” Ben said. Use backshift. Ben said he ___ tired.|was|is|will be|Pomeri vreme unazad|Am prelazi u was uz he.
+Mia ___ me she was ready.|told|said|spoke|Primalac odmah iza glagola|Tell someone, ali say something to someone.
+“I will help,” Jo said. Use backshift. Jo said she ___ help.|would|will|had|Budućnost iz prošlosti|Will prelazi u would.
+Reported Questions|Posle asked koristi red reči kao u izjavi. Za yes/no pitanja dodaj if ili whether. Za ostala zadrži upitnu reč i ukloni pomoćno do koje je služilo samo za pitanje.|Report “Where do you live?” and “Are you a student?” with backshift.|She asked where I lived and whether I was a student.
+He asked ___ I liked jazz. Report “Do you like jazz?”|whether|what|which|Odgovor je da ili ne|Whether uvodi pitanje sa dva moguća odgovora.
+She asked where ___.|I worked|did I work|worked I|Izjavni red reči|Subjekat ide pre glagola.
+“What time is it?” He asked what time ___.|it was|was it|did it be|Bez inverzije|It was ima red reči izjave.
+Reported Requests and Commands|Za molbu koristi asked + osoba + to, za naredbu told ili ordered + osoba + to. Negaciju izrazi pomoću not to.|Report a polite request to sit down and a command not to move.|She asked me to sit down. Then she ordered me not to move.
+“Please wait.” She asked us ___ wait.|to|that|for|Molba upućena nama|Ask someone to do something.
+“Don’t touch it!” He told me ___ it.|not to touch|to don’t touch|not touch|Odrični infinitiv|Not dolazi ispred to.
+Which verb most clearly marks a strict command?|ordered|wondered|whispered|Naredba|Ordered naglašava autoritet govornika.
+Revision of the Future Tenses|Will + glagol izražava odluku, will be + -ing radnju u toku u budućnosti, will have + participle radnju završenu do budućeg trenutka. Present continuous često opisuje dogovor.|Say what you’ll be doing at ten and what you’ll have finished by noon.|At ten I’ll be coding. By noon I’ll have finished the first screen.
+At this time tomorrow I’ll be ___ over Italy.|flying|flown|fly|Radnja će biti u toku|Future continuous koristi -ing.
+By Friday we will have ___ the project.|completed|complete|completing|Završetak do roka|Future perfect traži treći oblik.
+Use present continuous for a fixed plan. I ___ my tutor tomorrow.|am meeting|will meet|met|Dogovoren susret|Am meeting je present continuous za dogovor.
+Prefixes and Suffixes|Prefiks stoji ispred osnove i menja značenje (unfair, rewrite). Sufiks stoji na kraju i može promeniti vrstu reči (kind → kindness, care → careful).|Build the opposite of possible and a noun from happy. Use both.|Perfect happiness is impossible to measure.
+Which prefix means “again” in rewrite?|re-|un-|dis-|Ponovljena radnja|Rewrite znači napisati ponovo.
+Turn kind into a noun meaning the quality.|kindness|kindly|kinder|Osobina|Sufiks -ness gradi imenicu.
+Which adjective means “without care”?|careless|careful|caring|Odsustvo osobine|-less označava nedostatak.
+Revise, Reuse, Recycle|Revise znači pregledati i izmeniti tekst ili ponoviti gradivo. Reuse znači ponovo upotrebiti predmet. Recycle znači preraditi materijal. Prepoznaj šta se menja u svakoj radnji.|Use all three verbs in a plan for a student club.|We’ll revise our leaflet, reuse old folders and recycle damaged paper.
+Improve a draft after feedback. ___ it.|Revise|Reuse|Recycle|Menjaš tekst|Revise znači doraditi nacrt.
+Fill the same bottle again without processing it. ___ it.|Reuse|Recycle|Revise|Predmet ostaje isti|Reuse znači ponovo koristiti.
+Turn old paper into new paper at a mill. ___ it.|Recycle|Revise|Reuse|Materijal se prerađuje|Recycle podrazumeva preradu materijala.
+Losing Weight|Jezička vežba. Lose je glagol, loose pridev koji znači labav, loss imenica. Weight se izgovara kao wait. U oglasima razlikuj obećanje od pitanja o dokazima.|Rewrite “Guaranteed results for everyone!” as a neutral question about evidence.|What evidence supports this claim, and who took part in the study?
+Which spelling completes the verb phrase “to ___ weight”?|lose|loose|loss|Glagol|Lose je glagol, loss imenica.
+This jacket is too ___ around the shoulders.|loose|lose|loss|Opis odeće|Loose znači širok ili labav.
+Which phrase makes an absolute promise?|Guaranteed for everyone|Results may vary|Some participants reported changes|Bez izuzetaka|Guaranteed i everyone zajedno obećavaju ishod svima.
+New Year’s Resolutions|Make a resolution znači doneti odluku. Plan to + glagol izražava nameru, stick to znači pridržavati se plana. Dodaj učestalost i način provere napretka.|Turn “I want to read more” into a specific resolution and say how you’ll track it.|I plan to read ten pages every evening. I’ll mark each session on my calendar.
+This year I plan ___ Spanish.|to learn|learn|to learning|Obrazac uz plan|Plan to prati osnovni oblik.
+Which phrase means keeping a resolution?|stick to it|give it up|put it off|Doslednost|Stick to znači pridržavati se.
+Which goal gives both a frequency and a quantity?|Write 100 words daily.|Write more.|Write when inspired.|Koliko i koliko često?|100 words daje količinu, daily učestalost.
+Assessment of Oral Presentations|Proceni govor prema sadržaju, strukturi, jasnoći i vremenu. Navedi primer iz govora i predloži jednu konkretnu promenu. Ponovi govor i uporedi pokušaje.|Give a one-minute talk comparing two learning formats. Then give yourself specific feedback.|My opening named both formats and I gave a cost example. I rushed the conclusion. Next time I’ll pause before the final sentence.
+Which feedback is actionable?|Pause after the main figure.|Be better.|It was fine.|Konkretan sledeći korak|Govornik zna gde da napravi pauzu.
+Which observation assesses structure?|The talk had an introduction and two clear points.|The room was warm.|The microphone was black.|Organizacija izlaganja|Uvod i glavne tačke su delovi strukture.
+Target 60 seconds. Talk 85 seconds. How much should you cut?|25 seconds|15 seconds|35 seconds|Razlika vremena|85 minus 60 je 25 sekundi.
+Course Revision|Poveži gradivo kroz jednu situaciju. Prepoznaj ko vrši radnju, kada se desila i kako bi je preneo drugoj osobi. Zatim proveri veznike i leksiku.|Report “I missed the train,” then imagine a different past and add a contrast.|Ana said she had missed the train. If she had left earlier, she would have caught it. However, she still arrived on time.
+They built the bridge in 1990. Choose the passive.|The bridge was built in 1990.|The bridge is built in 1990.|The bridge built them in 1990.|Prošlo vreme i pasiv|Was built čuva vreme i menja fokus.
+She asked me where ___ studied.|I had|had I|did I|Indirektno pitanje|Subjekat prethodi pomoćnom glagolu.
+___ the high price, we booked the tour.|Despite|Although|Even though|Imenička grupa|Despite može da stoji ispred the high price.
+Exam Tips|Podvuci glagol u uputstvu. Compare traži poređenje, justify obrazloženje, summarise sažetak. Pre početka odredi vreme za svaki deo i ostavi vreme za proveru.|Plan a 30-minute test with two equally weighted tasks and time for review.|I’ll spend two minutes reading, twelve on each task and four checking my answers.
+“Justify your choice.” What must you include?|A reason|Only a letter|Only the title|Objasni zašto|Justify zahteva obrazloženje.
+Which response follows “compare two options”?|Both are cheap, but A is faster.|A is cheap.|I choose B.|Pomeni obe opcije|Prvi odgovor navodi sličnost i razliku.
+You have 25 minutes and reserve 5 for review. How long for each of four equal tasks?|5 minutes|6 minutes|4 minutes|Prvo izdvoji vreme za proveru|20 minuta podeljeno na četiri zadatka daje pet.`.split('\n').map(line=>line.split('|'))
 for(let i=0;i<uniRows.length;i+=4){
  const [title,note,prompt,sample]=uniRows[i],id=topics.length
  const bank=uniRows.slice(i+1,i+4).map(([q,a,b,c,h,e])=>{
@@ -4798,15 +4930,49 @@ for(let i=0;i<uniRows.length;i+=4){
  englishUnits.set(id,{note,prompt,sample})
  topics.push([1,uniEnglish,title,bank])
 }
+function oralPractice(id){
+ const criteria=['Jasno sam izneo glavnu poruku.','Povezao sam uvod, dve tačke i zaključak.','Naveo sam konkretan primer.','Govorio sam razgovetno i pravio pauze.','Završio sam za 55–65 sekundi.']
+ return '<section class="panel"><h2>Govorna vežba · 60 s</h2><p>Pročitaj zadatak ispod. Govori naglas, pa označi šta je uspelo. Nema snimanja.</p><button id="speechClock" onclick="toggleSpeech(this)">Pokreni merenje</button> <output id="elapsed">0 s</output>'+
+ criteria.map(c=>'<div><label><input style="width:auto" type="checkbox" onchange="rateTalk(this,'+id+')"> '+esc(c)+'</label></div>').join('')+
+ '<p id="rating" aria-live="polite">Samoprocena · 0/5</p><p>Prethodni pokušaj · '+(state.talkScores?.[id]??'—')+'</p></section>'
+}
+function rateTalk(el,id){
+ const score=el.closest('section').querySelectorAll('input:checked').length+'/5'
+ document.querySelector('#rating').textContent='Samoprocena · '+score
+ state.talkScores??={}
+ state.talkScores[id]=score
+ save()
+}
+function toggleSpeech(button){
+ if(button.timer){
+  clearInterval(button.timer)
+  button.timer=null
+  button.textContent='Pokušaj ponovo'
+  return
+ }
+ const startTime=Date.now(),out=document.querySelector('#elapsed')
+ button.textContent='Zaustavi'
+ out.textContent='0 s'
+ button.timer=setInterval(()=>{
+  if(!button.isConnected)return clearInterval(button.timer)
+  const seconds=Math.floor((Date.now()-startTime)/1000)
+  out.textContent=seconds+' s'+(seconds>=60?' · Vreme za zaključak':'')
+ },250)
+}
 function englishPractice(id){
  const {note,prompt,sample}=englishUnits.get(id)
+ const oral=topics[id][2].includes('Oral Presentations')
  return '<details class="panel" open><summary>Mini lekcija</summary><p>'+esc(note)+'</p></details>'+
- '<details class="panel"><summary>Piši na engleskom · samoprovera</summary><label>'+esc(prompt)+'<textarea lang="en" rows="4" style="display:block;width:100%;font:inherit;box-sizing:border-box"></textarea></label>'+
+ (oral?oralPractice(id):'')+'<details class="panel"'+(oral?' open':'')+'><summary>'+(oral?'Zadatak i beleške':'Piši na engleskom · samoprovera')+'</summary><label>'+esc(prompt)+'<textarea lang="en" rows="4" style="display:block;width:100%;font:inherit;box-sizing:border-box"></textarea></label>'+
  '<details><summary>Uporedi sa primerom</summary><p>'+esc(sample)+'</p>Da li si odgovorio na sve delove zadatka? Proveri glagole i ključne izraze. Drugačija formulacija je u redu.</details></details>'
 }
-function uniExam(){
- const ids=[...englishUnits.keys()]
- start('uniExam',2,shuffle(ids.map(id=>shuffle(topics[id][3])[0])),false,ids)
+function englishScore(key,size){
+ const score=state.scores[key]
+ return score?' · '+(score.endsWith(' / '+size)?'Rezultat ':'Prethodni format ')+score:''
+}
+function uniExam(quick=false){
+ const ids=shuffle([...englishUnits.keys()]).slice(0,quick?10:englishUnits.size)
+ start(quick?'uniQuick':'uniExam',2,shuffle(ids.map(id=>shuffle(topics[id][3])[0])),false,ids)
 }
 
 home()
