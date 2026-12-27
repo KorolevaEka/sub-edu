@@ -2883,7 +2883,7 @@ function school(s,subject){
  const subjects=[...new Set(ids.map(i=>topics[i][1]))]
  const selected=subjects[subject]
  show((selected?back('school('+s+')',names[s]):back('home()'))+heading(s,selected)+
- (s===1&&selected===uniEnglish?illustrated('Zajednički ispit · English',englishUnits.size+' pitanja · po jedno iz svake teme'+englishScore('uniExam',englishUnits.size),'uniExam()',['trophy','pen',0])+illustrated('Brza provera','10 nasumičnih tema'+englishScore('uniQuick',10),'uniExam(true)',['books','lens',2]):'')+
+ (s===1&&selected===uniEnglish?illustrated('Zajednički ispit · English',englishUnits.size+' pitanja · po jedno iz svake teme'+englishScore('uniExam',englishUnits.size),'uniExam()',['trophy','pen',0])+illustrated('Brza provera',quickLabel()+(state.scores.uniQuick?' · Rezultat '+state.scores.uniQuick:''),'uniExam(true)',['books','lens',2]):'')+
  (s===0?studioMenu(selected,ids):'')+
  (s===1&&selected===mathName?illustrated('Formule i primeri','Pregled formula i izvori za učenje','formulaBook()',['books','lens',2])+illustrated('Zajednički ispit · Matematika','15 pitanja · po 3 iz svake teme','mathExam()',['trophy','pen',0]):'')+
  (s===1&&selected===mgName?illustrated('Teorija · MG120','32 zadatka · po 4 iz svake lekcije','theory()',['books','puzzle',0])+illustrated('Osnovni pojmovi','Pretraga i sažeci svih osam lekcija','glossary()',['books','lens',0])+illustrated('Zajednički ispit · MG120','24 pitanja · po 3 iz svake lekcije','exam(true)',['trophy','memo',1]):'')+
@@ -3344,6 +3344,7 @@ function start(id,mode,items,instant=true,block=null,isRetry=false){
  const result=(pos-wrong.length)+' / '+pos
  if(mode&&(!items||block&&!isRetry)){state.scores[id]=result;save()}
  show(shell+'<h2>'+(wrong.length?'Još malo vežbe!':'Bravo!')+' '+result+'</h2>'+(lesson&&!mode?recap(id):'')+wrong.map(([q,a,...details])=>'<p>'+esc(q)+'<br><b>'+esc(a)+'</b> '+esc(details.at(-1)||'')+'</p>').join('')+
+ (id==='uniQuick'?'<p>'+quickLabel()+'</p><button class="good" onclick="uniExam(true)">'+(quickPool().length?'Sledeća runda':'Pokreni novi ciklus')+'</button>':'')+
  (wrong.length?'<button id="again" class="dark">Ponovi greške</button>':'')+`<button onclick="${exit}">${mixed?"Nazad na predmet":"Nazad na temu"}</button></section>`)
  if(lesson&&mode)app.querySelector('.panel').insertAdjacentHTML('beforeend','<button onclick="notes('+id+')">Ukratko</button>')
  if(lesson&&!mode)app.querySelector('.panel').insertAdjacentHTML('beforeend','<button class="good" onclick="notes('+id+')">Otvori sažetak</button>')
@@ -3354,6 +3355,10 @@ function start(id,mode,items,instant=true,block=null,isRetry=false){
  show(shell+'<div class="row"><b>'+(pos+1)+' / '+qs.length+'</b>'+(mode===2?'<button class="timing" aria-pressed="'+instant+'">'+(instant?'✓ Provjera odmah':'Provjera na kraju')+'</button>':'')+'</div>'+'<progress max="'+qs.length+'" value="'+pos+'"></progress><div id="body"></div></section>',topics[id]?.[4])
  const body=document.querySelector('#body')
  const readingNote=englishUnits.get(block?.find(j=>topics[j][3].includes(item))??id)?.note
+ if(id==='uniQuick'&&!isRetry){
+  (state.quickSeen??=[]).push(q)
+  save()
+ }
  const pic=readingNote?.startsWith('Autorski tekst')?'':cue(item)
  if(readingNote?.startsWith('Autorski tekst'))body.insertAdjacentHTML('beforebegin','<details class="panel"><summary>Pročitaj tekst</summary><p>'+esc(readingNote)+'</p></details>')
  if(mode===2)app.querySelector('.timing').onclick=function(){
@@ -4970,9 +4975,30 @@ function englishScore(key,size){
  const score=state.scores[key]
  return score?' · '+(score.endsWith(' / '+size)?'Rezultat ':'Prethodni format ')+score:''
 }
+function quickPool(){
+ const seen=new Set(state.quickSeen)
+ return [...englishUnits.keys()].flatMap(id=>topics[id][3].filter(item=>!seen.has(item[0])))
+}
+function quickLabel(){
+ const left=quickPool().length
+ return left?'Sledeća runda · '+Math.min(10,left)+' / Preostalo · '+left:'Sve je pređeno · Novi ciklus'
+}
 function uniExam(quick=false){
- const ids=shuffle([...englishUnits.keys()]).slice(0,quick?10:englishUnits.size)
- start(quick?'uniQuick':'uniExam',2,shuffle(ids.map(id=>shuffle(topics[id][3])[0])),false,ids)
+ const ids=[...englishUnits.keys()]
+ if(!quick)return start('uniExam',2,shuffle(ids.map(id=>shuffle(topics[id][3])[0])),false,ids)
+ if(!quickPool().length)state.quickSeen=[]
+ // Draw from the least practised topics first. Only displayed questions count.
+ const pool=new Set(quickPool())
+ const groups=shuffle(ids).map(id=>shuffle(topics[id][3].filter(item=>pool.has(item))))
+  .filter(group=>group.length).sort((a,b)=>b.length-a.length)
+ const round=[]
+ while(round.length<Math.min(10,pool.size)){
+  for(const group of groups){
+   if(group.length)round.push(group.pop())
+   if(round.length===10)break
+  }
+ }
+ start('uniQuick',2,shuffle(round),false,ids)
 }
 
 home()
