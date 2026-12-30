@@ -2876,7 +2876,7 @@ function coverFor(name){
 function scene([main,accent,index]){
  const [bg,dot]=shades[index]
  const use=(key,x,y,w)=>'<use href="#pic-'+key+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'"/>'
- const figure=main.startsWith("math")?'<path transform="translate(55 42)" stroke="#353665" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="'+mathArt[+main.slice(4)]+'"/>':main==='neuron'?'<g transform="translate(57 44) rotate(-23) scale(.92)" fill="none" stroke="#27334f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">'+icons.neuron+'</g>':use(main,23,10,64)
+ const figure=main.startsWith('@')?'<text x="55" y="61" text-anchor="middle" font-size="52" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">'+esc(main.slice(1))+'</text>':main.startsWith("math")?'<path transform="translate(55 42)" stroke="#353665" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="'+mathArt[+main.slice(4)]+'"/>':main==='neuron'?'<g transform="translate(57 44) rotate(-23) scale(.92)" fill="none" stroke="#27334f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">'+icons.neuron+'</g>':use(main,23,10,64)
  return `<svg aria-hidden="true" focusable="false" class="scene" viewBox="0 0 128 88" style="background:${bg}">
  <circle cx="7" cy="85" r="31" fill="${dot}" opacity=".36"/><circle cx="120" cy="4" r="19" fill="${dot}" opacity=".36"/>
  <circle cx="57" cy="42" r="37" fill="white" opacity=".65"/>
@@ -2894,7 +2894,7 @@ function heading(s,selected){
 
 function list(ids){return ids.map(id=>{
  const [s,p,t,q]=topics[id]
- return illustrated(t,p+' · '+(lessons[id-firstLesson]?(stars(id)===6?'🏆 Završeno · ':'★ '+stars(id)+'/6 · '):'')+'Kartice · '+q.length+(state.scores[id]?' · Rezultat '+state.scores[id]:'')+(id<firstLesson?' · Primer':''),'topic('+id+')',thumbnails[id]||coverFor(p))
+ return illustrated(t,p+' · '+(lessons[id-firstLesson]?(stars(id)===6?'🏆 Završeno · ':'★ '+stars(id)+'/6 · '):'')+'Kartice · '+q.length+(state.scores[id]?' · Rezultat '+state.scores[id]:'')+(id<firstLesson?' · Primer':''),'topic('+id+')',topicCovers[id])
 }).join('')}
 function home(){
  let ids=topics.map((_,i)=>i).filter(i=>!courses.has(i)||state.paths[i]?.assigned).reverse()
@@ -3358,7 +3358,7 @@ function start(id,mode,items,instant=true,block=null,isRetry=false){
  const miss=pathFor(id).miss
  qs.sort((a,b)=>(miss[all.indexOf(b)]||0)-(miss[all.indexOf(a)]||0))
  }
- let pos=0
+ let pos=0,previousPic
  function step(){
  const shell=back(exit,mixed?subjectName:courses.has(id)?topics[id][1]:topics[id][2])+'<section class="panel quiz'+(math||mathBank[id-mathBase]?' mathQuiz':'')+'">'
  if(pos===qs.length){
@@ -3382,7 +3382,13 @@ function start(id,mode,items,instant=true,block=null,isRetry=false){
   (state.quickSeen??=[]).push(q)
   save()
  }
- const pic=readingNote?.startsWith('Autorski tekst')?'':cue(item)
+ let pic=readingNote?.startsWith('Autorski tekst')?'':cue(item)
+ if(questionCovers.has(item))pic='<div style="display:flex;justify-content:center;margin:12px auto">'+scene(questionCovers.get(item))+'</div>'
+ if(pic&&pic===previousPic&&promptData.get(item)?.diagram==null&&!pic.includes('mathCue')&&pic.includes('class="cue ')){
+  pic=cue(item,'target')
+  if(pic===previousPic)pic=cue(item,'lens')
+ }
+ previousPic=pic
  if(readingNote?.startsWith('Autorski tekst'))body.insertAdjacentHTML('beforebegin','<details class="panel"><summary>Pročitaj tekst</summary><p>'+esc(readingNote)+'</p></details>')
  if(mode===2)app.querySelector('.timing').onclick=function(){
  instant=!instant
@@ -4334,7 +4340,7 @@ function difference(id,stage=0){
 }
 function courseList(ids){
  const marked=ids.filter(i=>state.paths[i]?.assigned)
- const picked=schoolBlocks(marked).map((block,i)=>illustrated('Moj ispit · '+(i+1),'Odabrane teme · '+block.length+' · Pitanja · '+block.reduce((n,id)=>n+Math.min(3,topics[id][3].length),0)+(state.scores[studioKey(block)]?' · '+state.scores[studioKey(block)]:''),'studioExam(['+block+'])',['trophy','light',2])).join('')
+ const picked=schoolBlocks(marked).map((block,i)=>illustrated('Moj ispit · '+(i+1),'Odabrane teme · '+block.length+' · Pitanja · '+block.reduce((n,id)=>n+Math.min(3,topics[id][3].length),0)+(state.scores[studioKey(block)]?' · '+state.scores[studioKey(block)]:''),'studioExam(['+block+'])',examCover(i,true))).join('')
  return picked+'<section class="panel unit"><label>Pronađi temu<input type="search" id="findUnit" placeholder="Naziv ili pojam" oninput="filterUnits()"></label><label><input id="onlyAssigned" type="checkbox" onchange="filterUnits()"> Samo za ispit · '+marked.length+'</label><p id="unitCount" role="status">Tema · '+ids.length+'</p></section><div id="courseList">'+ids.map(i=>'<div data-unit="'+i+'">'+list([i])+'</div>').join('')+'</div>'
 }
 function filterUnits(){
@@ -4551,7 +4557,7 @@ function studioMenu(p,ids){
  schoolBlocks(own).map((block,i)=>{
  const n=block.reduce((s,j)=>s+Math.min(3,topics[j][3].length),0)
  const score=state.scores[studioKey(block)]
- return illustrated('Zajednički ispit · '+(i+1),'Teme '+(10*i+1)+'–'+(10*i+block.length)+' · '+n+' pitanja'+(score?' · '+score:''),'studioExam(['+block+'])',['trophy','memo',1])
+ return illustrated('Zajednički ispit · '+(i+1),'Teme '+(10*i+1)+'–'+(10*i+block.length)+' · '+n+' pitanja'+(score?' · '+score:''),'studioExam(['+block+'])',examCover(i,false))
  }).join('')
 }
 function studioKey(block){
@@ -4710,7 +4716,7 @@ const enLabels=[
 'Pokaži primer/Показать пример/Show example','Proveri i ovaj deo/Проверь и эту часть/Check this part'
 ].map(phrase)
 function englishMenu(){
- return '<h2>English Studio · 6 priča</h2><p>Novi tekstovi prema naslovima iz arhive. Čitaj, dopuni rečenicu i odgovori svojim rečima.</p>'+readings.map(([t],i)=>illustrated(t,(state.reading?.[i]?'★ ':'')+'Pravilo · gramatika · tvoj odgovor','reading('+i+')',['books',['brush','gear','memo','clock','pen','light'][i],i%5])).join('')
+ return '<h2>English Studio · 6 priča</h2><p>Novi tekstovi prema naslovima iz arhive. Čitaj, dopuni rečenicu i odgovori svojim rečima.</p>'+readings.map(([t],i)=>illustrated(t,(state.reading?.[i]?'★ ':'')+'Pravilo · gramatika · tvoj odgovor','reading('+i+')',['@'+['🎨','🚲','🖼️','🛠️','🥪','💡'][i],['brush','gear','memo','clock','pen','light'][i],i%5])).join('')
 }
 function meaning(i,value){
  const s=value.toLowerCase().replace(/’/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()
@@ -5158,6 +5164,386 @@ function uniExam(quick=false){
   }
  }
  start('uniQuick',2,shuffle(round),false,ids)
+}
+
+// Keep artwork tied to lesson titles when the catalogue is filtered or reordered.
+const lessonSymbols=new Map([
+ ["Moderna i avangarda", "@🖋️"],
+ ["Lektira · prepoznaj delo", "@📖"],
+ ["Poezija i proza iz čitanke", "@🎭"],
+ ["Prizma, piramida i obrtna tela", "@📐"],
+ ["Vektori · izračunaj rezultat", "@🧭"],
+ ["Analitička geometrija · linije u ravni", "@📈"],
+ ["Nizovi · pronađi sledeći član", "@🧮"],
+ ["Grammar · prepoznaj konstrukciju", "@🧩"],
+ ["Sequence of tenses · prenošenje iz prošlosti", "@⏳"],
+ ["Reading · reči iz naslova", "@📚"],
+ ["Pokreti 20. veka", "@🎨"],
+ ["Atelje · umetnici i škole", "@🖌️"],
+ ["Prirodni makromolekuli", "@🧬"],
+ ["Fotografski materijal", "@📷"],
+ ["Materijali u štampariji", "@🖨️"],
+ ["Fizičke sposobnosti · teorija", "@🏃"],
+ ["Sportovi i pravila", "@🏀"],
+ ["Demokratija i podela vlasti", "@🗳️"],
+ ["Pravoslavni katihizis · biblijski događaji", "@📜"],
+ ["Plakat · vizuelna hijerarhija", "@🖼️"],
+ ["Knjiga i ambalaža", "@📦"],
+ ["Priprema za štampu", "@💻"],
+ ["Inteligencija i merenje", "@🧠"],
+ ["Stavovi i ličnost", "@🎭"],
+ ["Ponašanje i zavisnost", "@🔗"],
+ ["Moderna", "@🖋️"],
+ ["Sumatraizam", "@🌏"],
+ ["Simbolizam", "@🔮"],
+ ["Impresionizam", "@🌅"],
+ ["Ekspresionizam", "@🎭"],
+ ["Futurizam", "@🚀"],
+ ["Avangarda", "@🎨"],
+ ["Albatros", "@🐦"],
+ ["Ostajte ovdje · izbor", "@🏡"],
+ ["Jablanovi · izbor", "@🌳"],
+ ["Simonida · izbor", "@👑"],
+ ["Možda spava · izbor", "@🌙"],
+ ["Svetkovina · izbor", "@🎉"],
+ ["Mračajski proto", "@⛰️"],
+ ["Proces", "@⚖️"],
+ ["Romansa mesečarka", "@🎸"],
+ ["Gradinar", "@🌷"],
+ ["Plava grobnica", "@⚓"],
+ ["Čovek peva posle rata", "@🎤"],
+ ["Sumatra", "@🏝️"],
+ ["Ex Ponto", "@✉️"],
+ ["Srbija", "@🗺️"],
+ ["Na Drini ćuprija", "@🌉"],
+ ["Seobe", "@🧳"],
+ ["Nečista krv", "@💧"],
+ ["Koštana", "@🎻"],
+ ["Ujka Vanja", "@🎭"],
+ ["Starac i more", "@🎣"],
+ ["Lirski subjekt", "@💗"],
+ ["Pripovedač", "@📖"],
+ ["Personifikacija", "@🌞"],
+ ["Refren", "@🎶"],
+ ["Reported statements", "@💬"],
+ ["Reported questions", "@❓"],
+ ["Reported commands", "@📢"],
+ ["Reported requests", "@🙏"],
+ ["Time shifts", "@⌛"],
+ ["Zero conditional", "@🌡️"],
+ ["First conditional", "@☔"],
+ ["Second conditional", "@🦅"],
+ ["Third conditional", "@⏪"],
+ ["Unless", "@🚧"],
+ ["Present simple passive", "@📰"],
+ ["Past simple passive", "@📜"],
+ ["Future passive", "@🚀"],
+ ["Present perfect passive", "@✅"],
+ ["Modal passive", "@🔐"],
+ ["Present simple → past simple", "@🗓️"],
+ ["Present continuous → past continuous", "@🎬"],
+ ["Present perfect → past perfect", "@⌚"],
+ ["Future in the past", "@🔮"],
+ ["Can → could", "@💪"],
+ ["Evropski modernizam", "@🖼️"],
+ ["Ekspresionizam · slikarstvo", "@🎭"],
+ ["Analitički kubizam", "@🔷"],
+ ["Sintetički kubizam", "@🧩"],
+ ["Futurizam · pokret", "@🚄"],
+ ["Dadaizam", "@✂️"],
+ ["Nadrealizam · san", "@🌙"],
+ ["Vasilij Kandinski", "@🎼"],
+ ["Pit Mondrijan", "@🟨"],
+ ["Kazimir Maljevič", "@◼️"],
+ ["Vladimir Tatljin", "@🗼"],
+ ["Nadežda Petrović", "@🖌️"],
+ ["Bauhaus · osnivanje", "@📐"],
+ ["Bauhaus · radionica", "@🪑"],
+ ["Moderna arhitektura", "@🏙️"],
+ ["Organska arhitektura", "@🌿"],
+ ["Skulptura · svođenje", "@🗿"],
+ ["Skulptura · praznina", "@🔨"],
+ ["Pop art", "@🍿"],
+ ["Performans", "@🎭"],
+ ["Instalacija", "@💡"],
+ ["Konceptualna umetnost", "@🧠"],
+ ["Video-art", "@🎥"],
+ ["Makromolekul", "@🧬"],
+ ["Podela po poreklu", "@🗂️"],
+ ["Umrežavanje", "@🕸️"],
+ ["Prirodni polimeri", "@🌱"],
+ ["Celulozna vlakna", "@🌲"],
+ ["Skrob u papiru", "@🥔"],
+ ["Belančevine", "@🥚"],
+ ["Kaučuk iz lateksa", "@🌳"],
+ ["Plastična masa", "@🧴"],
+ ["Termoplasti", "@🌡️"],
+ ["Duroplasti", "@🔒"],
+ ["Ekstruzija", "@⚙️"],
+ ["Slojevi filma", "@🎞️"],
+ ["Kontrast filma", "@🌗"],
+ ["Opšta osetljivost", "@☀️"],
+ ["Spektralni odziv", "@🌈"],
+ ["Zrno i rezolucija", "@🔬"],
+ ["Kriva zacrnjenja", "@📈"],
+ ["Negativ i pozitiv", "@🔄"],
+ ["Elastomeri", "@🪀"],
+ ["Sintetički kaučuk", "@🧪"],
+ ["Knjigovezačka lepila", "@📕"],
+ ["Adhezija i kohezija", "@🧲"],
+ ["Maziva", "@💧"],
+ ["Vulkanizacija", "@🔥"],
+ ["Ofset gumeni omotač", "@🖨️"],
+ ["Demokratsko odlučivanje", "@🙋"],
+ ["Politika i vlast", "@🏛️"],
+ ["Ograničena vlast", "@🔒"],
+ ["Podela vlasti", "@⚖️"],
+ ["Građanin i građanka", "@👤"],
+ ["Poštovanje zakona", "@🤝"],
+ ["Lokalna samouprava", "@🏘️"],
+ ["Građansko društvo", "@👥"],
+ ["Pluralizam", "@🌐"],
+ ["Država i udruženja", "@📜"],
+ ["Aktivizam", "@📣"],
+ ["Uslovi udruživanja", "@🤝"],
+ ["Ljudska prava", "@🕊️"],
+ ["Moja opština", "@🏫"],
+ ["Građanska inicijativa", "@🙋"],
+ ["Priprema skupštine", "@📋"],
+ ["Zasedanje skupštine", "@🎙️"],
+ ["Osnivanje udruženja", "@🏢"],
+ ["Plan lokalne akcije", "@🗺️"],
+ ["Uticaj vežbanja", "@💓"],
+ ["Vežbe oblikovanja", "@🤸"],
+ ["Podela vežbi", "@📋"],
+ ["Ishrana i aktivnost", "@🍎"],
+ ["Bolest i aktivnost", "@🩺"],
+ ["Fizičke sposobnosti", "@🏃"],
+ ["Korektivna gimnastika", "@🧘"],
+ ["Lordoza", "@🦴"],
+ ["Kifoza", "@🧍"],
+ ["Skolioza", "@🩺"],
+ ["Ravno stopalo", "@🦶"],
+ ["Čas fizičkog", "@⏱️"],
+ ["Izborni sport", "@⚽"],
+ ["Ciljevi fizičkog vaspitanja", "@🎯"],
+ ["Postepenost opterećenja", "@📈"],
+ ["Sport i takmičenje", "@🏆"],
+ ["Sportski trening", "@🏋️"],
+ ["Koordinacija pokreta", "@🤹"],
+ ["Zagrevanje", "@🔥"],
+ ["Krv i aktivnost", "@🩸"],
+ ["Krvotok pri naporu", "@❤️"],
+ ["Kondicija", "@🏃"],
+ ["Olimpijske igre", "@🏅"],
+ ["Povrede i prva pomoć", "@🩹"],
+ ["Košarka · FIBA", "@🏀"],
+ ["Odbojka u sali", "@🏐"],
+ ["Stoni tenis · singl", "@🏓"],
+ ["Pravila sportskih igara", "@📋"],
+ ["Poreklo sveta", "@🌌"],
+ ["Zašto Bog stvara", "@💗"],
+ ["Sinovi Adama i Eve", "@👥"],
+ ["Adam posle izgona", "@🌳"],
+ ["Eva posle pada", "@🍎"],
+ ["Dani stvaranja", "@🌅"],
+ ["Stvaranje čoveka", "@🌍"],
+ ["Podela Biblije", "@📚"],
+ ["Pisci Starog zaveta", "@🖋️"],
+ ["Pisci Novog zaveta", "@📜"],
+ ["Sinajska gora", "@⛰️"],
+ ["Deset zapovesti · 1–4", "@🔟"],
+ ["Deset zapovesti · 5–10", "@🪨"],
+ ["Gradovi iz priče o Lotu", "@🏘️"],
+ ["Bogorodičin zaručnik", "@🌷"],
+ ["Mesto rođenja", "@⭐"],
+ ["Priroda Hrista", "@🕊️"],
+ ["Hristova javna služba", "@📖"],
+ ["Jovan Krstitelj", "@💧"],
+ ["Prvo čudo", "@🍷"],
+ ["Veliki četvrtak", "@🍞"],
+ ["Izdaja", "@🪙"],
+ ["Mesto raspeća", "@🏔️"],
+ ["Raspeće i vaskrsenje", "@✝️"],
+ ["Pričešće", "@🍇"],
+ ["Vreme Liturgije", "@⛪"],
+ ["Krsna slava", "@🕯️"],
+ ["Krštenje", "@💦"],
+ ["Venčanje", "@💍"],
+ ["Amin i Aliluja", "@🙏"],
+ ["Hijerarhija", "@🥇"],
+ ["Kontrast svetline", "@🌗"],
+ ["Mreža stranice", "@🔲"],
+ ["Negativan prostor", "@⬜"],
+ ["Ravnoteža", "@⚖️"],
+ ["Ritam", "@🎵"],
+ ["Kerning", "@🔤"],
+ ["Prored", "@📏"],
+ ["Proširenje sloga", "@↔️"],
+ ["Pismo i rez", "@🖋️"],
+ ["Vizuelni identitet", "@👁️"],
+ ["Logotip", "@🏷️"],
+ ["Plakat događaja", "@📣"],
+ ["Naslovna strana časopisa", "@📰"],
+ ["Korice knjige", "@📕"],
+ ["Ilustracija", "@🎨"],
+ ["Etiketa boce", "@🍾"],
+ ["Kartonska ambalaža", "@📦"],
+ ["Projektni zadatak", "@📋"],
+ ["Male skice", "@✏️"],
+ ["Vektorska putanja", "@🖋️"],
+ ["Rasterska rezolucija", "@🔍"],
+ ["Maska sloja", "@🎭"],
+ ["Prelom teksta", "@📰"],
+ ["Stilovi pasusa", "@🔤"],
+ ["Profil boja", "@🌈"],
+ ["Napust pozivnice", "@✂️"],
+ ["Margina za tekst", "@📐"],
+ ["Linije dorade", "@📏"],
+ ["Izvoz PDF-a", "@📄"],
+ ["Preflight", "@🔎"],
+ ["Probna štampa", "@🖨️"],
+ ["Predaja projekta", "@📤"],
+ ["Klasično uslovljavanje", "@🔔"],
+ ["Emocionalno uslovljavanje", "@❤️"],
+ ["Instrumentalno učenje", "@🏆"],
+ ["Učenje po modelu", "@👀"],
+ ["Inteligencija · snalaženje", "@🧠"],
+ ["Standardizacija testa", "@📋"],
+ ["Norme testa", "@📊"],
+ ["Temperament", "@🌡️"],
+ ["Karakter", "@🪞"],
+ ["Formiranje stava", "@🌱"],
+ ["Održavanje stava", "@🔒"],
+ ["Promena stava", "@🔄"],
+ ["Norme i ponašanje", "@👥"],
+ ["Zavisnost i funkcionisanje", "@⛓️"],
+ ["Površina trougla", "@🔺"],
+ ["Površina trapeza", "@📐"],
+ ["Površina romba", "@🔷"],
+ ["Kocka · površina", "@🎲"],
+ ["Kocka · promena zapremine", "@📦"],
+ ["Kvadar · površina", "@🧱"],
+ ["Kvadar · prostorna dijagonala", "@🎁"],
+ ["Prava prizma · omotač", "@🏢"],
+ ["Prizma · visina", "@📏"],
+ ["Trougaona prizma · zapremina", "@⛺"],
+ ["Piramida · zapremina", "@🔺"],
+ ["Pravilna piramida · omotač", "@📐"],
+ ["Zarubljena piramida", "@🏜️"],
+ ["Valjak · zapremina", "@🥫"],
+ ["Valjak · površina", "@🛢️"],
+ ["Kupa · zapremina", "@🍦"],
+ ["Kupa · izvodnica", "@📏"],
+ ["Zarubljena kupa", "@🔻"],
+ ["Lopta · površina", "@🌐"],
+ ["Lopta · zapremina", "@⚽"],
+ ["Vektor AB · prva koordinata", "@🧭"],
+ ["Dužina vektora", "@📏"],
+ ["Linearna zavisnost · nađi k", "@➕"],
+ ["Skalarni proizvod", "@✖️"],
+ ["Vektorski proizvod · z", "@🧭"],
+ ["Mešoviti proizvod", "@📦"],
+ ["Prava kroz dve tačke · nagib", "@📈"],
+ ["Prava · odsečak na y-osi", "@📐"],
+ ["Paralelne prave · nagib", "@🛤️"],
+ ["Normalne prave · nagib", "@📏"],
+ ["Krug · centar iz jednačine", "@🎯"],
+ ["Krug · poluprečnik iz dve tačke", "@⭕"],
+ ["Krug · tangenta na x-osu", "@📐"],
+ ["Elipsa · rastojanje žiže od centra", "@🪐"],
+ ["Hiperbola · rastojanje žiže od centra", "@⏳"],
+ ["Parabola · žiža", "@⛲"],
+ ["Aritmetički niz · član", "@➕"],
+ ["Aritmetički niz · zbir", "@🧮"],
+ ["Geometrijski niz · član", "@✖️"],
+ ["Geometrijski niz · zbir", "@📈"],
+ ["Names", "@🏷️"],
+ ["Expressing Future", "@🚀"],
+ ["Home Reading Assignment", "@📖"],
+ ["Comparison", "@⚖️"],
+ ["Vocabulary — Education", "@🎓"],
+ ["Social Conversations", "@💬"],
+ ["Adverbial Clauses", "@🔗"],
+ ["Work", "@💼"],
+ ["Present Perfect Tense", "@⌚"],
+ ["Achievements", "@🏆"],
+ ["Resume Writing", "@📄"],
+ ["Job Interviews", "@🤝"],
+ ["Bravery", "@🦁"],
+ ["Mr. W.", "@🕰️"],
+ ["Storytelling", "@🎭"],
+ ["Intensifying Adverbs", "@📢"],
+ ["Conditionals — Zero and First", "@☔"],
+ ["Conditionals — Second Conditional", "@🦅"],
+ ["Tourism Words and Phrases", "@🗺️"],
+ ["Linking Words for Contrast", "@🔀"],
+ ["Comparison/Contrast Paragraphs", "@📝"],
+ ["Modal Verbs", "@🚦"],
+ ["Polite Requests", "@🙏"],
+ ["Toys of the Future", "@🤖"],
+ ["Verbs with Two Objects", "@🎁"],
+ ["Myths in Fitness", "@🏋️"],
+ ["Waste, Spend, Save", "@🐷"],
+ ["Travel", "@✈️"],
+ ["Past Perfect Simple", "@⏳"],
+ ["Third Conditional", "@⏪"],
+ ["Subjunctive", "@💭"],
+ ["Preparing Oral Presentations", "@🎤"],
+ ["Relative Clauses", "@🧩"],
+ ["Bestsellers", "@📚"],
+ ["Celebrities", "@⭐"],
+ ["The Passive Voice", "@🖨️"],
+ ["Netflixization of Academia", "@📺"],
+ ["Happiness", "@😊"],
+ ["Reported Statements", "@🗣️"],
+ ["Reported Questions", "@❓"],
+ ["Reported Requests and Commands", "@📣"],
+ ["Revision of the Future Tenses", "@🗓️"],
+ ["Prefixes and Suffixes", "@🔤"],
+ ["Revise, Reuse, Recycle", "@♻️"],
+ ["Losing Weight", "@👖"],
+ ["New Year’s Resolutions", "@🎯"],
+ ["Assessment of Oral Presentations", "@📋"],
+ ["Course Revision", "@🔄"],
+ ["Exam Tips", "@💡"]
+])
+const subjectSymbols={
+ 'Srpski jezik i književnost':'📖','Engleski jezik':'💬','Istorija umetnosti sa teorijom forme':'🖼️',
+ 'Tehnologija grafičkog materijala':'🧪','Fizičko vaspitanje':'⚽','Građansko vaspitanje':'⚖️',
+ 'Verska nastava':'⛪','Oblikovanje grafičkih proizvoda':'📦','Praktična nastava':'🖨️'
+}
+for(const [subject,symbol] of Object.entries(subjectSymbols)){
+ const [,badge,tint]=coverFor(subject)
+ covers.set(subject,['@'+symbol,badge,tint])
+}
+function examCover(i,personal){
+ const items=personal?['@🎯','@📋','@⭐','@🏅','@📚']:['trophy','@🎓','@⏱️','@📝','@🏁']
+ return [items[i%items.length],personal?'light':'memo',(i+Number(personal))%5]
+}
+const questionCovers=new WeakMap()
+const badges=['books','pen','light','lens','puzzle','memo','gear','eye','clock','key','brain','trophy','pc','scope','paint','brush','drop','db']
+const usedCovers=new Set()
+const topicCovers=topics.map(([,subject,title,bank],id)=>{
+ const initial=thumbnails[id]||coverFor(subject)
+ const symbol=lessonSymbols.get(title)||initial[0]
+ const design=[symbol,initial[1],lessonSymbols.has(title)?id%5:initial[2]]
+ reserveCover(design,id)
+ if(englishUnits.has(id))bank.forEach((item,j)=>{
+  const badge=badges[(id+j*5)%badges.length]
+  const variant=j===1?[badge,design[1],(id+j+1)%5]:[symbol,badge,(id+j+1)%5]
+  reserveCover(variant,id+j)
+  questionCovers.set(item,variant)
+ })
+ return design
+})
+function reserveCover(design,id){
+ // A shared symbol gets a different badge even in a mixed list on the home page.
+ for(let n=0;usedCovers.has(design.join())&&n<badges.length*5;n++){
+  design[1]=badges[(id+n)%badges.length]
+  design[2]=(id+Math.floor(n/badges.length))%5
+ }
+ usedCovers.add(design.join())
 }
 
 home()
